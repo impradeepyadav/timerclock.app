@@ -294,11 +294,6 @@
             60%  { transform: scale(0.97); }
             100% { transform: scale(1); }
         }
-        @keyframes logoWelcome {
-            0%   { transform: rotate(-180deg) scale(0); opacity: 0; }
-            70%  { transform: rotate(10deg) scale(1.1); opacity: 1; }
-            100% { transform: rotate(0) scale(1); opacity: 1; }
-        }
         @keyframes rippleAnim {
             to { transform: scale(2.6); opacity: 0; }
         }
@@ -311,10 +306,6 @@
                 transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)) scale(0.2);
                 opacity: 0;
             }
-        }
-        @keyframes brandGlow {
-            0%, 100% { filter: grayscale(1) drop-shadow(0 0 0 transparent); }
-            50%      { filter: grayscale(1) drop-shadow(0 0 8px var(--glow-accent)); }
         }
         @keyframes dropdownPop {
             0%   { opacity: 0; transform: translateY(-10px) scale(0.94); }
@@ -402,6 +393,7 @@
             backdrop-filter: blur(24px) saturate(180%);
             z-index: 2000;
             transform: translateX(-104%);
+            visibility: hidden;
             display: flex;
             flex-direction: column;
             padding: calc(30px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
@@ -409,7 +401,7 @@
             overflow-x: hidden;
             box-shadow: var(--sidebar-shadow);
             border-right: 1px solid var(--sidebar-border);
-            transition: transform 0.45s cubic-bezier(0.34, 1.28, 0.64, 1);
+            transition: transform 0.45s cubic-bezier(0.34, 1.28, 0.64, 1), visibility 0s linear 0.45s;
             scrollbar-width: thin;
             scrollbar-color: var(--border-hover) transparent;
         }
@@ -419,7 +411,9 @@
 
         .sidebar.open {
             transform: translateX(0);
+            visibility: visible;
             animation: sidebarSlideIn 0.45s cubic-bezier(0.34, 1.28, 0.64, 1);
+            transition: transform 0.45s cubic-bezier(0.34, 1.28, 0.64, 1), visibility 0s linear 0s;
         }
 
         .sidebar-nav { display: flex; flex-direction: column; }
@@ -559,17 +553,14 @@
 
         .header-left { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); flex: 0 0 auto; min-width: 0; }
 
-        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; transition: transform 0.25s ease; }
-        .brand:hover { transform: scale(1.03); }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
 
         .brand-logo {
             width: 32px; height: 32px;
             border-radius: 8px;
             object-fit: contain;
             flex-shrink: 0;
-            animation: logoWelcome 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both, brandGlow 4s ease-in-out 2s infinite;
         }
-        .brand:hover .brand-logo { transform: rotate(-10deg) scale(1.1); }
 
         .brand-text {
             font-family: var(--font-display);
@@ -745,6 +736,9 @@
             width: 100%;
             animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
         }
+        /* Prevent the entrance animation from replaying (e.g. after fullscreen) */
+        body.entrance-done .presets { animation: none; }
+
         .preset-btn {
             position: relative;
             overflow: hidden;
@@ -803,6 +797,9 @@
             container-type: inline-size;
             animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
         }
+        /* The one-time entrance animation must not restart when the timer state
+           changes (paused / finished / reset) or when leaving fullscreen. */
+        body.entrance-done .timer-display { animation: none; }
 
         .timer-halo {
             position: absolute;
@@ -1659,6 +1656,9 @@
     <script>
         'use strict';
 
+        /* ============================================================
+           1. Helpers
+           ============================================================ */
         const $id = (id) => document.getElementById(id);
         const pad2 = (n) => String(n).padStart(2, '0');
         const clampInt = (v, min, max) => {
@@ -1667,12 +1667,13 @@
             return Math.min(max, Math.max(min, n));
         };
         const prefersReducedMotion = () =>
-            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
         const MAX_SECONDS = 99 * 3600 + 59 * 60 + 59;
         const LANG_PREFIXES = ['/hi', '/es', '/fr', '/de', '/pt', '/ru', '/ja', '/zh', '/ar'];
         const BASE_TITLE = 'Online Countdown Timer – Timer Clock';
         const RING_CIRCUMFERENCE = 2 * Math.PI * 130;
+
         const LANG_LABELS = {
             'en': 'English', 'hi': 'हिंदी', 'es': 'Español', 'fr': 'Français',
             'de': 'Deutsch', 'pt': 'Português', 'ru': 'Русский', 'ja': '日本語',
@@ -1704,12 +1705,21 @@
             if (!list.length) return;
             const first = list[0];
             const last = list[list.length - 1];
-            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); try { last.focus(); } catch (_) {} }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); try { first.focus(); } catch (_) {} }
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                try { last.focus(); } catch (_) {}
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                try { first.focus(); } catch (_) {}
+            }
         }
 
+        /* ============================================================
+           2. DOM references
+           ============================================================ */
         const mainTime      = $id('mainTime');
         const timeDisplayEl = $id('timeDisplay');
+        const timerDisplayEl = $id('timerDisplay');
         const statusText    = $id('statusText');
         const startBtnText  = $id('startBtnText');
         const startBtn      = $id('startBtn');
@@ -1747,6 +1757,9 @@
             progressRing.style.strokeDashoffset = '0';
         }
 
+        /* ============================================================
+           3. Page presets (deep links such as /pomodoro-timer, /hi/egg-timer)
+           ============================================================ */
         const PAGE_PRESETS = {
             '/pomodoro-timer': 25 * 60, '/classroom-timer': 10 * 60, '/study-timer': 25 * 60,
             '/focus-timer': 25 * 60, '/break-timer': 5 * 60, '/homework-timer': 20 * 60,
@@ -1761,19 +1774,24 @@
             '/countdown-timer': 5 * 60, '/chess-clock': 5 * 60
         };
 
-        let state = 'idle';
-        let configuredSeconds = 60;
-        let sessionMs = 0;
-        let remainingMs = 0;
-        let endPerf = 0;
+        /* ============================================================
+           4. State
+           ============================================================ */
+        let timerState = 'idle';          // idle | running | paused | finished
+        let configuredSeconds = 60;       // duration the timer was set to
+        let sessionMs = 0;                // total duration of the current run
+        let remainingMs = 0;              // remaining time of the current run
+        let endAt = 0;                    // absolute deadline (Date.now() based)
 
-        let rafId = null;
         let zeroMsgTimeout = null;
+        let justFinishedTimeout = null;
         let toastTimeout = null;
+
         let lastText = '';
         let lastTitle = '';
         let lastRingOffset = -1;
         let lastBodyState = '';
+        let lastStatusColor = '';
 
         let audioCtx = null;
         let isMuted = false;
@@ -1783,19 +1801,26 @@
         let sidebarPrevFocus = null;
         let bodyPrevOverflow = '';
 
+        let modalOkHandler = null;
+        let modalCancelHandler = null;
+        let modalPrevFocus = null;
+
+        /* ============================================================
+           5. Rendering
+           ============================================================ */
         function syncBodyState() {
-            if (state !== lastBodyState) {
-                document.body.dataset.timerState = state;
-                lastBodyState = state;
+            if (timerState !== lastBodyState) {
+                document.body.dataset.timerState = timerState;
+                lastBodyState = timerState;
             }
         }
 
         function updateProgressRing() {
             if (!progressRing) return;
             let fraction;
-            if (state === 'running' || state === 'paused') {
+            if (timerState === 'running' || timerState === 'paused') {
                 fraction = sessionMs > 0 ? remainingMs / sessionMs : 0;
-            } else if (state === 'finished') {
+            } else if (timerState === 'finished') {
                 fraction = 0;
             } else {
                 fraction = 1;
@@ -1809,10 +1834,10 @@
         }
 
         function render() {
-            const active = (state === 'running' || state === 'paused');
+            const active = (timerState === 'running' || timerState === 'paused');
             let secs;
             if (active)                    secs = Math.ceil(Math.max(0, remainingMs) / 1000);
-            else if (state === 'finished') secs = 0;
+            else if (timerState === 'finished') secs = 0;
             else                           secs = configuredSeconds;
 
             const h = Math.floor(secs / 3600);
@@ -1832,15 +1857,14 @@
 
         function updateDocumentTitle() {
             let title;
-            if (state === 'running' || state === 'paused') {
+            if (timerState === 'running' || timerState === 'paused') {
                 const secs = Math.ceil(Math.max(0, remainingMs) / 1000);
                 const h = Math.floor(secs / 3600);
                 const m = Math.floor((secs % 3600) / 60);
                 const s = secs % 60;
                 const short = h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : pad2(m) + ':' + pad2(s);
-                const prefix = state === 'paused' ? 'Paused: ' : '';
-                title = prefix + short + ' – Timer Clock';
-            } else if (state === 'finished') {
+                title = (timerState === 'paused' ? 'Paused: ' : '') + short + ' – Timer Clock';
+            } else if (timerState === 'finished') {
                 title = "Time's up! – Timer Clock";
             } else {
                 title = BASE_TITLE;
@@ -1849,10 +1873,13 @@
         }
 
         function setStatus(text, color) {
+            const c = color || 'var(--text-muted)';
+            if (statusText.textContent === text && lastStatusColor === c) return;
+            lastStatusColor = c;
             statusText.textContent = text;
-            statusText.style.color = color || 'var(--text-muted)';
+            statusText.style.color = c;
             statusText.classList.remove('status-pulse');
-            void statusText.offsetWidth;
+            void statusText.offsetWidth;   // restart the pulse animation
             statusText.classList.add('status-pulse');
         }
 
@@ -1871,25 +1898,32 @@
             inputSeconds.disabled = disabled;
         }
 
+        /* ============================================================
+           6. Input handling
+           ============================================================ */
         function readInputs() {
             const h = clampInt(inputHours.value, 0, 99);
             const m = clampInt(inputMinutes.value, 0, 59);
             const s = clampInt(inputSeconds.value, 0, 59);
             return Math.min(h * 3600 + m * 60 + s, MAX_SECONDS);
         }
+
         function writeInputs(totalSecs) {
             const t = Math.min(Math.max(0, Math.floor(totalSecs) || 0), MAX_SECONDS);
             inputHours.value   = String(Math.floor(t / 3600));
             inputMinutes.value = String(Math.floor((t % 3600) / 60));
             inputSeconds.value = String(t % 60);
         }
+
         function setupInput(input, max) {
             input.addEventListener('focus', () => { try { input.select(); } catch (_) {} });
+
             input.addEventListener('keydown', (e) => {
                 if (e.ctrlKey || e.metaKey || e.altKey) return;
                 if (['e', 'E', '+', '-', '.', ','].indexOf(e.key) !== -1) e.preventDefault();
                 if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
             });
+
             input.addEventListener('input', () => {
                 const cleaned = input.value.replace(/[^0-9]/g, '');
                 if (cleaned !== input.value) input.value = cleaned;
@@ -1902,6 +1936,7 @@
                 }
                 syncFromInputs();
             });
+
             input.addEventListener('blur', () => {
                 let val = parseInt(input.value, 10);
                 if (isNaN(val) || val < 0) val = 0;
@@ -1911,21 +1946,25 @@
                 syncFromInputs();
             });
         }
+
         setupInput(inputHours, 99);
         setupInput(inputMinutes, 59);
         setupInput(inputSeconds, 59);
 
         function syncFromInputs() {
-            if (state === 'running' || state === 'paused') return;
+            if (timerState === 'running' || timerState === 'paused') return;
             configuredSeconds = readInputs();
-            state = 'idle';
-            remainingMs = 0;
+            timerState = 'idle';
             sessionMs = 0;
+            remainingMs = 0;
+            endAt = 0;
+            clearTimeout(zeroMsgTimeout);
+            zeroMsgTimeout = null;
+            setInputsDisabled(false);
             setStatus('READY');
             setStartButton('ready');
             render();
             matchPresetHighlight(configuredSeconds);
-            syncLanguageLinksWithTimerState();
         }
 
         function matchPresetHighlight(seconds) {
@@ -1940,6 +1979,9 @@
             }
         }
 
+        /* ============================================================
+           7. Toast
+           ============================================================ */
         function showToast(msg) {
             if (!toastEl) return;
             toastEl.textContent = msg;
@@ -1950,6 +1992,9 @@
             toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 2400);
         }
 
+        /* ============================================================
+           8. Sound
+           ============================================================ */
         function initAudio() {
             if (!audioCtx) {
                 try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
@@ -1957,6 +2002,7 @@
             }
             if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         }
+
         function playBeep() {
             if (isMuted || !audioCtx) return;
             const schedule = () => {
@@ -1984,14 +2030,19 @@
             if (audioCtx.state === 'suspended') audioCtx.resume().then(schedule).catch(() => {});
             else schedule();
         }
+
         function applyMuteUI() {
             muteBtn.setAttribute('aria-label', isMuted ? 'Unmute' : 'Mute');
             muteBtn.classList.toggle('muted', isMuted);
             soundOnIcon.style.display  = isMuted ? 'none' : 'block';
             soundOffIcon.style.display = isMuted ? 'block' : 'none';
         }
+
         function toggleMute() { isMuted = !isMuted; applyMuteUI(); }
 
+        /* ============================================================
+           9. Notifications
+           ============================================================ */
         async function maybeRequestNotification() {
             if (notifRequested) return;
             notifRequested = true;
@@ -1999,6 +2050,7 @@
             if (Notification.permission !== 'default') return;
             try { await Notification.requestPermission(); } catch (_) {}
         }
+
         function showFinishNotification() {
             if (!('Notification' in window)) return;
             if (Notification.permission !== 'granted') return;
@@ -2016,11 +2068,14 @@
             } catch (_) {}
         }
 
+        /* ============================================================
+           10. Confetti
+           ============================================================ */
         function launchConfetti() {
             if (prefersReducedMotion()) return;
-            const colors = ['#111111','#222222','#444444','#666666','#888888','#aaaaaa','#cccccc'];
             const display = document.querySelector('.timer-display');
             if (!display) return;
+            const colors = ['#111111','#222222','#444444','#666666','#888888','#aaaaaa','#cccccc'];
             const rect = display.getBoundingClientRect();
             const cx = rect.left + rect.width / 2;
             const cy = rect.top + rect.height / 2;
@@ -2051,6 +2106,9 @@
             }
         }
 
+        /* ============================================================
+           11. Ripples
+           ============================================================ */
         function attachRipple(el) {
             if (!el || el.dataset.rippleBound === '1') return;
             el.dataset.rippleBound = '1';
@@ -2072,6 +2130,9 @@
             document.querySelectorAll('.btn, .btn-icon, .preset-btn').forEach(attachRipple);
         }
 
+        /* ============================================================
+           12. Ticking (Web Worker with interval fallback)
+           ============================================================ */
         const WORKER_SRC =
             "let id = null;\n" +
             "self.onmessage = function (e) {\n" +
@@ -2082,43 +2143,75 @@
             "    if (id !== null) { clearInterval(id); id = null; }\n" +
             "  }\n" +
             "};\n";
+
         let tickWorker = null;
         let workerUrl = null;
+        let fallbackInterval = null;
+
         function ensureWorker() {
             if (tickWorker) return tickWorker;
             try {
                 workerUrl = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'application/javascript' }));
                 tickWorker = new Worker(workerUrl);
-                tickWorker.onmessage = () => { if (state === 'running') tick(); };
-                tickWorker.onerror = () => { destroyWorker(); };
-            } catch (_) { tickWorker = null; }
+                tickWorker.onmessage = () => { if (timerState === 'running') tick(); };
+                tickWorker.onerror = () => { destroyWorker(); startFallback(); };
+            } catch (_) {
+                tickWorker = null;
+            }
             return tickWorker;
+        }
+        function startFallback() {
+            stopFallback();
+            fallbackInterval = setInterval(() => { if (timerState === 'running') tick(); }, 200);
+        }
+        function stopFallback() {
+            if (fallbackInterval) { clearInterval(fallbackInterval); fallbackInterval = null; }
         }
         function startTicking() {
             const w = ensureWorker();
-            if (w) { try { w.postMessage('start'); } catch (_) {} }
+            if (w) {
+                try { w.postMessage('start'); }
+                catch (_) { startFallback(); }
+            } else {
+                startFallback();
+            }
         }
         function stopTicking() {
             if (tickWorker) { try { tickWorker.postMessage('stop'); } catch (_) {} }
+            stopFallback();
         }
         function destroyWorker() {
             if (tickWorker) { try { tickWorker.terminate(); } catch (_) {} tickWorker = null; }
             if (workerUrl) { try { URL.revokeObjectURL(workerUrl); } catch (_) {} workerUrl = null; }
         }
 
+        /* ============================================================
+           13. Screen wake lock
+           ============================================================ */
         async function requestWakeLock() {
             if (!('wakeLock' in navigator) || wakeLock) return;
             try {
-                wakeLock = await navigator.wakeLock.request('screen');
+                const lock = await navigator.wakeLock.request('screen');
+                // The timer may have been paused / finished while we were waiting.
+                if (timerState !== 'running') {
+                    try { await lock.release(); } catch (_) {}
+                    return;
+                }
+                wakeLock = lock;
                 wakeLock.addEventListener('release', () => { wakeLock = null; });
-            } catch (_) { wakeLock = null; }
+            } catch (_) {
+                wakeLock = null;
+            }
         }
         function releaseWakeLock() {
-            if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+            if (wakeLock) { try { wakeLock.release(); } catch (_) {} wakeLock = null; }
         }
 
+        /* ============================================================
+           14. Timer engine
+           ============================================================ */
         function toggleTimer() {
-            if (state === 'running') pauseTimer();
+            if (timerState === 'running') pauseTimer();
             else startTimer();
         }
 
@@ -2126,8 +2219,8 @@
             initAudio();
             maybeRequestNotification();
 
-            if (state === 'paused' && remainingMs > 0) {
-                endPerf = performance.now() + remainingMs;
+            if (timerState === 'paused' && remainingMs > 0) {
+                endAt = Date.now() + remainingMs;
             } else {
                 configuredSeconds = readInputs();
                 if (configuredSeconds <= 0) {
@@ -2135,348 +2228,359 @@
                     matchPresetHighlight(configuredSeconds);
                     clearTimeout(zeroMsgTimeout);
                     zeroMsgTimeout = setTimeout(() => {
-                        if (state === 'idle' || state === 'finished') setStatus('READY');
+                        if (timerState === 'idle' || timerState === 'finished') setStatus('READY');
                     }, 1500);
                     return;
                 }
                 sessionMs = configuredSeconds * 1000;
                 remainingMs = sessionMs;
-                endPerf = performance.now() + remainingMs;
+                endAt = Date.now() + remainingMs;
             }
 
             clearTimeout(zeroMsgTimeout);
             zeroMsgTimeout = null;
-            state = 'running';
+            clearTimeout(justFinishedTimeout);
+            document.body.classList.remove('just-finished');
+
+            timerState = 'running';
             setStatus('RUNNING', 'var(--text-main)');
             setStartButton('running');
             setInputsDisabled(true);
-
-            requestWakeLock();
             startTicking();
-            cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(rafLoop);
+            requestWakeLock();
             render();
-            matchPresetHighlight(configuredSeconds);
+        }
+
+        function pauseTimer() {
+            if (timerState !== 'running') return;
+            remainingMs = Math.max(0, endAt - Date.now());
+            timerState = 'paused';
+            setStatus('PAUSED', 'var(--text-muted)');
+            setStartButton('paused');
+            stopTicking();
+            releaseWakeLock();
+            render();
         }
 
         function tick() {
-            if (state !== 'running') return;
-            remainingMs = endPerf - performance.now();
+            if (timerState !== 'running') return;
+            remainingMs = endAt - Date.now();
             if (remainingMs <= 0) {
                 remainingMs = 0;
                 render();
-                finishCountdown();
+                finishTimer();
                 return;
             }
             render();
         }
-        function rafLoop() {
-            if (state !== 'running') return;
-            tick();
-            if (state === 'running') rafId = requestAnimationFrame(rafLoop);
-        }
 
-        function pauseTimer() {
-            if (state !== 'running') return;
-            remainingMs = Math.max(0, endPerf - performance.now());
+        function finishTimer() {
+            if (timerState === 'finished') return;
             stopTicking();
-            cancelAnimationFrame(rafId);
-            rafId = null;
-            releaseWakeLock();
-            if (remainingMs <= 0) { finishCountdown(); return; }
-            state = 'paused';
-            setInputsDisabled(true);
-            setStatus('PAUSED');
-            setStartButton('paused');
-            render();
-        }
-
-        function finishCountdown() {
-            stopTicking();
-            cancelAnimationFrame(rafId);
-            rafId = null;
-            clearTimeout(zeroMsgTimeout);
-            zeroMsgTimeout = null;
             releaseWakeLock();
 
-            state = 'finished';
+            timerState = 'finished';
             remainingMs = 0;
-            sessionMs = 0;
-
+            setInputsDisabled(false);
             setStatus("TIME'S UP!", 'var(--danger)');
             setStartButton('ready');
-            setInputsDisabled(false);
-            render();
+
+            clearTimeout(justFinishedTimeout);
+            document.body.classList.remove('just-finished');
+            void document.body.offsetWidth;
+            document.body.classList.add('just-finished');
+            justFinishedTimeout = setTimeout(() => document.body.classList.remove('just-finished'), 1000);
+
             playBeep();
             showFinishNotification();
-            matchPresetHighlight(0);
-
-            document.body.classList.add('just-finished');
-            setTimeout(() => document.body.classList.remove('just-finished'), 1000);
             launchConfetti();
+            showToast("Time's up!");
+            render();
+        }
+
+        function resetToIdle() {
+            stopTicking();
+            releaseWakeLock();
+            clearTimeout(zeroMsgTimeout);
+            zeroMsgTimeout = null;
+            clearTimeout(justFinishedTimeout);
+            document.body.classList.remove('just-finished');
+
+            timerState = 'idle';
+            sessionMs = 0;
+            remainingMs = 0;
+            endAt = 0;
+            setInputsDisabled(false);
+            setStatus('READY');
+            setStartButton('ready');
+            render();
         }
 
         function resetTimer() {
-            stopTicking();
-            cancelAnimationFrame(rafId);
-            rafId = null;
-            clearTimeout(zeroMsgTimeout);
-            zeroMsgTimeout = null;
-            releaseWakeLock();
-
-            state = 'idle';
-            remainingMs = 0;
-            sessionMs = 0;
             configuredSeconds = readInputs();
-
-            setStatus('READY');
-            setStartButton('ready');
-            setInputsDisabled(false);
-            render();
+            resetToIdle();
             matchPresetHighlight(configuredSeconds);
-            syncLanguageLinksWithTimerState();
         }
 
-        function applySeconds(totalSecs) {
-            stopTicking();
-            cancelAnimationFrame(rafId);
-            rafId = null;
-            clearTimeout(zeroMsgTimeout);
-            zeroMsgTimeout = null;
-            releaseWakeLock();
-
-            const clamped = Math.min(Math.max(0, Math.floor(totalSecs) || 0), MAX_SECONDS);
-            state = 'idle';
-            remainingMs = 0;
-            sessionMs = 0;
-            configuredSeconds = clamped;
-
-            writeInputs(clamped);
-            setStatus('READY');
-            setStartButton('ready');
-            setInputsDisabled(false);
-            render();
-            matchPresetHighlight(clamped);
-            syncLanguageLinksWithTimerState();
+        function setPreset(minutes) {
+            const m = clampInt(minutes, 0, 99);
+            writeInputs(m * 60);
+            configuredSeconds = readInputs();
+            resetToIdle();
+            matchPresetHighlight(configuredSeconds);
         }
 
-        async function setPreset(minutes, skipConfirm) {
-            minutes = parseInt(minutes, 10) || 0;
-            if (minutes <= 0) return;
+        /* ============================================================
+           15. Fullscreen
+           ============================================================ */
+        function getFullscreenElement() {
+            return document.fullscreenElement || document.webkitFullscreenElement || null;
+        }
 
-            const wasRunning = (state === 'running');
-            if (wasRunning) pauseTimer();
-            const stillActive = (state === 'running' || state === 'paused');
-
-            if (stillActive && !skipConfirm) {
-                const ok = await showConfirm('Timer is running or paused. Reset and apply this preset?');
-                if (!ok) {
-                    if (wasRunning && state === 'paused' && remainingMs > 0) startTimer();
-                    return;
-                }
+        function onFullscreenChange() {
+            const active = !!getFullscreenElement();
+            if (fsEnterIcon) fsEnterIcon.style.display = active ? 'none' : 'block';
+            if (fsExitIcon)  fsExitIcon.style.display  = active ? 'block' : 'none';
+            if (fsBtn) {
+                fsBtn.setAttribute('aria-label', active ? 'Exit fullscreen clock' : 'Enter fullscreen clock');
+                fsBtn.title = active ? 'Exit fullscreen clock' : 'Fullscreen clock';
             }
-            applySeconds(minutes * 60);
         }
 
-        let modalResolve = null;
-        let modalPrevFocus = null;
+        function toggleFullscreen() {
+            if (!mainContent) return;
+            if (getFullscreenElement()) { exitFullscreen(); return; }
+            const req = mainContent.requestFullscreen || mainContent.webkitRequestFullscreen;
+            if (!req) {
+                showToast('Fullscreen is not supported in this browser');
+                return;
+            }
+            try {
+                const p = req.call(mainContent);
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => showToast('Fullscreen was blocked by the browser'));
+                }
+            } catch (_) {
+                showToast('Fullscreen is not supported in this browser');
+            }
+        }
 
-        function showConfirm(message) {
-            if (modalResolve) return Promise.resolve(false);
-            return new Promise((resolve) => {
-                closeSidebar(true);
-                closeLangDropdown();
-                modalPrevFocus = document.activeElement;
-                modalMessage.textContent = message;
-                modalOverlay.classList.remove('hidden');
-                modalResolve = resolve;
-                setTimeout(() => { try { modalOk.focus({ preventScroll: true }); } catch (_) {} }, 50);
-            });
-        }
-        function closeModal(ok) {
-            if (!modalResolve) return;
-            const resolve = modalResolve;
-            modalResolve = null;
-            modalOverlay.classList.add('hidden');
-            if (modalPrevFocus) { try { modalPrevFocus.focus({ preventScroll: true }); } catch (_) {} modalPrevFocus = null; }
-            resolve(ok);
-        }
-        modalOk.addEventListener('click', () => closeModal(true));
-        modalCancel.addEventListener('click', () => closeModal(false));
-        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(false); });
-
-        function isFullscreen() {
-            return !!(document.fullscreenElement || document.webkitFullscreenElement);
-        }
-        function enterFullscreen() {
-            const el = mainContent;
-            if (isFullscreen()) return;
-            if (el.requestFullscreen) el.requestFullscreen().catch(() => showToast('Fullscreen not supported'));
-            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-            else showToast('Fullscreen not supported');
-        }
         function exitFullscreen() {
-            if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            if (!getFullscreenElement()) return;
+            const fn = document.exitFullscreen || document.webkitExitFullscreen;
+            if (!fn) return;
+            try {
+                const p = fn.call(document);
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            } catch (_) {}
         }
-        function toggleFullscreen() { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); }
-        function updateFullscreenUI() {
-            const fs = isFullscreen();
-            fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen clock' : 'Enter fullscreen clock');
-            fsBtn.title = fs ? 'Exit fullscreen' : 'Fullscreen clock';
-            if (fsEnterIcon) fsEnterIcon.style.display = fs ? 'none' : 'block';
-            if (fsExitIcon)  fsExitIcon.style.display  = fs ? 'block' : 'none';
+
+        /* ============================================================
+           16. Language dropdown / sidebar
+           ============================================================ */
+        function detectLanguage() {
+            const seg = normalisePath(location.pathname).split('/')[1] || '';
+            return LANG_PREFIXES.indexOf('/' + seg) !== -1 ? seg : 'en';
         }
-        document.addEventListener('fullscreenchange', updateFullscreenUI);
-        document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+
+        function applyLanguageUI() {
+            const lang = detectLanguage();
+            if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[lang] || LANG_LABELS.en;
+            const links = document.querySelectorAll('#langDropdown a[data-lang], #sidebarLangList a[data-lang]');
+            for (let i = 0; i < links.length; i++) {
+                const a = links[i];
+                const on = a.getAttribute('data-lang') === lang;
+                a.classList.toggle('active', on);
+                if (on) a.setAttribute('aria-current', 'true');
+                else a.removeAttribute('aria-current');
+            }
+        }
+
+        function toggleLangDropdown(force) {
+            if (!langDropdown || !langBtn) return;
+            const show = typeof force === 'boolean' ? force : !langDropdown.classList.contains('show');
+            langDropdown.classList.toggle('show', show);
+            langBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+        }
+        function closeLangDropdown() { toggleLangDropdown(false); }
 
         function openSidebar() {
-            if (mobileSidebar.classList.contains('open')) return;
+            if (!mobileSidebar) return;
+            closeLangDropdown();
             sidebarPrevFocus = document.activeElement;
-            bodyPrevOverflow = document.body.style.overflow;
-            document.body.style.overflow = 'hidden';
             mobileSidebar.classList.add('open');
             mobileSidebar.removeAttribute('inert');
             mobileSidebar.setAttribute('aria-hidden', 'false');
-            sidebarOverlay.classList.add('active');
-            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            if (sidebarOverlay) sidebarOverlay.classList.add('active');
+            if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            bodyPrevOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            const first = mobileSidebar.querySelector('.sidebar-item');
             setTimeout(() => {
-                const first = mobileSidebar.querySelector('a, button');
-                if (first) first.focus({ preventScroll: true });
-            }, 100);
+                try { (first || mobileSidebar).focus({ preventScroll: true }); }
+                catch (_) { try { first && first.focus(); } catch (e) {} }
+            }, 80);
         }
-        function closeSidebar(silent) {
-            if (!mobileSidebar.classList.contains('open')) { sidebarOverlay.classList.remove('active'); return; }
+
+        function closeSidebar() {
+            if (!mobileSidebar) return;
+            const wasOpen = mobileSidebar.classList.contains('open');
             mobileSidebar.classList.remove('open');
-            mobileSidebar.setAttribute('aria-hidden', 'true');
             mobileSidebar.setAttribute('inert', '');
-            sidebarOverlay.classList.remove('active');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileSidebar.setAttribute('aria-hidden', 'true');
+            if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+            if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = bodyPrevOverflow || '';
-            if (!silent && sidebarPrevFocus) { try { sidebarPrevFocus.focus({ preventScroll: true }); } catch (_) {} }
+            if (wasOpen && sidebarPrevFocus && typeof sidebarPrevFocus.focus === 'function') {
+                try { sidebarPrevFocus.focus({ preventScroll: true }); } catch (_) {}
+            }
             sidebarPrevFocus = null;
         }
+
         function toggleSidebarLang() {
+            if (!sidebarLangList || !sidebarLangBtn) return;
             const show = !sidebarLangList.classList.contains('show');
             sidebarLangList.classList.toggle('show', show);
             sidebarLangBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
             if (sidebarLangChevron) sidebarLangChevron.style.transform = show ? 'rotate(180deg)' : '';
         }
-        function toggleLangDropdown() {
-            const show = !langDropdown.classList.contains('show');
-            langDropdown.classList.toggle('show', show);
-            langBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
-        }
-        function closeLangDropdown() {
-            langDropdown.classList.remove('show');
-            langBtn.setAttribute('aria-expanded', 'false');
-        }
 
-        function handleGlobalKey(e) {
-            if (modalResolve) {
-                trapFocus(modalBox, e);
-                if (e.key === 'Escape') { e.preventDefault(); closeModal(false); }
-                return;
-            }
-            if (mobileSidebar.classList.contains('open')) {
-                trapFocus(mobileSidebar, e);
-                if (e.key === 'Escape') { e.preventDefault(); closeSidebar(); }
-                return;
-            }
-            if (langDropdown.classList.contains('show')) {
-                if (e.key === 'Escape') { closeLangDropdown(); try { langBtn.focus(); } catch (_) {} return; }
-                if (e.code === 'Space' || e.key === ' ') e.preventDefault();
-                return;
-            }
-            const tag = (e.target.tagName || '').toLowerCase();
-            const isTyping = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
-            if (isTyping) return;
-            if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-            const key = e.key.toLowerCase();
-            if (e.code === 'Space' || key === ' ') {
-                if (tag === 'button') return;
-                e.preventDefault();
-                toggleTimer();
-                return;
-            }
-            if (key === 'r') { e.preventDefault(); resetTimer(); }
-            else if (key === 'm') { e.preventDefault(); toggleMute(); }
-            else if (key === 'f') { e.preventDefault(); toggleFullscreen(); }
-        }
-        document.addEventListener('keydown', handleGlobalKey);
-        document.addEventListener('click', (e) => {
-            if (!langDropdown.contains(e.target) && e.target !== langBtn && !langBtn.contains(e.target)) {
-                closeLangDropdown();
-            }
-        });
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState !== 'visible') return;
-            if (state === 'running') { requestWakeLock(); tick(); }
-        });
-
-        function markActiveLanguage() {
-            const actualPath = window.location.pathname || '/';
-            let activeLang = 'en';
-            for (let i = 0; i < LANG_PREFIXES.length; i++) {
-                const pre = LANG_PREFIXES[i];
-                if (actualPath === pre || actualPath.indexOf(pre + '/') === 0) { activeLang = pre.slice(1); break; }
-            }
-            document.querySelectorAll('[data-lang]').forEach((el) => {
-                el.classList.toggle('active', el.dataset.lang === activeLang);
-            });
-            if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[activeLang] || 'English';
-        }
-        function syncLanguageLinksWithTimerState() {
-            const links = document.querySelectorAll('a[data-lang][href]');
-            if (!links.length) return;
-            const total = readInputs();
-            const m = Math.floor(total / 60);
-            const s = total % 60;
-            const query = (m > 0 || s > 0) ? ('?minutes=' + m + '&seconds=' + s) : '';
-            links.forEach((a) => {
-                const href = a.getAttribute('href') || '';
-                const base = href.split('?')[0];
-                a.setAttribute('href', base + query);
-            });
+        /* ============================================================
+           17. Modal
+           ============================================================ */
+        function openModal(message, onOk, onCancel) {
+            if (!modalOverlay) return;
+            modalMessage.textContent = message;
+            modalOkHandler = typeof onOk === 'function' ? onOk : null;
+            modalCancelHandler = typeof onCancel === 'function' ? onCancel : null;
+            modalPrevFocus = document.activeElement;
+            modalOverlay.classList.remove('hidden');
+            try { modalOk.focus({ preventScroll: true }); } catch (_) {}
         }
 
-        (function init() {
-            applyMuteUI();
-            markActiveLanguage();
-            updateFullscreenUI();
-            bindRipples();
+        function closeModal(confirmed) {
+            if (!modalOverlay || modalOverlay.classList.contains('hidden')) return;
+            modalOverlay.classList.add('hidden');
+            const cb = confirmed ? modalOkHandler : modalCancelHandler;
+            modalOkHandler = null;
+            modalCancelHandler = null;
+            if (modalPrevFocus && typeof modalPrevFocus.focus === 'function') {
+                try { modalPrevFocus.focus({ preventScroll: true }); } catch (_) {}
+            }
+            modalPrevFocus = null;
+            if (cb) { try { cb(); } catch (_) {} }
+        }
 
-            const path = stripLang(window.location.pathname || '/');
-            const preset = PAGE_PRESETS[path];
-
-            if (preset) {
-                applySeconds(preset);
-            } else {
-                const params = new URLSearchParams(window.location.search);
-                const m = params.get('minutes');
-                const s = params.get('seconds');
-                if (m !== null || s !== null) {
-                    const total = (parseInt(m, 10) || 0) * 60 + (parseInt(s, 10) || 0);
-                    if (total > 0) applySeconds(total);
-                    else {
-                        writeInputs(configuredSeconds);
-                        setStartButton('ready');
-                        setStatus('READY');
-                        render();
-                        matchPresetHighlight(configuredSeconds);
-                    }
-                } else {
-                    writeInputs(configuredSeconds);
-                    setStartButton('ready');
-                    setStatus('READY');
-                    render();
-                    matchPresetHighlight(configuredSeconds);
+        /* ============================================================
+           18. Global keyboard handling
+           ============================================================ */
+        function onGlobalKeyDown(e) {
+            // Escape closes the top-most layer
+            if (e.key === 'Escape' || e.key === 'Esc') {
+                if (modalOverlay && !modalOverlay.classList.contains('hidden')) {
+                    e.preventDefault();
+                    closeModal(false);
+                    return;
+                }
+                if (mobileSidebar && mobileSidebar.classList.contains('open')) {
+                    e.preventDefault();
+                    closeSidebar();
+                    return;
+                }
+                if (langDropdown && langDropdown.classList.contains('show')) {
+                    e.preventDefault();
+                    closeLangDropdown();
+                    return;
+                }
+                if (getFullscreenElement()) {
+                    exitFullscreen();
+                    return;
                 }
             }
-            syncLanguageLinksWithTimerState();
-        })();
+
+            // Keep focus inside open overlays
+            if (modalOverlay && !modalOverlay.classList.contains('hidden')) {
+                trapFocus(modalBox, e);
+                return;
+            }
+            if (mobileSidebar && mobileSidebar.classList.contains('open')) {
+                trapFocus(mobileSidebar, e);
+            }
+
+            // Space = start / pause
+            const isSpace = e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar';
+            if (!isSpace || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+            if (modalOverlay && !modalOverlay.classList.contains('hidden')) return;
+            if (mobileSidebar && mobileSidebar.classList.contains('open')) return;
+
+            const t = e.target;
+            if (t && t.closest && t.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
+
+            e.preventDefault();
+            toggleTimer();
+        }
+
+        /* ============================================================
+           19. Initialisation
+           ============================================================ */
+        function init() {
+            // Language label + active links
+            applyLanguageUI();
+
+            // Deep-link preset (supports /hi/pomodoro-timer and /pomodoro-timer)
+            const path = stripLang(location.pathname);
+            if (Object.prototype.hasOwnProperty.call(PAGE_PRESETS, path)) {
+                writeInputs(PAGE_PRESETS[path]);
+            }
+
+            configuredSeconds = readInputs();
+            if (configuredSeconds <= 0) {
+                writeInputs(60);
+                configuredSeconds = 60;
+            }
+
+            applyMuteUI();
+            setInputsDisabled(false);
+            setStartButton('ready');
+            setStatus('READY');
+            render();
+            matchPresetHighlight(configuredSeconds);
+            bindRipples();
+            onFullscreenChange();
+
+            // Stop the one-time entrance animations from replaying later
+            window.setTimeout(() => document.body.classList.add('entrance-done'), 1300);
+
+            // Modal buttons
+            if (modalOk) modalOk.addEventListener('click', () => closeModal(true));
+            if (modalCancel) modalCancel.addEventListener('click', () => closeModal(false));
+            if (modalOverlay) {
+                modalOverlay.addEventListener('click', (e) => {
+                    if (e.target === modalOverlay) closeModal(false);
+                });
+            }
+
+            // Fullscreen events (standard + WebKit)
+            document.addEventListener('fullscreenchange', onFullscreenChange);
+            document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+            // Close the language dropdown on outside clicks
+            document.addEventListener('click', (e) => {
+                if (!langDropdown || !langDropdown.classList.contains('show')) return;
+                if (e.target && e.target.closest && e.target.closest('.lang-dropdown')) return;
+                closeLangDropdown();
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', onGlobalKeyDown);
+
+            // Re-sync immediately when the tab becomes visible again
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && timerState === 'running') tick();
+            });
+        }
+
+        init();
     </script>
 </body>
 </html>

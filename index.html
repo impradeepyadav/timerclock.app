@@ -6,7 +6,7 @@
 
     <title>Online Countdown Timer – Timer Clock</title>
     <meta name="description" content="Looking for an online timer or stopwatch? Set a free countdown timer, track elapsed time, and measure seconds, minutes, and hours.">
-    <meta name="keywords" content="online timer, countdown timer, free timer, kitchen timer, pomodoro timer, study timer, stopwatch, alarm clock, countdown clock, timer online, egg timer, workout timer">
+    <meta name="keywords" content="online timer, countdown timer, free timer, kitchen timer, pomodoro timer, study timer, stopwatch, alarm clock, countdown clock, timer online, egg timer, workout timer, world clock">
     <meta name="author" content="Timer Clock">
     <meta name="application-name" content="Timer Clock">
     <meta name="generator" content="Timer Clock">
@@ -180,7 +180,8 @@
             "Fullscreen timer mode",
             "Circular countdown progress display",
             "Keyboard shortcuts",
-            "Light and Dark themes"
+            "Light and Dark themes",
+            "World clock with multiple time zones"
           ],
           "provider": { "@id": "https://timerclock.app/#organization" }
         },
@@ -611,8 +612,9 @@
         .sidebar.open .sidebar-item:nth-child(1) { animation-delay: 0.06s; }
         .sidebar.open .sidebar-item:nth-child(2) { animation-delay: 0.10s; }
         .sidebar.open .sidebar-item:nth-child(3) { animation-delay: 0.14s; }
-        .sidebar.open .sidebar-lang-container .sidebar-item { animation-delay: 0.18s; }
-        .sidebar.open .sidebar-item:nth-child(n+4) { animation-delay: 0.22s; }
+        .sidebar.open .sidebar-item:nth-child(4) { animation-delay: 0.18s; }
+        .sidebar.open .sidebar-lang-container .sidebar-item { animation-delay: 0.22s; }
+        .sidebar.open .sidebar-item:nth-child(n+5) { animation-delay: 0.26s; }
 
         .sidebar-item:hover {
             background: var(--sidebar-hover);
@@ -945,6 +947,19 @@
             animation: presetPop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
             box-shadow: 0 4px 16px var(--glow-accent);
         }
+        .preset-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .preset-btn:disabled:hover {
+            border-color: var(--border-color);
+            color: var(--text-muted);
+            transform: none;
+            box-shadow: none;
+        }
+        .preset-btn:disabled:hover::before { opacity: 0; }
 
         .timer-display {
             position: relative;
@@ -1295,7 +1310,7 @@
         .hint kbd:hover { transform: translateY(-1px); }
 
         @media (hover: none) and (pointer: coarse) {
-            .hint-desktop { display: none; }
+            .hint-desktop { display: none !important; }
             .hint { display: none; }
         }
 
@@ -1614,6 +1629,10 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
                 Online Alarm Clock
             </a>
+            <a href="/world-clock" class="sidebar-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+                World Clock
+            </a>
             <div class="sidebar-divider"></div>
             <div class="sidebar-lang-container">
                 <button type="button" class="sidebar-item" onclick="toggleSidebarLang()" aria-expanded="false" aria-controls="sidebarLangList" id="sidebarLangBtn">
@@ -1658,6 +1677,10 @@
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
                             Online Alarm Clock
                         </a>
+                        <a href="/world-clock" class="nav-item">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+                            World Clock
+                        </a>
                     </nav>
                 </div>
                 <div class="header-actions">
@@ -1696,7 +1719,7 @@
 
             <main class="main-content" id="mainContent">
                 <div class="presets" id="presetsSection" role="group" aria-label="Timer presets">
-                    <button type="button" class="preset-btn" data-minutes="1"  aria-pressed="false" onclick="setPreset(1)">1 min</button>
+                    <button type="button" class="preset-btn active" data-minutes="1"  aria-pressed="true"  onclick="setPreset(1)">1 min</button>
                     <button type="button" class="preset-btn" data-minutes="5"  aria-pressed="false" onclick="setPreset(5)">5 min</button>
                     <button type="button" class="preset-btn" data-minutes="10" aria-pressed="false" onclick="setPreset(10)">10 min</button>
                     <button type="button" class="preset-btn" data-minutes="15" aria-pressed="false" onclick="setPreset(15)">15 min</button>
@@ -1854,921 +1877,808 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
-        'use strict';
+    'use strict';
 
-        /* ============================================================
-           1. Helpers
-           ============================================================ */
-        const $id = (id) => document.getElementById(id);
-        const pad2 = (n) => String(n).padStart(2, '0');
-        const clampInt = (v, min, max) => {
-            let n = parseInt(v, 10);
-            if (isNaN(n)) n = min;
-            return Math.min(max, Math.max(min, n));
-        };
-        const prefersReducedMotion = () =>
-            !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        const prefersDark = () =>
-            !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    /* ============================================================
+       1. Helpers
+       ============================================================ */
+    var $id = function (id) { return document.getElementById(id); };
+    var pad2 = function (n) { return String(n).padStart(2, '0'); };
+    var clampInt = function (v, min, max) {
+        var n = parseInt(v, 10);
+        if (isNaN(n)) n = min;
+        return Math.min(max, Math.max(min, n));
+    };
+    var prefersReducedMotion = function () {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    };
 
-        const MAX_SECONDS = 99 * 3600 + 59 * 60 + 59;
-        const LANG_PREFIXES = ['/hi', '/es', '/fr', '/de', '/pt', '/ru', '/ja', '/zh', '/ar'];
-        const BASE_TITLE = 'Online Countdown Timer – Timer Clock';
-        const RING_CIRCUMFERENCE = 2 * Math.PI * 130;
+    var MAX_SECONDS = 99 * 3600 + 59 * 60 + 59;
+    var RING_RADIUS = 130;
+    var RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+    var BASE_TITLE = 'Online Countdown Timer – Timer Clock';
+    var LANG_PREFIXES = ['/hi', '/es', '/fr', '/de', '/pt', '/ru', '/ja', '/zh', '/ar'];
+    var LANG_LABELS = {
+        en: 'English', hi: 'हिंदी', es: 'Español', fr: 'Français', de: 'Deutsch',
+        pt: 'Português', ru: 'Русский', ja: '日本語', zh: '中文', ar: 'العربية'
+    };
 
-        const LANG_LABELS = {
-            'en': 'English', 'hi': 'हिंदी', 'es': 'Español', 'fr': 'Français',
-            'de': 'Deutsch', 'pt': 'Português', 'ru': 'Русский', 'ja': '日本語',
-            'zh': '中文', 'ar': 'العربية'
-        };
-
-        function normalisePath(p) {
-            if (!p) return '/';
-            if (p.length > 1 && p.endsWith('/')) return p.slice(0, -1);
-            return p;
+    function normalisePath(p) {
+        if (!p) return '/';
+        if (p.length > 1 && p.charAt(p.length - 1) === '/') return p.slice(0, -1);
+        return p;
+    }
+    function detectLang() {
+        var p = normalisePath(window.location.pathname);
+        for (var i = 0; i < LANG_PREFIXES.length; i++) {
+            var pre = LANG_PREFIXES[i];
+            if (p === pre || p.indexOf(pre + '/') === 0) return pre.slice(1);
         }
-        function stripLang(path) {
-            const p = normalisePath(path || '/');
-            for (let i = 0; i < LANG_PREFIXES.length; i++) {
-                const pre = LANG_PREFIXES[i];
-                if (p === pre) return '/';
-                if (p.indexOf(pre + '/') === 0) return p.slice(pre.length) || '/';
-            }
-            return p;
+        return 'en';
+    }
+
+    /* ============================================================
+       2. DOM references
+       ============================================================ */
+    var mainTime       = $id('mainTime');
+    var timeDisplayEl  = $id('timeDisplay');
+    var timerDisplayEl = $id('timerDisplay');
+    var statusText     = $id('statusText');
+    var startBtnText   = $id('startBtnText');
+    var startBtn       = $id('startBtn');
+    var playIcon       = $id('playIcon');
+    var pauseIcon      = $id('pauseIcon');
+    var inputHours     = $id('inputHours');
+    var inputMinutes   = $id('inputMinutes');
+    var inputSeconds   = $id('inputSeconds');
+    var muteBtn        = $id('muteBtn');
+    var soundOnIcon    = $id('soundOnIcon');
+    var soundOffIcon   = $id('soundOffIcon');
+    var langBtn        = $id('langBtn');
+    var langBtnLabel   = $id('langBtnLabel');
+    var langDropdown   = $id('langDropdown');
+    var mainContent    = $id('mainContent');
+    var modalOverlay   = $id('modalOverlay');
+    var modalMessage   = $id('modalMessage');
+    var modalOk        = $id('modalOk');
+    var modalCancel    = $id('modalCancel');
+    var toastEl        = $id('toast');
+    var mobileSidebar  = $id('mobileSidebar');
+    var sidebarOverlay = $id('sidebarOverlay');
+    var sidebarLangList    = $id('sidebarLangList');
+    var sidebarLangChevron = $id('sidebarLangChevron');
+    var sidebarLangBtn     = $id('sidebarLangBtn');
+    var mobileMenuBtn      = $id('mobileMenuBtn');
+    var progressRing       = $id('progressRing');
+    var fsBtn              = $id('fsBtn');
+    var fsEnterIcon        = $id('fsEnterIcon');
+    var fsExitIcon         = $id('fsExitIcon');
+
+    if (progressRing) {
+        progressRing.style.strokeDasharray = RING_CIRCUMFERENCE + ' ' + RING_CIRCUMFERENCE;
+        progressRing.style.strokeDashoffset = '0';
+    }
+
+    /* ============================================================
+       3. State
+       ============================================================ */
+    var timerState = 'idle';        // idle | running | paused | finished
+    var configuredSeconds = 60;
+    var sessionMs = 60000;
+    var remainingMs = 60000;
+    var endAt = 0;
+
+    var tickHandle = null;
+    var toastTimer = null;
+    var justFinishedTimer = null;
+
+    var lastText = '';
+    var lastTitle = '';
+    var lastRingOffset = -1;
+    var lastBodyState = '';
+    var lastPresetKey = '';
+    var lastButtonState = '';
+    var lastInputsDisabled = null;
+
+    var audioCtx = null;
+    var isMuted = false;
+    var wakeLock = null;
+    var notifRequested = false;
+
+    var sidebarPrevFocus = null;
+    var bodyPrevOverflow = '';
+
+    var modalPrevFocus = null;
+
+    /* ============================================================
+       4. Rendering
+       ============================================================ */
+    function syncBodyState() {
+        if (timerState !== lastBodyState) {
+            document.body.dataset.timerState = timerState;
+            lastBodyState = timerState;
         }
-        function trapFocus(container, e) {
-            if (!container || e.key !== 'Tab') return;
-            const nodes = container.querySelectorAll(
-                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-            );
-            const list = Array.prototype.filter.call(
-                nodes, (el) => el === document.activeElement || el.getClientRects().length > 0
-            );
-            if (!list.length) return;
-            const first = list[0];
-            const last = list[list.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                try { last.focus(); } catch (_) {}
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                try { first.focus(); } catch (_) {}
-            }
+    }
+
+    function updateProgressRing() {
+        if (!progressRing) return;
+        var fraction;
+        if (timerState === 'running' || timerState === 'paused') {
+            fraction = sessionMs > 0 ? remainingMs / sessionMs : 0;
+        } else if (timerState === 'finished') {
+            fraction = 0;
+        } else {
+            fraction = 1;
         }
-
-        /* ============================================================
-           2. DOM references
-           ============================================================ */
-        const mainTime      = $id('mainTime');
-        const timeDisplayEl = $id('timeDisplay');
-        const timerDisplayEl = $id('timerDisplay');
-        const statusText    = $id('statusText');
-        const startBtnText  = $id('startBtnText');
-        const startBtn      = $id('startBtn');
-        const playIcon      = $id('playIcon');
-        const pauseIcon     = $id('pauseIcon');
-        const inputHours    = $id('inputHours');
-        const inputMinutes  = $id('inputMinutes');
-        const inputSeconds  = $id('inputSeconds');
-        const muteBtn       = $id('muteBtn');
-        const soundOnIcon   = $id('soundOnIcon');
-        const soundOffIcon  = $id('soundOffIcon');
-        const langBtn       = $id('langBtn');
-        const langBtnLabel  = $id('langBtnLabel');
-        const langDropdown  = $id('langDropdown');
-        const mainContent   = $id('mainContent');
-        const modalOverlay  = $id('modalOverlay');
-        const modalBox      = $id('modalBox');
-        const modalMessage  = $id('modalMessage');
-        const modalOk       = $id('modalOk');
-        const modalCancel   = $id('modalCancel');
-        const toastEl       = $id('toast');
-        const mobileSidebar      = $id('mobileSidebar');
-        const sidebarOverlay     = $id('sidebarOverlay');
-        const sidebarLangList    = $id('sidebarLangList');
-        const sidebarLangChevron = $id('sidebarLangChevron');
-        const sidebarLangBtn     = $id('sidebarLangBtn');
-        const mobileMenuBtn      = $id('mobileMenuBtn');
-        const progressRing       = $id('progressRing');
-        const fsBtn              = $id('fsBtn');
-        const fsEnterIcon        = $id('fsEnterIcon');
-        const fsExitIcon         = $id('fsExitIcon');
-
-        if (progressRing) {
-            progressRing.style.strokeDasharray = RING_CIRCUMFERENCE + ' ' + RING_CIRCUMFERENCE;
-            progressRing.style.strokeDashoffset = '0';
+        fraction = Math.max(0, Math.min(1, fraction));
+        var offset = RING_CIRCUMFERENCE * (1 - fraction);
+        if (Math.abs(offset - lastRingOffset) > 0.5) {
+            progressRing.style.strokeDashoffset = offset.toFixed(2);
+            lastRingOffset = offset;
         }
+    }
 
-        /* ============================================================
-           3. Page presets (deep links)
-           ============================================================ */
-        const PAGE_PRESETS = {
-            '/pomodoro-timer': 25 * 60, '/classroom-timer': 10 * 60, '/study-timer': 25 * 60,
-            '/focus-timer': 25 * 60, '/break-timer': 5 * 60, '/homework-timer': 20 * 60,
-            '/exam-countdown': 30 * 60, '/reading-timer': 20 * 60, '/presentation-timer': 10 * 60,
-            '/speech-timer': 5 * 60, '/debate-timer': 4 * 60, '/meditation-timer': 10 * 60,
-            '/breathing-timer': 1 * 60, '/silent-timer': 5 * 60, '/kids-timer': 5 * 60,
-            '/interval-timer': 1 * 60, '/hiit-timer': 30, '/tabata-timer': 20,
-            '/workout-timer': 45, '/exercise-timer': 45, '/rest-timer': 1 * 60,
-            '/boxing-timer': 3 * 60, '/yoga-timer': 1 * 60, '/running-timer': 30 * 60,
-            '/swimming-timer': 30 * 60, '/lap-timer': 1 * 60, '/egg-timer': 5 * 60,
-            '/kitchen-timer': 10 * 60, '/cooking-timer': 15 * 60, '/visual-timer': 5 * 60,
-            '/countdown-timer': 5 * 60, '/chess-clock': 5 * 60
-        };
-
-        /* ============================================================
-           4. State
-           ============================================================ */
-        let timerState = 'idle';          // idle | running | paused | finished
-        let configuredSeconds = 60;
-        let sessionMs = 0;
-        let remainingMs = 0;
-        let endAt = 0;
-
-        let zeroMsgTimeout = null;
-        let justFinishedTimeout = null;
-        let toastTimeout = null;
-
-        let lastText = '';
-        let lastTitle = '';
-        let lastRingOffset = -1;
-        let lastBodyState = '';
-        let lastStatusColor = '';
-
-        let audioCtx = null;
-        let isMuted = false;
-        let wakeLock = null;
-        let notifRequested = false;
-
-        let sidebarPrevFocus = null;
-        let bodyPrevOverflow = '';
-
-        let modalOkHandler = null;
-        let modalCancelHandler = null;
-        let modalPrevFocus = null;
-
-        /* ============================================================
-           5. Rendering
-           ============================================================ */
-        function syncBodyState() {
-            if (timerState !== lastBodyState) {
-                document.body.dataset.timerState = timerState;
-                lastBodyState = timerState;
-            }
+    function updatePresetButtons() {
+        var key = timerState + '|' + configuredSeconds;
+        if (key === lastPresetKey) return;
+        lastPresetKey = key;
+        var buttons = document.querySelectorAll('.preset-btn');
+        for (var i = 0; i < buttons.length; i++) {
+            var btn = buttons[i];
+            var mins = parseInt(btn.getAttribute('data-minutes'), 10);
+            var active = (timerState === 'idle' && mins * 60 === configuredSeconds);
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         }
+    }
 
-        function updateProgressRing() {
-            if (!progressRing) return;
-            let fraction;
-            if (timerState === 'running' || timerState === 'paused') {
-                fraction = sessionMs > 0 ? remainingMs / sessionMs : 0;
-            } else if (timerState === 'finished') {
-                fraction = 0;
-            } else {
-                fraction = 1;
-            }
-            fraction = Math.max(0, Math.min(1, fraction));
-            const offset = RING_CIRCUMFERENCE * (1 - fraction);
-            if (Math.abs(offset - lastRingOffset) > 0.5) {
-                progressRing.style.strokeDashoffset = offset.toFixed(2);
-                lastRingOffset = offset;
-            }
+    function updateInputsDisabled() {
+        var disable = (timerState === 'running' || timerState === 'paused');
+        if (disable === lastInputsDisabled) return;
+        lastInputsDisabled = disable;
+        inputHours.disabled = disable;
+        inputMinutes.disabled = disable;
+        inputSeconds.disabled = disable;
+        var presets = document.querySelectorAll('.preset-btn');
+        for (var i = 0; i < presets.length; i++) {
+            presets[i].disabled = disable;
         }
+    }
 
-        function render() {
-            const active = (timerState === 'running' || timerState === 'paused');
-            let secs;
-            if (active)                    secs = Math.ceil(Math.max(0, remainingMs) / 1000);
-            else if (timerState === 'finished') secs = 0;
-            else                           secs = configuredSeconds;
-
-            const h = Math.floor(secs / 3600);
-            const m = Math.floor((secs % 3600) / 60);
-            const s = secs % 60;
-            const txt = pad2(h) + ':' + pad2(m) + ':' + pad2(s);
-
-            if (txt !== lastText) {
-                mainTime.textContent = txt;
-                timeDisplayEl.setAttribute('aria-label', 'Timer display: ' + txt);
-                lastText = txt;
-            }
-            updateProgressRing();
-            updateDocumentTitle();
-            syncBodyState();
+    function updateStartButtonUI() {
+        if (timerState === lastButtonState) return;
+        lastButtonState = timerState;
+        if (timerState === 'running') {
+            playIcon.style.display = 'none';
+            pauseIcon.style.display = 'block';
+            startBtnText.textContent = 'Pause';
+            startBtn.setAttribute('aria-label', 'Pause timer');
+            startBtn.classList.add('paused');
+        } else if (timerState === 'paused') {
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            startBtnText.textContent = 'Resume';
+            startBtn.setAttribute('aria-label', 'Resume timer');
+            startBtn.classList.remove('paused');
+        } else if (timerState === 'finished') {
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            startBtnText.textContent = 'Restart';
+            startBtn.setAttribute('aria-label', 'Restart timer');
+            startBtn.classList.remove('paused');
+        } else {
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            startBtnText.textContent = 'Start';
+            startBtn.setAttribute('aria-label', 'Start timer');
+            startBtn.classList.remove('paused');
         }
+    }
 
-        function updateDocumentTitle() {
-            let title;
-            if (timerState === 'running' || timerState === 'paused') {
-                const secs = Math.ceil(Math.max(0, remainingMs) / 1000);
-                const h = Math.floor(secs / 3600);
-                const m = Math.floor((secs % 3600) / 60);
-                const s = secs % 60;
-                const short = h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : pad2(m) + ':' + pad2(s);
-                title = (timerState === 'paused' ? 'Paused: ' : '') + short + ' – Timer Clock';
-            } else if (timerState === 'finished') {
-                title = "Time's up! – Timer Clock";
-            } else {
-                title = BASE_TITLE;
-            }
-            if (title !== lastTitle) { document.title = title; lastTitle = title; }
+    function render() {
+        var active = (timerState === 'running' || timerState === 'paused');
+        var secs;
+        if (active) secs = Math.ceil(Math.max(0, remainingMs) / 1000);
+        else if (timerState === 'finished') secs = 0;
+        else secs = configuredSeconds;
+
+        var h = Math.floor(secs / 3600);
+        var m = Math.floor((secs % 3600) / 60);
+        var s = secs % 60;
+        var txt = pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+
+        if (txt !== lastText) {
+            mainTime.textContent = txt;
+            timeDisplayEl.setAttribute('aria-label', 'Timer display: ' + txt);
+            lastText = txt;
         }
 
-        function setStatus(text, color) {
-            const c = color || 'var(--text-muted)';
-            if (statusText.textContent === text && lastStatusColor === c) return;
-            lastStatusColor = c;
-            statusText.textContent = text;
-            statusText.style.color = c;
+        updateProgressRing();
+        updateDocumentTitle();
+        syncBodyState();
+        updatePresetButtons();
+        updateInputsDisabled();
+        updateStartButtonUI();
+    }
+
+    function updateDocumentTitle() {
+        var title;
+        if (timerState === 'running' || timerState === 'paused') {
+            var secs = Math.ceil(Math.max(0, remainingMs) / 1000);
+            var h = Math.floor(secs / 3600);
+            var m = Math.floor((secs % 3600) / 60);
+            var s = secs % 60;
+            var timeStr = h > 0 ? (h + ':' + pad2(m) + ':' + pad2(s)) : (pad2(m) + ':' + pad2(s));
+            title = timeStr + (timerState === 'paused' ? ' (Paused)' : '') + ' – Timer Clock';
+        } else if (timerState === 'finished') {
+            title = 'Time is up! – Timer Clock';
+        } else {
+            title = BASE_TITLE;
+        }
+        if (title !== lastTitle) {
+            document.title = title;
+            lastTitle = title;
+        }
+    }
+
+    function setStatusText(text) {
+        if (statusText.textContent === text) return;
+        statusText.textContent = text;
+        statusText.classList.remove('status-pulse');
+        void statusText.offsetWidth;
+        statusText.classList.add('status-pulse');
+        if (statusText._pulseTimer) clearTimeout(statusText._pulseTimer);
+        statusText._pulseTimer = setTimeout(function () {
             statusText.classList.remove('status-pulse');
-            void statusText.offsetWidth;
-            statusText.classList.add('status-pulse');
-        }
+        }, 500);
+    }
 
-        function setStartButton(kind) {
-            const text = kind === 'running' ? 'Pause' : (kind === 'paused' ? 'Resume' : 'Start');
-            startBtnText.textContent = text;
-            startBtn.setAttribute('aria-label', text + ' timer');
-            startBtn.classList.toggle('paused', kind === 'paused');
-            playIcon.style.display  = kind === 'running' ? 'none' : 'block';
-            pauseIcon.style.display = kind === 'running' ? 'block' : 'none';
-        }
+    /* ============================================================
+       5. Input handling
+       ============================================================ */
+    function readInputs() {
+        var h = clampInt(inputHours.value, 0, 99);
+        var m = clampInt(inputMinutes.value, 0, 59);
+        var s = clampInt(inputSeconds.value, 0, 59);
+        return h * 3600 + m * 60 + s;
+    }
 
-        function setInputsDisabled(disabled) {
-            inputHours.disabled = disabled;
-            inputMinutes.disabled = disabled;
-            inputSeconds.disabled = disabled;
-        }
+    function setInputsFromSeconds(secs) {
+        var h = Math.floor(secs / 3600);
+        var m = Math.floor((secs % 3600) / 60);
+        var s = secs % 60;
+        inputHours.value = h;
+        inputMinutes.value = m;
+        inputSeconds.value = s;
+    }
 
-        /* ============================================================
-           6. Input handling
-           ============================================================ */
-        function readInputs() {
-            const h = clampInt(inputHours.value, 0, 99);
-            const m = clampInt(inputMinutes.value, 0, 59);
-            const s = clampInt(inputSeconds.value, 0, 59);
-            return Math.min(h * 3600 + m * 60 + s, MAX_SECONDS);
-        }
-
-        function writeInputs(totalSecs) {
-            const t = Math.min(Math.max(0, Math.floor(totalSecs) || 0), MAX_SECONDS);
-            inputHours.value   = String(Math.floor(t / 3600));
-            inputMinutes.value = String(Math.floor((t % 3600) / 60));
-            inputSeconds.value = String(t % 60);
-        }
-
-        function setupInput(input, max) {
-            input.addEventListener('focus', () => { try { input.select(); } catch (_) {} });
-
-            input.addEventListener('keydown', (e) => {
-                if (e.ctrlKey || e.metaKey || e.altKey) return;
-                if (['e', 'E', '+', '-', '.', ','].indexOf(e.key) !== -1) e.preventDefault();
-                if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
-            });
-
-            input.addEventListener('input', () => {
-                const cleaned = input.value.replace(/[^0-9]/g, '');
-                if (cleaned !== input.value) input.value = cleaned;
-                if (input.value !== '') {
-                    const val = parseInt(input.value, 10);
-                    if (!isNaN(val) && val > max) {
-                        input.value = String(max);
-                        try { input.setSelectionRange(input.value.length, input.value.length); } catch (_) {}
-                    }
-                }
-                syncFromInputs();
-            });
-
-            input.addEventListener('blur', () => {
-                let val = parseInt(input.value, 10);
-                if (isNaN(val) || val < 0) val = 0;
-                if (val > max) val = max;
-                const normalized = String(val);
-                if (input.value !== normalized) input.value = normalized;
-                syncFromInputs();
-            });
-        }
-
-        setupInput(inputHours, 99);
-        setupInput(inputMinutes, 59);
-        setupInput(inputSeconds, 59);
-
-        function syncFromInputs() {
-            if (timerState === 'running' || timerState === 'paused') return;
-            configuredSeconds = readInputs();
-            timerState = 'idle';
-            sessionMs = 0;
-            remainingMs = 0;
-            endAt = 0;
-            clearTimeout(zeroMsgTimeout);
-            zeroMsgTimeout = null;
-            setInputsDisabled(false);
-            setStatus('READY');
-            setStartButton('ready');
+    function onInputsChanged() {
+        var secs = readInputs();
+        configuredSeconds = secs;
+        if (timerState === 'idle' || timerState === 'finished') {
+            sessionMs = secs * 1000;
+            remainingMs = sessionMs;
+            lastText = '';
+            lastRingOffset = -1;
             render();
-            matchPresetHighlight(configuredSeconds);
         }
+    }
 
-        function matchPresetHighlight(seconds) {
-            const valid = seconds > 0 && seconds % 60 === 0;
-            const mins = seconds / 60;
-            const buttons = document.querySelectorAll('.preset-btn');
-            for (let i = 0; i < buttons.length; i++) {
-                const b = buttons[i];
-                const on = valid && parseInt(b.dataset.minutes, 10) === mins;
-                b.classList.toggle('active', on);
-                b.setAttribute('aria-pressed', on ? 'true' : 'false');
-            }
-        }
+    function restrictNumeric(e) {
+        var allowed = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Home', 'End', 'Enter', 'Escape'];
+        if (allowed.indexOf(e.key) !== -1) return;
+        if ((e.ctrlKey || e.metaKey) && 'acvxz'.indexOf(e.key.toLowerCase()) !== -1) return;
+        if (!/^[0-9]$/.test(e.key)) e.preventDefault();
+    }
 
-        /* ============================================================
-           7. Toast
-           ============================================================ */
-        function showToast(msg) {
-            if (!toastEl) return;
-            toastEl.textContent = msg;
+    /* ============================================================
+       6. Toast
+       ============================================================ */
+    function showToast(message, duration) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
             toastEl.classList.remove('show');
-            void toastEl.offsetWidth;
-            toastEl.classList.add('show');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 2400);
-        }
+            toastTimer = null;
+        }, duration || 2200);
+    }
 
-        /* ============================================================
-           8. Sound
-           ============================================================ */
-        function initAudio() {
-            if (!audioCtx) {
-                try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
-                catch (_) { return; }
-            }
-            if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-        }
-
-        function playBeep() {
-            if (isMuted || !audioCtx) return;
-            const schedule = () => {
-                try {
-                    const beep = (delay, freq, dur) => {
-                        const osc = audioCtx.createOscillator();
-                        const gain = audioCtx.createGain();
-                        const t0 = audioCtx.currentTime + delay;
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(freq, t0);
-                        gain.gain.setValueAtTime(0, t0);
-                        gain.gain.linearRampToValueAtTime(0.14, t0 + 0.01);
-                        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-                        osc.connect(gain);
-                        gain.connect(audioCtx.destination);
-                        osc.start(t0);
-                        osc.stop(t0 + dur + 0.02);
-                    };
-                    beep(0, 880, 0.18);
-                    beep(0.30, 880, 0.18);
-                    beep(0.60, 880, 0.18);
-                    beep(0.95, 1046, 0.25);
-                } catch (_) {}
-            };
-            if (audioCtx.state === 'suspended') audioCtx.resume().then(schedule).catch(() => {});
-            else schedule();
-        }
-
-        function applyMuteUI() {
-            muteBtn.setAttribute('aria-label', isMuted ? 'Unmute' : 'Mute');
-            muteBtn.classList.toggle('muted', isMuted);
-            soundOnIcon.style.display  = isMuted ? 'none' : 'block';
-            soundOffIcon.style.display = isMuted ? 'block' : 'none';
-        }
-
-        function toggleMute() { isMuted = !isMuted; applyMuteUI(); }
-
-        /* ============================================================
-           9. Notifications
-           ============================================================ */
-        async function maybeRequestNotification() {
-            if (notifRequested) return;
-            notifRequested = true;
-            if (!('Notification' in window)) return;
-            if (Notification.permission !== 'default') return;
-            try { await Notification.requestPermission(); } catch (_) {}
-        }
-
-        function showFinishNotification() {
-            if (!('Notification' in window)) return;
-            if (Notification.permission !== 'granted') return;
-            if (!document.hidden) return;
+    /* ============================================================
+       7. Audio
+       ============================================================ */
+    function ensureAudioCtx() {
+        if (!audioCtx) {
             try {
-                const n = new Notification("Time's up!", {
-                    body: 'Your timer has finished.',
-                    icon: 'https://timerclock.app/favicon.ico',
-                    badge: 'https://timerclock.app/favicon.ico',
-                    tag: 'timer-finished',
-                    requireInteraction: true,
-                    silent: isMuted
-                });
-                n.onclick = () => { try { window.focus(); } catch (_) {} n.close(); };
-            } catch (_) {}
-        }
-
-        /* ============================================================
-           10. Confetti (dark-mode aware)
-           ============================================================ */
-        function launchConfetti() {
-            if (prefersReducedMotion()) return;
-            const display = document.querySelector('.timer-display');
-            if (!display) return;
-            const colors = prefersDark()
-                ? ['#ffffff','#e5e5e5','#cccccc','#aaaaaa','#888888','#f0f0f0']
-                : ['#111111','#222222','#444444','#666666','#888888','#aaaaaa'];
-            const rect = display.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const count = 55;
-            for (let i = 0; i < count; i++) {
-                const p = document.createElement('div');
-                p.className = 'confetti-piece';
-                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
-                const dist = 100 + Math.random() * 320;
-                const tx = Math.cos(angle) * dist;
-                const ty = Math.sin(angle) * dist + 180;
-                const rot = (Math.random() * 720 - 360).toFixed(0) + 'deg';
-                const size = (4 + Math.random() * 8).toFixed(1);
-                p.style.cssText =
-                    'left:' + cx + 'px;' +
-                    'top:' + cy + 'px;' +
-                    'background:' + colors[Math.floor(Math.random() * colors.length)] + ';' +
-                    '--tx:' + tx.toFixed(1) + 'px;' +
-                    '--ty:' + ty.toFixed(1) + 'px;' +
-                    '--rot:' + rot + ';' +
-                    'width:' + size + 'px;' +
-                    'height:' + size + 'px;' +
-                    'border-radius:' + (Math.random() > 0.5 ? '50%' : '2px') + ';' +
-                    'animation-delay:' + (Math.random() * 0.15).toFixed(2) + 's;' +
-                    'animation-duration:' + (1.7 + Math.random() * 1.3).toFixed(2) + 's;';
-                document.body.appendChild(p);
-                setTimeout(() => { try { p.remove(); } catch (_) {} }, 3400);
+                var Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            } catch (e) {
+                audioCtx = null;
             }
         }
-
-        /* ============================================================
-           11. Ripples
-           ============================================================ */
-        function attachRipple(el) {
-            if (!el || el.dataset.rippleBound === '1') return;
-            el.dataset.rippleBound = '1';
-            el.addEventListener('click', (e) => {
-                if (prefersReducedMotion()) return;
-                const rect = el.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const ripple = document.createElement('span');
-                ripple.className = 'ripple';
-                ripple.style.width = size + 'px';
-                ripple.style.height = size + 'px';
-                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-                ripple.style.top  = (e.clientY - rect.top  - size / 2) + 'px';
-                el.appendChild(ripple);
-                setTimeout(() => { try { ripple.remove(); } catch (_) {} }, 700);
-            });
+        return audioCtx;
+    }
+    function primeAudio() {
+        try {
+            var ctx = ensureAudioCtx();
+            if (ctx && ctx.state === 'suspended') {
+                ctx.resume().catch(function () {});
+            }
+        } catch (e) {}
+    }
+    function playBeep() {
+        var ctx = ensureAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') {
+            ctx.resume().catch(function () {});
         }
-        function bindRipples() {
-            document.querySelectorAll('.btn, .btn-icon, .preset-btn').forEach(attachRipple);
+        var now = ctx.currentTime;
+        for (var i = 0; i < 3; i++) {
+            var start = now + i * 0.35;
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(0.4, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.3);
         }
+    }
 
-        /* ============================================================
-           12. Ticking (Web Worker + fallback)
-           ============================================================ */
-        const WORKER_SRC =
-            "let id = null;\n" +
-            "self.onmessage = function (e) {\n" +
-            "  if (e.data === 'start') {\n" +
-            "    if (id !== null) clearInterval(id);\n" +
-            "    id = setInterval(function () { self.postMessage('tick'); }, 200);\n" +
-            "  } else if (e.data === 'stop') {\n" +
-            "    if (id !== null) { clearInterval(id); id = null; }\n" +
-            "  }\n" +
-            "};\n";
-
-        let tickWorker = null;
-        let workerUrl = null;
-        let fallbackInterval = null;
-
-        function ensureWorker() {
-            if (tickWorker) return tickWorker;
+    /* ============================================================
+       8. Notifications
+       ============================================================ */
+    function requestNotificationPermission() {
+        if (notifRequested) return;
+        notifRequested = true;
+        if (!('Notification' in window)) return;
+        if (Notification.permission === 'default') {
             try {
-                workerUrl = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'application/javascript' }));
-                tickWorker = new Worker(workerUrl);
-                tickWorker.onmessage = () => { if (timerState === 'running') tick(); };
-                tickWorker.onerror = () => { destroyWorker(); startFallback(); };
-            } catch (_) {
-                tickWorker = null;
-            }
-            return tickWorker;
+                Notification.requestPermission().catch(function () {});
+            } catch (e) {}
         }
-        function startFallback() {
-            stopFallback();
-            fallbackInterval = setInterval(() => { if (timerState === 'running') tick(); }, 200);
-        }
-        function stopFallback() {
-            if (fallbackInterval) { clearInterval(fallbackInterval); fallbackInterval = null; }
-        }
-        function startTicking() {
-            const w = ensureWorker();
-            if (w) {
-                try { w.postMessage('start'); }
-                catch (_) { startFallback(); }
+    }
+    function showNotification() {
+        if (!('Notification' in window)) return;
+        if (Notification.permission !== 'granted') return;
+        try {
+            var minutes = Math.round(configuredSeconds / 60);
+            var label;
+            if (configuredSeconds < 60) {
+                label = configuredSeconds + ' second' + (configuredSeconds === 1 ? '' : 's');
+            } else if (configuredSeconds < 3600) {
+                label = minutes + ' minute' + (minutes === 1 ? '' : 's');
             } else {
-                startFallback();
+                var hrs = Math.round(configuredSeconds / 3600);
+                label = hrs + ' hour' + (hrs === 1 ? '' : 's');
             }
-        }
-        function stopTicking() {
-            if (tickWorker) { try { tickWorker.postMessage('stop'); } catch (_) {} }
-            stopFallback();
-        }
-        function destroyWorker() {
-            if (tickWorker) {
-                try { tickWorker.terminate(); } catch (_) {}
-                tickWorker = null;
-            }
-            if (workerUrl) {
-                try { URL.revokeObjectURL(workerUrl); } catch (_) {}
-                workerUrl = null;
-            }
-        }
+            new Notification('Timer finished!', {
+                body: 'Your ' + label + ' timer has ended.',
+                icon: 'https://timerclock.app/favicon.ico',
+                tag: 'timer-finished'
+            });
+        } catch (e) {}
+    }
 
-        /* ============================================================
-           13. Core timer logic
-           ============================================================ */
-        function tick() {
-            if (timerState !== 'running') return;
+    /* ============================================================
+       9. Wake Lock
+       ============================================================ */
+    async function requestWakeLock() {
+        if (!('wakeLock' in navigator)) return;
+        try {
+            if (wakeLock) return;
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeLock.addEventListener('release', function () {
+                wakeLock = null;
+            });
+        } catch (e) {
+            wakeLock = null;
+        }
+    }
+    async function releaseWakeLock() {
+        if (wakeLock) {
+            try { await wakeLock.release(); } catch (e) {}
+            wakeLock = null;
+        }
+    }
+
+    /* ============================================================
+       10. Timer control
+       ============================================================ */
+    function startTicking() {
+        stopTicking();
+        tickHandle = setInterval(function () {
             remainingMs = Math.max(0, endAt - Date.now());
             if (remainingMs <= 0) {
+                remainingMs = 0;
                 finishTimer();
                 return;
             }
             render();
+        }, 100);
+    }
+    function stopTicking() {
+        if (tickHandle) {
+            clearInterval(tickHandle);
+            tickHandle = null;
         }
+    }
 
-        async function requestWakeLock() {
-            if (!('wakeLock' in navigator)) return;
-            try { wakeLock = await navigator.wakeLock.request('screen'); } catch (_) {}
+    function removeJustFinished() {
+        if (justFinishedTimer) {
+            clearTimeout(justFinishedTimer);
+            justFinishedTimer = null;
         }
-        function releaseWakeLock() {
-            if (wakeLock) { try { wakeLock.release(); } catch (_) {} wakeLock = null; }
-        }
+        document.body.classList.remove('just-finished');
+    }
 
-        function startTimer() {
-            if (timerState === 'running' || timerState === 'paused') return;
-            const secs = readInputs();
-            if (secs <= 0) {
-                showToast('Please set a time greater than zero');
-                return;
-            }
-            initAudio();
-            configuredSeconds = secs;
-            sessionMs = secs * 1000;
-            remainingMs = sessionMs;
-            endAt = Date.now() + remainingMs;
-            timerState = 'running';
-            setInputsDisabled(true);
-            setStatus('RUNNING');
-            setStartButton('running');
-            matchPresetHighlight(0);
-            render();
-            startTicking();
-            requestWakeLock();
-            maybeRequestNotification();
+    function startTimer() {
+        if (timerState !== 'idle' && timerState !== 'finished') return;
+        var secs = readInputs();
+        if (secs <= 0) {
+            showToast('Please set a time greater than zero.');
+            return;
         }
+        removeJustFinished();
+        configuredSeconds = secs;
+        sessionMs = secs * 1000;
+        remainingMs = sessionMs;
+        endAt = Date.now() + remainingMs;
+        timerState = 'running';
+        lastText = '';
+        syncBodyState();
+        setStatusText('RUNNING');
+        requestWakeLock();
+        requestNotificationPermission();
+        startTicking();
+        render();
+    }
 
-        function pauseTimer() {
-            if (timerState !== 'running') return;
-            remainingMs = Math.max(0, endAt - Date.now());
-            timerState = 'paused';
-            stopTicking();
-            setStatus('PAUSED');
-            setStartButton('paused');
-            render();
-            releaseWakeLock();
+    function pauseTimer() {
+        if (timerState !== 'running') return;
+        remainingMs = Math.max(0, endAt - Date.now());
+        timerState = 'paused';
+        stopTicking();
+        releaseWakeLock();
+        syncBodyState();
+        setStatusText('PAUSED');
+        render();
+    }
+
+    function resumeTimer() {
+        if (timerState !== 'paused') return;
+        if (remainingMs <= 0) remainingMs = sessionMs;
+        endAt = Date.now() + remainingMs;
+        timerState = 'running';
+        syncBodyState();
+        setStatusText('RUNNING');
+        requestWakeLock();
+        startTicking();
+        render();
+    }
+
+    function resetTimer() {
+        stopTicking();
+        releaseWakeLock();
+        removeJustFinished();
+        timerState = 'idle';
+        sessionMs = configuredSeconds * 1000;
+        remainingMs = sessionMs;
+        endAt = 0;
+        lastText = '';
+        lastRingOffset = -1;
+        syncBodyState();
+        setStatusText('READY');
+        render();
+    }
+
+    function finishTimer() {
+        stopTicking();
+        releaseWakeLock();
+        timerState = 'finished';
+        remainingMs = 0;
+        syncBodyState();
+        setStatusText("TIME'S UP");
+        document.body.classList.add('just-finished');
+        justFinishedTimer = setTimeout(function () {
+            document.body.classList.remove('just-finished');
+            justFinishedTimer = null;
+        }, 1000);
+        if (!isMuted) playBeep();
+        showNotification();
+        render();
+    }
+
+    function toggleTimer() {
+        if (timerState === 'running') pauseTimer();
+        else if (timerState === 'paused') resumeTimer();
+        else startTimer();
+    }
+
+    function setPreset(minutes) {
+        var secs = Math.min(minutes * 60, MAX_SECONDS);
+        stopTicking();
+        releaseWakeLock();
+        removeJustFinished();
+        timerState = 'idle';
+        configuredSeconds = secs;
+        sessionMs = secs * 1000;
+        remainingMs = sessionMs;
+        endAt = 0;
+        setInputsFromSeconds(secs);
+        lastText = '';
+        lastRingOffset = -1;
+        syncBodyState();
+        setStatusText('READY');
+        render();
+    }
+
+    /* ============================================================
+       11. Mute
+       ============================================================ */
+    function toggleMute() {
+        isMuted = !isMuted;
+        if (isMuted) {
+            muteBtn.classList.add('muted');
+            soundOnIcon.style.display = 'none';
+            soundOffIcon.style.display = 'block';
+            muteBtn.setAttribute('aria-label', 'Unmute');
+            muteBtn.title = 'Unmute sound';
+        } else {
+            muteBtn.classList.remove('muted');
+            soundOnIcon.style.display = 'block';
+            soundOffIcon.style.display = 'none';
+            muteBtn.setAttribute('aria-label', 'Mute');
+            muteBtn.title = 'Mute sound';
         }
+    }
 
-        function resumeTimer() {
-            if (timerState !== 'paused') return;
-            if (remainingMs <= 0) { finishTimer(); return; }
-            initAudio();
-            endAt = Date.now() + remainingMs;
-            timerState = 'running';
-            setStatus('RUNNING');
-            setStartButton('running');
-            render();
-            startTicking();
-            requestWakeLock();
-        }
-
-        function toggleTimer() {
-            if (timerState === 'running') pauseTimer();
-            else if (timerState === 'paused') resumeTimer();
-            else startTimer();
-        }
-
-        function finishTimer() {
-            stopTicking();
-            releaseWakeLock();
-            timerState = 'finished';
-            remainingMs = 0;
-            setInputsDisabled(false);
-            setStatus("TIME'S UP!", 'var(--danger)');
-            setStartButton('ready');
-            render();
-            playBeep();
-            showFinishNotification();
-            launchConfetti();
-            document.body.classList.add('just-finished');
-            clearTimeout(justFinishedTimeout);
-            justFinishedTimeout = setTimeout(() => document.body.classList.remove('just-finished'), 1000);
-        }
-
-        function resetTimer() {
-            stopTicking();
-            releaseWakeLock();
-            timerState = 'idle';
-            sessionMs = 0;
-            remainingMs = 0;
-            endAt = 0;
-            setInputsDisabled(false);
-            configuredSeconds = readInputs();
-            setStatus('READY');
-            setStartButton('ready');
-            render();
-            matchPresetHighlight(configuredSeconds);
-        }
-
-        function setPreset(mins) {
-            stopTicking();
-            releaseWakeLock();
-            timerState = 'idle';
-            sessionMs = 0;
-            remainingMs = 0;
-            endAt = 0;
-            setInputsDisabled(false);
-            writeInputs(mins * 60);
-            syncFromInputs();
-            showToast('Timer set to ' + mins + (mins === 1 ? ' minute' : ' minutes'));
-        }
-
-        /* ============================================================
-           14. Fullscreen
-           ============================================================ */
-        function toggleFullscreen() {
-            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-            if (isFs) {
-                exitFullscreen();
-                return;
-            }
-            const el = mainContent;
-            const req = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen;
-            if (!req) {
-                showToast('Fullscreen is not supported on this device');
-                return;
-            }
+    /* ============================================================
+       12. Fullscreen
+       ============================================================ */
+    function toggleFullscreen() {
+        var isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+        if (!isFs) {
+            var el = mainContent;
             try {
-                const p = req.call(el);
-                if (p && typeof p.catch === 'function') p.catch(() => {});
-            } catch (_) {}
+                if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+                else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+                else if (el.msRequestFullscreen) el.msRequestFullscreen();
+            } catch (e) {}
+        } else {
+            exitFullscreen();
         }
+    }
+    function exitFullscreen() {
+        try {
+            if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            else if (document.msExitFullscreen) document.msExitFullscreen();
+        } catch (e) {}
+    }
+    function onFullscreenChange() {
+        var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+        if (isFs) {
+            fsEnterIcon.style.display = 'none';
+            fsExitIcon.style.display = 'block';
+            fsBtn.setAttribute('aria-label', 'Exit fullscreen clock');
+            fsBtn.title = 'Exit fullscreen (Esc)';
+        } else {
+            fsEnterIcon.style.display = 'block';
+            fsExitIcon.style.display = 'none';
+            fsBtn.setAttribute('aria-label', 'Enter fullscreen clock');
+            fsBtn.title = 'Fullscreen clock';
+        }
+    }
 
-        function exitFullscreen() {
-            if (document.exitFullscreen) {
-                document.exitFullscreen().catch(() => {});
-            } else if (document.webkitExitFullscreen) {
-                try { document.webkitExitFullscreen(); } catch (_) {}
-            } else if (document.webkitCancelFullScreen) {
-                try { document.webkitCancelFullScreen(); } catch (_) {}
-            }
-        }
-
-        function onFullscreenChange() {
-            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-            fsEnterIcon.style.display = isFs ? 'none' : 'block';
-            fsExitIcon.style.display  = isFs ? 'block' : 'none';
-            fsBtn.setAttribute('aria-label', isFs ? 'Exit fullscreen' : 'Enter fullscreen clock');
-            fsBtn.title = isFs ? 'Exit fullscreen (Esc)' : 'Fullscreen clock';
-        }
-        document.addEventListener('fullscreenchange', onFullscreenChange);
-        document.addEventListener('webkitfullscreenchange', onFullscreenChange);
-
-        /* ============================================================
-           15. Language dropdown
-           ============================================================ */
-        function toggleLangDropdown(event) {
-            if (event) event.stopPropagation();
-            const isOpen = langDropdown.classList.contains('show');
-            if (isOpen) closeLangDropdown();
-            else {
-                langDropdown.classList.add('show');
-                langBtn.setAttribute('aria-expanded', 'true');
-            }
-        }
-        function closeLangDropdown() {
-            langDropdown.classList.remove('show');
-            langBtn.setAttribute('aria-expanded', 'false');
-        }
-        document.addEventListener('click', (e) => {
-            if (langBtn.contains(e.target) || langDropdown.contains(e.target)) return;
+    /* ============================================================
+       13. Language dropdown
+       ============================================================ */
+    function toggleLangDropdown(e) {
+        if (e) { e.stopPropagation(); }
+        if (langDropdown.classList.contains('show')) closeLangDropdown();
+        else openLangDropdown();
+    }
+    function openLangDropdown() {
+        langDropdown.classList.add('show');
+        langBtn.setAttribute('aria-expanded', 'true');
+        setTimeout(function () {
+            document.addEventListener('click', onDocClickCloseLang);
+            document.addEventListener('keydown', onEscCloseLang);
+        }, 0);
+    }
+    function closeLangDropdown() {
+        langDropdown.classList.remove('show');
+        langBtn.setAttribute('aria-expanded', 'false');
+        document.removeEventListener('click', onDocClickCloseLang);
+        document.removeEventListener('keydown', onEscCloseLang);
+    }
+    function onDocClickCloseLang(e) {
+        if (!langDropdown.contains(e.target) && !langBtn.contains(e.target)) {
             closeLangDropdown();
-        });
+        }
+    }
+    function onEscCloseLang(e) {
+        if (e.key === 'Escape') closeLangDropdown();
+    }
+    function initLangLabel() {
+        var lang = detectLang();
+        if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
+        var links = langDropdown.querySelectorAll('a[data-lang]');
+        for (var i = 0; i < links.length; i++) {
+            links[i].classList.toggle('active', links[i].getAttribute('data-lang') === lang);
+        }
+        var sidebarLinks = sidebarLangList.querySelectorAll('a[data-lang]');
+        for (var j = 0; j < sidebarLinks.length; j++) {
+            sidebarLinks[j].classList.toggle('active', sidebarLinks[j].getAttribute('data-lang') === lang);
+        }
+    }
 
-        /* ============================================================
-           16. Sidebar
-           ============================================================ */
-        function openSidebar() {
-            sidebarPrevFocus = document.activeElement;
-            bodyPrevOverflow = document.body.style.overflow;
-            document.body.style.overflow = 'hidden';
-            mobileSidebar.classList.add('open');
-            mobileSidebar.removeAttribute('inert');
-            mobileSidebar.setAttribute('aria-hidden', 'false');
-            sidebarOverlay.classList.add('active');
-            mobileMenuBtn.setAttribute('aria-expanded', 'true');
-            setTimeout(() => {
-                const first = mobileSidebar.querySelector('.sidebar-item');
-                if (first) try { first.focus(); } catch (_) {}
-            }, 260);
+    /* ============================================================
+       14. Sidebar
+       ============================================================ */
+    function openSidebar() {
+        sidebarPrevFocus = document.activeElement;
+        bodyPrevOverflow = document.body.style.overflow;
+        mobileSidebar.classList.add('open');
+        mobileSidebar.setAttribute('aria-hidden', 'false');
+        mobileSidebar.removeAttribute('inert');
+        sidebarOverlay.classList.add('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function () {
+            var first = mobileSidebar.querySelector('.sidebar-item');
+            if (first) first.focus();
+        }, 100);
+    }
+    function closeSidebar() {
+        if (!mobileSidebar.classList.contains('open')) return;
+        mobileSidebar.classList.remove('open');
+        mobileSidebar.setAttribute('aria-hidden', 'true');
+        mobileSidebar.setAttribute('inert', '');
+        sidebarOverlay.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = bodyPrevOverflow || '';
+        if (sidebarPrevFocus && sidebarPrevFocus.focus) {
+            try { sidebarPrevFocus.focus(); } catch (e) {}
         }
-        function closeSidebar() {
-            if (!mobileSidebar.classList.contains('open')) return;
-            mobileSidebar.classList.remove('open');
-            mobileSidebar.setAttribute('aria-hidden', 'true');
-            sidebarOverlay.classList.remove('active');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = bodyPrevOverflow || '';
-            setTimeout(() => {
-                if (!mobileSidebar.classList.contains('open')) {
-                    mobileSidebar.setAttribute('inert', '');
-                }
-            }, 500);
-            if (sidebarPrevFocus) try { sidebarPrevFocus.focus(); } catch (_) {}
+        sidebarPrevFocus = null;
+    }
+    function toggleSidebarLang() {
+        var show = sidebarLangList.classList.toggle('show');
+        sidebarLangBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (sidebarLangChevron) {
+            sidebarLangChevron.style.transform = show ? 'rotate(180deg)' : 'rotate(0deg)';
         }
-        function toggleSidebarLang() {
-            const show = !sidebarLangList.classList.contains('show');
-            sidebarLangList.classList.toggle('show', show);
-            sidebarLangBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
-            if (sidebarLangChevron) sidebarLangChevron.style.transform = show ? 'rotate(180deg)' : '';
-        }
+    }
 
-        /* ============================================================
-           17. Modal
-           ============================================================ */
-        function openModal(msg, onOk, onCancel) {
-            modalPrevFocus = document.activeElement;
-            modalMessage.textContent = msg;
-            modalOkHandler = onOk;
-            modalCancelHandler = onCancel;
-            modalOverlay.classList.remove('hidden');
-            setTimeout(() => { try { modalOk.focus(); } catch (_) {} }, 50);
+    /* ============================================================
+       15. Modal (basic wiring)
+       ============================================================ */
+    function showModal(message, onOk, onCancel) {
+        modalPrevFocus = document.activeElement;
+        modalMessage.textContent = message;
+        modalOverlay.classList.remove('hidden');
+        modalOverlay._onOk = onOk || null;
+        modalOverlay._onCancel = onCancel || null;
+        setTimeout(function () { try { modalOk.focus(); } catch (e) {} }, 50);
+    }
+    function hideModal() {
+        modalOverlay.classList.add('hidden');
+        modalOverlay._onOk = null;
+        modalOverlay._onCancel = null;
+        if (modalPrevFocus && modalPrevFocus.focus) {
+            try { modalPrevFocus.focus(); } catch (e) {}
         }
-        function closeModal() {
-            modalOverlay.classList.add('hidden');
-            modalOkHandler = null;
-            modalCancelHandler = null;
-            if (modalPrevFocus) try { modalPrevFocus.focus(); } catch (_) {}
-        }
-        modalOk.addEventListener('click', () => {
-            const h = modalOkHandler;
-            closeModal();
-            if (h) h();
+        modalPrevFocus = null;
+    }
+    if (modalOk) {
+        modalOk.addEventListener('click', function () {
+            var cb = modalOverlay._onOk;
+            hideModal();
+            if (cb) cb();
         });
-        modalCancel.addEventListener('click', () => {
-            const h = modalCancelHandler;
-            closeModal();
-            if (h) h();
+    }
+    if (modalCancel) {
+        modalCancel.addEventListener('click', function () {
+            var cb = modalOverlay._onCancel;
+            hideModal();
+            if (cb) cb();
         });
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeModal();
-        });
-
-        /* ============================================================
-           18. Keyboard shortcuts
-           ============================================================ */
-        document.addEventListener('keydown', (e) => {
-            const t = e.target;
-            const inInput = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-
-            if (!modalOverlay.classList.contains('hidden')) {
-                if (e.key === 'Tab') trapFocus(modalBox, e);
-                if (e.key === 'Escape') closeModal();
-                return;
+    }
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', function (e) {
+            if (e.target === modalOverlay) {
+                var cb = modalOverlay._onCancel;
+                hideModal();
+                if (cb) cb();
             }
+        });
+    }
 
-            if (mobileSidebar.classList.contains('open')) {
-                if (e.key === 'Tab') {
-                    e.preventDefault();
-                    trapFocus(mobileSidebar, e);
-                    return;
-                }
-                if (e.key === 'Escape') {
-                    closeSidebar();
-                    return;
-                }
-            }
+    /* ============================================================
+       16. Event bindings
+       ============================================================ */
+    // Inputs
+    inputHours.addEventListener('input', onInputsChanged);
+    inputMinutes.addEventListener('input', onInputsChanged);
+    inputSeconds.addEventListener('input', onInputsChanged);
 
-            if (inInput) return;
-            if (e.key === 'Escape') {
-                if (sidebarOverlay.classList.contains('active')) closeSidebar();
-                if (langDropdown.classList.contains('show')) closeLangDropdown();
-                return;
-            }
-            if (e.ctrlKey || e.metaKey || e.altKey) return;
-            if (e.code === 'Space' || e.key === ' ') {
+    inputHours.addEventListener('keydown', restrictNumeric);
+    inputMinutes.addEventListener('keydown', restrictNumeric);
+    inputSeconds.addEventListener('keydown', restrictNumeric);
+
+    [inputHours, inputMinutes, inputSeconds].forEach(function (el) {
+        el.addEventListener('blur', function () {
+            var max = (el === inputHours) ? 99 : 59;
+            el.value = clampInt(el.value, 0, max);
+        });
+        el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
                 e.preventDefault();
                 toggleTimer();
-            } else if (e.key === 'r' || e.key === 'R') {
+            }
+        });
+    });
+
+    // Fullscreen
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+    document.addEventListener('msfullscreenchange', onFullscreenChange);
+
+    // Audio priming (first user gesture)
+    document.addEventListener('pointerdown', primeAudio, { once: true, passive: true });
+    document.addEventListener('keydown', primeAudio, { once: true });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            if (mobileSidebar.classList.contains('open')) {
                 e.preventDefault();
-                resetTimer();
-            } else if (e.key === 'f' || e.key === 'F') {
+                closeSidebar();
+                return;
+            }
+            if (langDropdown.classList.contains('show')) {
                 e.preventDefault();
-                toggleFullscreen();
+                closeLangDropdown();
+                return;
             }
-        });
-
-        /* ============================================================
-           19. Visibility / bfcache
-           ============================================================ */
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') {
-                if (timerState === 'running') {
-                    tick();
-                    if (timerState === 'running') {
-                        startTicking();
-                        requestWakeLock();
-                    }
-                }
+            return;
+        }
+        if (e.repeat) return;
+        var target = e.target;
+        var tag = (target && target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' ||
+            tag === 'A' || tag === 'SELECT') return;
+        if (target && target.isContentEditable) return;
+        if (e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar') {
+            if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+                e.preventDefault();
+                toggleTimer();
             }
-        });
-
-        window.addEventListener('pageshow', (e) => {
-            if (e.persisted && timerState === 'running') {
-                tick();
-                if (timerState === 'running') {
-                    startTicking();
-                    requestWakeLock();
-                }
-            }
-        });
-
-        window.addEventListener('pagehide', () => {
-            stopTicking();
-            destroyWorker();
-            releaseWakeLock();
-        });
-
-        /* ============================================================
-           20. Language detection
-           ============================================================ */
-        function detectLanguage() {
-            const raw = normalisePath(location.pathname);
-            let cur = 'en';
-            for (let i = 0; i < LANG_PREFIXES.length; i++) {
-                const pre = LANG_PREFIXES[i];
-                if (raw === pre || raw.indexOf(pre + '/') === 0) {
-                    cur = pre.slice(1);
-                    break;
-                }
-            }
-            if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[cur] || 'English';
-            document.querySelectorAll('#langDropdown a, #sidebarLangList a').forEach((a) => {
-                a.classList.toggle('active', a.dataset.lang === cur);
-            });
         }
+    });
 
-        /* ============================================================
-           21. Page preset application
-           ============================================================ */
-        function applyPagePreset() {
-            const path = stripLang(location.pathname);
-            const preset = PAGE_PRESETS[path];
-            if (preset) writeInputs(preset);
+    // Pause Wake Lock when tab hidden (browser handles it, but we re-acquire on visibility)
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && timerState === 'running') {
+            requestWakeLock();
         }
+    });
 
-        /* ============================================================
-           22. Init
-           ============================================================ */
-        function init() {
-            detectLanguage();
-            applyPagePreset();
-            syncFromInputs();
-            setInputsDisabled(false);
-            applyMuteUI();
-            bindRipples();
-            render();
-            setTimeout(() => {
-                document.body.classList.add('entrance-done');
-            }, 1300);
-        }
+    /* ============================================================
+       17. Init
+       ============================================================ */
+    initLangLabel();
+    render();
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
-        } else {
-            init();
-        }
+    setTimeout(function () {
+        document.body.classList.add('entrance-done');
+    }, 1500);
     </script>
 </body>
 </html>

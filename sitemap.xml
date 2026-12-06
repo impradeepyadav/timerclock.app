@@ -2,159 +2,542 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <!-- Homepage -->
+  <!-- ============================================================
+       Homepage (English) + language variants
+       ============================================================ -->
   <url>
     <loc>https://timerclock.app/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
   </url>
+
   <url>
-    <loc>https://timerclock.app/hi/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/"/>
+    <loc>https://timerclock.app/hi</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
   </url>
+
   <url>
-    <loc>https://timerclock.app/es/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/"/>
+    <loc>https://timerclock.app/es</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
   </url>
+
   <url>
-    <loc>https://timerclock.app/fr/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/"/>
+    <loc>https://timerclock.app/fr</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
   </url>
+
   <url>
-    <loc>https://timerclock.app/de/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/"/>
+    <loc>https://timerclock.app/de</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
   </url>
+
+  <url>
+    <loc>https://timerclock.app/pt</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/ru</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/ja</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/zh</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/ar</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/"/>
+  </url>
+
+  <!-- ============================================================
+       Tool pages (English + language variants)
+       ============================================================ -->
 
   <!-- Stopwatch -->
   <url>
     <loc>https://timerclock.app/stopwatch</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/stopwatch"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/stopwatch/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar/stopwatch"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
   </url>
+
   <url>
-    <loc>https://timerclock.app/hi/stopwatch/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/stopwatch"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/stopwatch/"/>
+    <loc>https://timerclock.app/hi/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi/stopwatch"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
   </url>
+
   <url>
-    <loc>https://timerclock.app/es/stopwatch/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/stopwatch"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/stopwatch/"/>
+    <loc>https://timerclock.app/es/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es/stopwatch"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
   </url>
+
   <url>
-    <loc>https://timerclock.app/fr/stopwatch/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/stopwatch"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/stopwatch/"/>
+    <loc>https://timerclock.app/fr/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr/stopwatch"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
   </url>
+
   <url>
-    <loc>https://timerclock.app/de/stopwatch/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://timerclock.app/stopwatch"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://timerclock.app/hi/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://timerclock.app/es/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://timerclock.app/fr/stopwatch/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://timerclock.app/de/stopwatch/"/>
+    <loc>https://timerclock.app/de/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de/stopwatch"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
   </url>
 
-  <!-- Tool pages: English URLs -->
-  <url><loc>https://timerclock.app/online-alarm-clock</loc></url>
-  <url><loc>https://timerclock.app/pomodoro-timer</loc></url>
-  <url><loc>https://timerclock.app/1-minute-timer</loc></url>
-  <url><loc>https://timerclock.app/5-minute-timer</loc></url>
-  <url><loc>https://timerclock.app/10-minute-timer</loc></url>
-  <url><loc>https://timerclock.app/15-minute-timer</loc></url>
-  <url><loc>https://timerclock.app/25-minute-timer</loc></url>
-  <url><loc>https://timerclock.app/30-minute-timer</loc></url>
-  <url><loc>https://timerclock.app/1-hour-timer</loc></url>
+  <url>
+    <loc>https://timerclock.app/pt/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
+  </url>
 
-  <!-- Hindi tool pages -->
-  <url><loc>https://timerclock.app/hi/online-alarm-clock/</loc></url>
-  <url><loc>https://timerclock.app/hi/pomodoro-timer/</loc></url>
-  <url><loc>https://timerclock.app/hi/1-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/hi/5-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/hi/10-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/hi/15-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/hi/25-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/hi/30-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/hi/1-hour-timer/</loc></url>
+  <url>
+    <loc>https://timerclock.app/ru/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
+  </url>
 
-  <!-- Spanish tool pages -->
-  <url><loc>https://timerclock.app/es/online-alarm-clock/</loc></url>
-  <url><loc>https://timerclock.app/es/pomodoro-timer/</loc></url>
-  <url><loc>https://timerclock.app/es/1-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/es/5-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/es/10-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/es/15-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/es/25-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/es/30-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/es/1-hour-timer/</loc></url>
+  <url>
+    <loc>https://timerclock.app/ja/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
+  </url>
 
-  <!-- French tool pages -->
-  <url><loc>https://timerclock.app/fr/online-alarm-clock/</loc></url>
-  <url><loc>https://timerclock.app/fr/pomodoro-timer/</loc></url>
-  <url><loc>https://timerclock.app/fr/1-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/fr/5-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/fr/10-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/fr/15-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/fr/25-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/fr/30-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/fr/1-hour-timer/</loc></url>
+  <url>
+    <loc>https://timerclock.app/zh/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
+  </url>
 
-  <!-- German tool pages -->
-  <url><loc>https://timerclock.app/de/online-alarm-clock/</loc></url>
-  <url><loc>https://timerclock.app/de/pomodoro-timer/</loc></url>
-  <url><loc>https://timerclock.app/de/1-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/de/5-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/de/10-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/de/15-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/de/25-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/de/30-minute-timer/</loc></url>
-  <url><loc>https://timerclock.app/de/1-hour-timer/</loc></url>
+  <url>
+    <loc>https://timerclock.app/ar/stopwatch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar/stopwatch"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch"/>
+  </url>
 
-  <!-- Informational pages -->
-  <url><loc>https://timerclock.app/about</loc></url>
-  <url><loc>https://timerclock.app/privacy</loc></url>
-  <url><loc>https://timerclock.app/terms</loc></url>
-  <url><loc>https://timerclock.app/contact</loc></url>
+  <!-- Online Alarm Clock -->
+  <url>
+    <loc>https://timerclock.app/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/hi/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/es/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/fr/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/de/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/pt/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/ru/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/ja/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/zh/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/ar/online-alarm-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar/online-alarm-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/online-alarm-clock"/>
+  </url>
+
+  <!-- World Clock -->
+  <url>
+    <loc>https://timerclock.app/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/hi/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/es/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://timerclock.app/es/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/fr/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/de/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://timerclock.app/de/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/pt/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/ru/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/ja/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/zh/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/ar/world-clock</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://timerclock.app/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar/world-clock"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timerclock.app/world-clock"/>
+  </url>
+
+  <!-- ============================================================
+       Legal / contact pages
+       ============================================================ -->
+  <url>
+    <loc>https://timerclock.app/contact</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/privacy</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://timerclock.app/terms</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 
 </urlset>

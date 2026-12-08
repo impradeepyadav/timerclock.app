@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Online Alarm Clock – Timer Clock</title>
-    <meta name="description" content="Free online alarm clock. Set multiple alarms with labels, choose 12-hour or 24-hour format, and get a sound alert at the scheduled time.">
+    <meta name="description" content="Free online alarm clock. Set multiple alarms with labels, choose 12-hour or 24-hour format, and get a loud sound alert at the scheduled time.">
     <meta name="author" content="Timer Clock">
     <meta name="application-name" content="Timer Clock">
     <meta name="generator" content="Timer Clock">
@@ -28,7 +28,7 @@
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 
     <meta property="og:title" content="Online Alarm Clock – Timer Clock">
-    <meta property="og:description" content="Set a free online alarm in your browser. Multiple alarms, labels, 12H/24H toggle, and a sound alert at the scheduled time.">
+    <meta property="og:description" content="Set a free online alarm in your browser. Multiple alarms, labels, 12H/24H toggle, and a loud sound alert at the scheduled time.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://timerclock.app/online-alarm-clock">
     <meta property="og:image" content="https://timerclock.app/og-image.png">
@@ -42,7 +42,7 @@
     <meta name="twitter:site" content="@timerclockapp">
     <meta name="twitter:creator" content="@timerclockapp">
     <meta name="twitter:title" content="Online Alarm Clock – Timer Clock">
-    <meta name="twitter:description" content="Free online alarm clock with multiple alarms, labels, and a sound alert.">
+    <meta name="twitter:description" content="Free online alarm clock with multiple alarms, labels, and a loud sound alert.">
     <meta name="twitter:image" content="https://timerclock.app/og-image.png">
 
     <link rel="icon" href="https://timerclock.app/favicon.ico" type="image/x-icon">
@@ -88,7 +88,7 @@
           "@id": "https://timerclock.app/online-alarm-clock/#webpage",
           "url": "https://timerclock.app/online-alarm-clock",
           "name": "Online Alarm Clock – Timer Clock",
-          "description": "Free online alarm clock. Set multiple alarms with labels, choose 12-hour or 24-hour format, and get a sound alert at the scheduled time.",
+          "description": "Free online alarm clock. Set multiple alarms with labels, choose 12-hour or 24-hour format, and get a loud sound alert at the scheduled time.",
           "isPartOf": { "@id": "https://timerclock.app/#website" },
           "about": { "@id": "https://timerclock.app/online-alarm-clock/#software" },
           "publisher": { "@id": "https://timerclock.app/#organization" },
@@ -119,8 +119,8 @@
             "Multiple alarms with optional labels",
             "12-hour / 24-hour toggle",
             "Alarms saved in localStorage",
-            "Fullscreen clock mode",
-            "Sound alert until dismissed",
+            "Fullscreen clock mode with alarm list",
+            "Loud wake-up sound alert until dismissed",
             "Light and Dark themes"
           ],
           "provider": { "@id": "https://timerclock.app/#organization" }
@@ -281,16 +281,17 @@
             border-radius: 4px;
         }
 
+        /* ===== universal hidden utility ===== */
+        .hidden { display: none !important; }
+        body.no-scroll { overflow: hidden; }
+
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes scaleIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
         @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
         @keyframes clockBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.01); } }
-        @keyframes haloRotate { to { transform: rotate(360deg); } }
-        @keyframes statusPulse { 0% { transform: scale(0.92); opacity: 0; filter: blur(3px); } 60% { transform: scale(1.03); opacity: 1; filter: blur(0); } 100% { transform: scale(1); opacity: 1; filter: blur(0); } }
         @keyframes iconWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
-        @keyframes rippleAnim { to { transform: scale(2.6); opacity: 0; } }
         @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 24px) scale(0.92); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
         @keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
         @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
@@ -781,7 +782,6 @@
             letter-spacing: 0.04em;
             opacity: 0.9;
         }
-        .clock-tz.hidden { display: none; }
 
         .clock-date {
             font-weight: 500;
@@ -817,6 +817,24 @@
         .format-btn.active {
             background: var(--text-main);
             color: var(--bg);
+        }
+
+        /* ---------- clock toolbar (format toggle + fullscreen) ---------- */
+        .clock-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .clock-toolbar .format-toggle { margin-top: 0; }
+        .clock-toolbar .btn-icon {
+            width: 40px;
+            height: 40px;
+        }
+        .clock-toolbar .btn-icon svg.icon {
+            width: 18px; height: 18px; min-width: 18px; min-height: 18px;
         }
 
         /* ---------- Add-alarm form ---------- */
@@ -995,10 +1013,6 @@
         }
         .btn-icon:active { transform: translateY(0) scale(0.94); }
         .btn-icon:hover svg.icon { animation: iconWiggle 0.45s ease-in-out; }
-        .btn-icon.muted {
-            color: var(--danger);
-            border-color: var(--danger);
-        }
 
         svg.icon {
             width: 20px; height: 20px;
@@ -1006,17 +1020,6 @@
             display: block;
             flex-shrink: 0;
             fill: currentColor;
-        }
-
-        .ripple {
-            position: absolute;
-            border-radius: 50%;
-            background: currentColor;
-            opacity: 0.28;
-            transform: scale(0);
-            animation: rippleAnim 0.65s ease-out forwards;
-            pointer-events: none;
-            will-change: transform, opacity;
         }
 
         /* ---------- Alarm list ---------- */
@@ -1068,6 +1071,10 @@
         }
         .alarm-row:hover { border-color: var(--border-hover); }
         .alarm-row.disabled { opacity: 0.5; }
+        .alarm-row.ringing {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.18);
+        }
 
         .alarm-switch {
             position: relative;
@@ -1173,24 +1180,49 @@
             background: var(--bg);
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            gap: clamp(10px, 1.8vh, 22px);
+            gap: clamp(14px, 2.4vh, 26px);
             overflow-y: auto;
             overflow-x: hidden;
         }
+
+        /* FIX: in fullscreen, the clock is huge but alarms are STILL visible below */
         .main-content:fullscreen .clock-time,
-        .main-content:-webkit-full-screen .clock-time { font-size: clamp(4rem, 18vw, 11rem); }
+        .main-content:-webkit-full-screen .clock-time { font-size: clamp(3rem, 11vw, 7rem); }
         .main-content:fullscreen .clock-seconds,
-        .main-content:-webkit-full-screen .clock-seconds { font-size: clamp(2rem, 8vw, 5rem); }
+        .main-content:-webkit-full-screen .clock-seconds { font-size: clamp(1.5rem, 6vw, 3.5rem); }
         .main-content:fullscreen .clock-meridiem,
-        .main-content:-webkit-full-screen .clock-meridiem { font-size: clamp(1.4rem, 4vw, 2.6rem); }
+        .main-content:-webkit-full-screen .clock-meridiem { font-size: clamp(1rem, 3vw, 2rem); }
+
+        /* Hide ONLY the add-alarm form in fullscreen (keep the alarms list visible!) */
         .main-content:fullscreen .alarm-form,
+        .main-content:-webkit-full-screen .alarm-form { display: none !important; }
+
+        /* FIX: hide the small toolbar fullscreen button in fullscreen (avoid duplicate control) */
+        .main-content:fullscreen .clock-toolbar #fsBtn,
+        .main-content:-webkit-full-screen .clock-toolbar #fsBtn { display: none !important; }
+
+        /* Make the alarms list nice and readable in fullscreen */
         .main-content:fullscreen .alarms-section,
-        .main-content:-webkit-full-screen .alarm-form,
-        .main-content:-webkit-full-screen .alarms-section { display: none !important; }
+        .main-content:-webkit-full-screen .alarms-section {
+            display: block !important;
+            max-width: 760px;
+            width: 100%;
+            margin-top: 4px;
+        }
+        .main-content:fullscreen .alarm-row,
+        .main-content:-webkit-full-screen .alarm-row { padding: 16px 20px; }
+        .main-content:fullscreen .alarm-time,
+        .main-content:-webkit-full-screen .alarm-time { font-size: clamp(1.3rem, 3vw, 1.7rem); }
+        .main-content:fullscreen .alarm-label,
+        .main-content:-webkit-full-screen .alarm-label { font-size: clamp(13px, 1.8vw, 15px); }
+
         .main-content:fullscreen .clock-wrap,
-        .main-content:-webkit-full-screen .clock-wrap { animation: clockBreath 4s ease-in-out infinite; }
+        .main-content:-webkit-full-screen .clock-wrap {
+            animation: clockBreath 4s ease-in-out infinite;
+            margin-top: 8px;
+        }
 
         .fs-exit-btn {
             display: none;
@@ -1236,7 +1268,6 @@
             text-align: center;
             animation: overlayIn 0.25s ease both;
         }
-        .ring-overlay.hidden { display: none; }
 
         .ring-icon {
             width: clamp(70px, 14vw, 110px);
@@ -1267,7 +1298,6 @@
             line-height: 1.5;
             overflow-wrap: anywhere;
         }
-        .ring-label.hidden { display: none; }
 
         .btn-stop-alarm {
             background: #ffffff;
@@ -1483,10 +1513,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 2100;
+            z-index: 2700;
             padding: 20px;
         }
-        .modal-overlay.hidden { display: none; }
         .modal-overlay:not(.hidden) { animation: overlayIn 0.25s ease both; }
         .modal {
             background: var(--bg);
@@ -1521,7 +1550,7 @@
             box-shadow: var(--shadow-lg);
             opacity: 0;
             pointer-events: none;
-            z-index: 2600;
+            z-index: 2800;
             max-width: calc(100vw - 40px);
             text-align: center;
             transition: opacity 0.3s ease;
@@ -1618,7 +1647,7 @@
                 transition-duration: 0.001ms !important;
                 scroll-behavior: auto !important;
             }
-            .orb, .timer-halo { display: none; }
+            .orb { display: none; }
             .sidebar-item { opacity: 1 !important; transform: none !important; }
             .ring-icon { animation: none; }
         }
@@ -1749,9 +1778,14 @@
                         <span class="clock-tz hidden" id="clockTz"></span>
                         <span class="clock-date" id="clockDate"></span>
                     </div>
-                    <div class="format-toggle" role="group" aria-label="Time format">
-                        <button type="button" class="format-btn" id="format12" aria-pressed="false">12H</button>
-                        <button type="button" class="format-btn" id="format24" aria-pressed="false">24H</button>
+                    <div class="clock-toolbar">
+                        <div class="format-toggle" role="group" aria-label="Time format">
+                            <button type="button" class="format-btn" id="format12" aria-pressed="false">12H</button>
+                            <button type="button" class="format-btn" id="format24" aria-pressed="false">24H</button>
+                        </div>
+                        <button type="button" class="btn-icon" id="fsBtn" title="Fullscreen clock" aria-label="Enter fullscreen clock">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+                        </button>
                     </div>
                 </div>
 
@@ -1808,13 +1842,6 @@
                         <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4z"/>
                     </svg>
                 </button>
-
-                <div class="controls-wrapper" style="display:none;" aria-hidden="true">
-                    <button type="button" class="btn-icon" id="fsBtn" title="Fullscreen clock" aria-label="Enter fullscreen clock">
-                        <svg class="icon" id="fsEnterIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-                        <svg class="icon" id="fsExitIcon" style="display:none;" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>
-                    </button>
-                </div>
             </main>
         </div>
 
@@ -1822,7 +1849,7 @@
         <section class="how-to-use" aria-labelledby="howToTitle">
             <h2 id="howToTitle">How to Use the Online Alarm Clock</h2>
             <p class="how-to-intro">
-                Timer Clock makes it easy to set an alarm right from your browser. Choose the hour and minute, select AM or PM if you're using the 12-hour format, and add a label such as "Wake up" or "Meeting" to remember what the alarm is for. When you're ready, click Add Alarm. At the scheduled time, you'll hear a sound alert that continues until you press STOP ALARM. The clock automatically selects a 12-hour or 24-hour format based on your browser's language and regional settings. Prefer a different format? Simply use the 12H / 24H toggle to switch whenever you like. Your preference is saved for your next visit. In 24-hour mode, you can also see your local timezone next to the clock. Your alarms are saved in your browser, so they remain available when you reload the page on the same device and browser. You can turn individual alarms on or off, delete the ones you no longer need, and switch to fullscreen mode for a clearer view of the clock.
+                Timer Clock makes it easy to set an alarm right from your browser. Choose the hour and minute, select AM or PM if you're using the 12-hour format, and add a label such as "Wake up" or "Meeting" to remember what the alarm is for. When you're ready, click Add Alarm. At the scheduled time, you'll hear a loud wake-up sound that continues until you press STOP ALARM. The clock automatically selects a 12-hour or 24-hour format based on your browser's language and regional settings. Prefer a different format? Simply use the 12H / 24H toggle to switch whenever you like. Your preference is saved for your next visit. In 24-hour mode, you can also see your local timezone next to the clock. Your alarms are saved in your browser, so they remain available when you reload the page on the same device and browser. You can turn individual alarms on or off, delete the ones you no longer need, and switch to fullscreen mode for a clearer view of the clock — your set alarms stay visible in fullscreen too.
             </p>
             <ol class="how-to-steps">
                 <li class="step">
@@ -1893,7 +1920,7 @@
             <div class="faq-list">
                 <details class="faq-item">
                     <summary>How do I set an alarm online?</summary>
-                    <div class="faq-body">Select the hour and minute, then choose AM or PM if you're using the 12-hour format. You can also add a label to identify your alarm. Click <strong>Add Alarm</strong> to save it. The alarm will play a sound when the selected time arrives.</div>
+                    <div class="faq-body">Select the hour and minute, then choose AM or PM if you're using the 12-hour format. You can also add a label to identify your alarm. Click <strong>Add Alarm</strong> to save it. The alarm will play a loud wake-up sound when the selected time arrives.</div>
                 </details>
                 <details class="faq-item">
                     <summary>Can I switch between 12-hour and 24-hour time?</summary>
@@ -1962,375 +1989,589 @@
        ============================================================ */
     const $id = (id) => document.getElementById(id);
     const pad2 = (n) => String(n).padStart(2, '0');
-    const normalisePath = (p) => {
-        if (!p) return '/';
-        if (p.length > 1 && p.charAt(p.length - 1) === '/') return p.slice(0, -1);
-        return p;
-    };
-    const detectLang = () => {
-        const p = normalisePath(window.location.pathname);
-        for (const pre of LANG_PREFIXES) {
-            if (p === pre || p.indexOf(pre + '/') === 0) return pre.slice(1);
-        }
-        return 'en';
-    };
 
-    const STORAGE_KEYS = {
-        alarms: 'timerclock.alarms.v1',
-        format: 'timerclock.format.v1'
-    };
-    const BASE_TITLE = 'Online Alarm Clock – Timer Clock';
     const LANG_PREFIXES = ['/hi', '/es', '/fr', '/de', '/pt', '/ru', '/ja', '/zh', '/ar'];
     const LANG_LABELS = {
         en: 'English', hi: 'हिंदी', es: 'Español', fr: 'Français', de: 'Deutsch',
         pt: 'Português', ru: 'Русский', ja: '日本語', zh: '中文', ar: 'العربية'
     };
+    const STORAGE_KEYS = {
+        alarms: 'timerclock.alarms.v1',
+        format: 'timerclock.format.v1'
+    };
+    const BASE_TITLE = 'Online Alarm Clock – Timer Clock';
     const MAX_ALARMS = 50;
+
+    const normalisePath = (p) => {
+        if (!p) return '/';
+        if (p.length > 1 && p.charAt(p.length - 1) === '/') return p.slice(0, -1);
+        return p;
+    };
+
+    function detectLang() {
+        const p = normalisePath(window.location.pathname);
+        for (const pre of LANG_PREFIXES) {
+            if (p === pre || p.indexOf(pre + '/') === 0) return pre.slice(1);
+        }
+        return 'en';
+    }
 
     /* ============================================================
        2. DOM references
        ============================================================ */
-    const clockTimeEl    = $id('clockTime');
-    const clockSecondsEl = $id('clockSeconds');
-    const clockMeridiemEl= $id('clockMeridiem');
-    const clockTzEl      = $id('clockTz');
-    const clockDateEl    = $id('clockDate');
-    const format12Btn    = $id('format12');
-    const format24Btn    = $id('format24');
+    const clockTimeEl     = $id('clockTime');
+    const clockSecondsEl  = $id('clockSeconds');
+    const clockMeridiemEl = $id('clockMeridiem');
+    const clockTzEl       = $id('clockTz');
+    const clockDateEl     = $id('clockDate');
+    const format12Btn     = $id('format12');
+    const format24Btn     = $id('format24');
 
-    const alarmForm      = $id('alarmForm');
-    const alarmHour      = $id('alarmHour');
-    const alarmMinute    = $id('alarmMinute');
-    const alarmMeridiem  = $id('alarmMeridiem');
-    const meridiemField  = $id('meridiemField');
-    const alarmLabel     = $id('alarmLabel');
+    const alarmForm       = $id('alarmForm');
+    const alarmHour       = $id('alarmHour');
+    const alarmMinute     = $id('alarmMinute');
+    const alarmMeridiem   = $id('alarmMeridiem');
+    const meridiemField   = $id('meridiemField');
+    const alarmLabel      = $id('alarmLabel');
 
-    const alarmsList     = $id('alarmsList');
-    const alarmsCount    = $id('alarmsCount');
-    const alarmsEmpty    = $id('alarmsEmpty');
-    const alarmsFooter   = $id('alarmsFooter');
-    const deleteAllBtn   = $id('deleteAllBtn');
+    const alarmsList      = $id('alarmsList');
+    const alarmsCount     = $id('alarmsCount');
+    const alarmsEmpty     = $id('alarmsEmpty');
+    const alarmsFooter    = $id('alarmsFooter');
+    const deleteAllBtn    = $id('deleteAllBtn');
 
-    const mainContent    = $id('mainContent');
-    const fsBtn          = $id('fsBtn');
-    const fsEnterIcon    = $id('fsEnterIcon');
-    const fsExitIcon     = $id('fsExitIcon');
-    const fsExitBtn      = $id('fsExitBtn');
+    const mainContent     = $id('mainContent');
+    const fsBtn           = $id('fsBtn');
+    const fsExitBtn       = $id('fsExitBtn');
 
-    const ringOverlay    = $id('ringOverlay');
-    const ringTitle      = $id('ringTitle');
-    const ringLabelText  = $id('ringLabelText');
-    const stopAlarmBtn   = $id('stopAlarmBtn');
+    const ringOverlay     = $id('ringOverlay');
+    const ringTitle       = $id('ringTitle');
+    const ringLabelText   = $id('ringLabelText');
+    const stopAlarmBtn    = $id('stopAlarmBtn');
 
-    const modalOverlay   = $id('modalOverlay');
-    const modalMessage   = $id('modalMessage');
-    const modalOk        = $id('modalOk');
-    const modalCancel    = $id('modalCancel');
+    const modalOverlay    = $id('modalOverlay');
+    const modalMessage    = $id('modalMessage');
+    const modalOk         = $id('modalOk');
+    const modalCancel     = $id('modalCancel');
 
-    const toastEl        = $id('toast');
-    const mobileSidebar  = $id('mobileSidebar');
-    const sidebarOverlay = $id('sidebarOverlay');
-    const sidebarLangList= $id('sidebarLangList');
-    const sidebarLangBtn = $id('sidebarLangBtn');
-    const mobileMenuBtn  = $id('mobileMenuBtn');
-    const langBtn        = $id('langBtn');
-    const langBtnLabel   = $id('langBtnLabel');
-    const langDropdown   = $id('langDropdown');
+    const toastEl         = $id('toast');
+
+    const mobileMenuBtn   = $id('mobileMenuBtn');
+    const mobileSidebar   = $id('mobileSidebar');
+    const sidebarOverlay  = $id('sidebarOverlay');
+    const sidebarLangBtn  = $id('sidebarLangBtn');
+    const sidebarLangList = $id('sidebarLangList');
+
+    const langBtn         = $id('langBtn');
+    const langBtnLabel    = $id('langBtnLabel');
+    const langDropdown    = $id('langDropdown');
 
     /* ============================================================
        3. State
        ============================================================ */
-    let timeFormat = '24';           // '12' | '24'
-    let alarms = [];                 // [{ id, hour24, minute, label, enabled }]
-    let clockTimer = null;
-    let ringingAlarm = null;         // alarm object currently ringing
-    let audioCtx = null;
-    let ringOscillators = [];
-    let ringInterval = null;
-
-    let toastTimer = null;
-    let modalResolver = null;
-    let modalPrevFocus = null;
-    let sidebarPrevFocus = null;
-    let langPrevFocus = null;
-    let bodyPrevOverflow = '';
+    let alarms = [];
+    let currentFormat = 12;          // 12 or 24
+    let ringingAlarmId = null;
+    let lastRenderedSecond = -1;
 
     /* ============================================================
-       4. Storage
+       4. Audio engine — LOUD wake-up alarm (Web Audio API)
        ============================================================ */
-    function loadAlarms() {
-        try {
-            const raw = localStorage.getItem(STORAGE_KEYS.alarms);
-            if (!raw) return [];
-            const parsed = JSON.parse(raw);
-            if (!Array.isArray(parsed)) return [];
-            return parsed.filter(a =>
-                a && typeof a === 'object' &&
-                typeof a.id === 'string' &&
-                Number.isInteger(a.hour24) && a.hour24 >= 0 && a.hour24 <= 23 &&
-                Number.isInteger(a.minute) && a.minute >= 0 && a.minute <= 59 &&
-                typeof a.enabled === 'boolean'
-            ).map(a => ({
-                id: a.id,
-                hour24: a.hour24,
-                minute: a.minute,
-                label: typeof a.label === 'string' ? a.label : '',
-                enabled: a.enabled
-            }));
-        } catch (e) { return []; }
+    let audioCtx = null;
+    let alarmMaster = null;
+    let alarmTimer = null;
+    let vibrateTimer = null;
+
+    function ensureAudioCtx() {
+        if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            try { audioCtx = new AC(); } catch (e) { return null; }
+        }
+        if (audioCtx.state === 'suspended') {
+            try { audioCtx.resume(); } catch (e) { /* ignore */ }
+        }
+        return audioCtx;
     }
 
-    function saveAlarms() {
-        try { localStorage.setItem(STORAGE_KEYS.alarms, JSON.stringify(alarms)); }
-        catch (e) { /* quota / private mode — ignore */ }
+    /* Unlock audio on the very first user gesture (browser autoplay policy) */
+    ['pointerdown', 'touchstart', 'keydown', 'click'].forEach((evt) => {
+        window.addEventListener(evt, function unlock() {
+            ensureAudioCtx();
+            window.removeEventListener(evt, unlock);
+        }, { passive: true });
+    });
+
+    /* Very loud, urgent alarm: rapid alternating beeps (~7.4 beeps/sec)
+       Square + Sawtooth(1.5x) for a harsh, attention-grabbing timbre.
+       The alternating 1000 Hz / 1500 Hz pattern is designed to be
+       dissonant and impossible to sleep through.                        */
+    function startAlarmSound() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+
+        stopAlarmSound();
+
+        alarmMaster = ctx.createGain();
+        alarmMaster.gain.value = 1;
+
+        /* Limiter: keeps the loud signal clean and distortion-free */
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -3;
+        comp.knee.value = 4;
+        comp.ratio.value = 8;
+        comp.attack.value = 0.001;
+        comp.release.value = 0.12;
+
+        alarmMaster.connect(comp);
+        comp.connect(ctx.destination);
+
+        let nextPulse = ctx.currentTime + 0.05;
+        let pulseIndex = 0;
+        const pulseInterval = 0.135;   // ~7.4 beeps per second
+        const beepDur = 0.1;
+
+        function scheduleBeep(t, idx) {
+            // Alternate between two frequencies every 3 pulses
+            // Group 0: 1000 Hz, Group 1: 1500 Hz
+            const group = Math.floor(idx / 3) % 2;
+            const freq = group === 0 ? 1000 : 1500;
+
+            const osc1 = ctx.createOscillator(); // square = strong, clear
+            const osc2 = ctx.createOscillator(); // sawtooth at 1.5x = harsh, dissonant
+            const g = ctx.createGain();
+
+            osc1.type = 'square';
+            osc1.frequency.setValueAtTime(freq, t);
+            osc2.type = 'sawtooth';
+            osc2.frequency.setValueAtTime(freq * 1.5, t);
+
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.85, t + 0.005);
+            g.gain.setValueAtTime(0.85, t + beepDur - 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + beepDur);
+
+            osc1.connect(g);
+            osc2.connect(g);
+            g.connect(alarmMaster);
+
+            osc1.start(t);
+            osc2.start(t);
+            osc1.stop(t + beepDur + 0.02);
+            osc2.stop(t + beepDur + 0.02);
+        }
+
+        function schedule() {
+            if (!alarmMaster) return;
+            const now = ctx.currentTime;
+            const ahead = 0.4;
+            while (nextPulse < now + ahead) {
+                scheduleBeep(nextPulse, pulseIndex);
+                pulseIndex++;
+                nextPulse += pulseInterval;
+            }
+        }
+
+        schedule();
+        alarmTimer = setInterval(schedule, 80);
+
+        /* If audio is still suspended (user never interacted), show a hint */
+        if (ctx.state !== 'running') {
+            setTimeout(() => {
+                if (audioCtx && audioCtx.state !== 'running') {
+                    showToast('Tap anywhere to enable the alarm sound.');
+                }
+            }, 350);
+        }
+    }
+
+    function stopAlarmSound() {
+        if (alarmTimer) {
+            clearInterval(alarmTimer);
+            alarmTimer = null;
+        }
+        if (alarmMaster) {
+            try { alarmMaster.disconnect(); } catch (e) { /* ignore */ }
+            alarmMaster = null;
+        }
+    }
+
+    /* ============================================================
+       5. Toast / Modal — with fullscreen support
+       ============================================================ */
+    let toastTimer = null;
+
+    function mountToast() {
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        const target = fsEl || document.body;
+        if (toastEl.parentNode !== target) target.appendChild(toastEl);
+    }
+    function unmountToast() {
+        if (toastEl.parentNode && toastEl.parentNode !== document.body) {
+            document.body.appendChild(toastEl);
+        }
+    }
+
+    function showToast(msg) {
+        toastEl.textContent = msg;
+        mountToast();
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toastEl.classList.remove('show');
+            setTimeout(() => {
+                if (!toastEl.classList.contains('show')) unmountToast();
+            }, 400);
+        }, 2600);
+    }
+
+    function mountModalOverlay() {
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        const target = fsEl || document.body;
+        if (modalOverlay.parentNode !== target) target.appendChild(modalOverlay);
+    }
+    function unmountModalOverlay() {
+        if (modalOverlay.parentNode && modalOverlay.parentNode !== document.body) {
+            document.body.appendChild(modalOverlay);
+        }
+    }
+
+    let modalResolve = null;
+    function confirmDialog(message) {
+        return new Promise((resolve) => {
+            modalMessage.textContent = message;
+            mountModalOverlay();
+            modalOverlay.classList.remove('hidden');
+            modalResolve = resolve;
+            setTimeout(() => { try { modalOk.focus(); } catch (e) {} }, 40);
+        });
+    }
+    function closeModal(result) {
+        if (modalOverlay.classList.contains('hidden')) return;
+        modalOverlay.classList.add('hidden');
+        unmountModalOverlay();
+        const r = modalResolve;
+        modalResolve = null;
+        if (typeof r === 'function') r(result);
+    }
+    modalOk.addEventListener('click', () => closeModal(true));
+    modalCancel.addEventListener('click', () => closeModal(false));
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal(false);
+    });
+
+    /* ============================================================
+       6. Time helpers
+       ============================================================ */
+    function nextOccurrence(h, m, fromTs) {
+        const base = new Date(fromTs);
+        const target = new Date(base.getFullYear(), base.getMonth(), base.getDate(), h, m, 0, 0);
+        if (target.getTime() <= fromTs) target.setDate(target.getDate() + 1);
+        return target.getTime();
+    }
+
+    function formatAlarmTime(a) {
+        if (currentFormat === 12) {
+            let h12 = a.h % 12;
+            if (h12 === 0) h12 = 12;
+            return h12 + ':' + pad2(a.m);
+        }
+        return pad2(a.h) + ':' + pad2(a.m);
+    }
+
+    function meridiemOf(h) { return h >= 12 ? 'PM' : 'AM'; }
+
+    function tzLabel() {
+        const d = new Date();
+        const off = -d.getTimezoneOffset();
+        const sign = off >= 0 ? '+' : '-';
+        const abs = Math.abs(off);
+        const hh = Math.floor(abs / 60);
+        const mm = abs % 60;
+        let tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { tz = ''; }
+        const offStr = 'UTC' + sign + pad2(hh) + ':' + pad2(mm);
+        return tz ? (tz + ' · ' + offStr) : offStr;
+    }
+
+    /* ============================================================
+       7. Live clock
+       ============================================================ */
+    function setText(el, txt) {
+        if (el && el.textContent !== txt) el.textContent = txt;
+    }
+
+    function renderClock(now) {
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+
+        if (currentFormat === 12) {
+            let h12 = h % 12;
+            if (h12 === 0) h12 = 12;
+            setText(clockTimeEl, h12 + ':' + pad2(m));
+            setText(clockSecondsEl, ':' + pad2(s));
+            setText(clockMeridiemEl, meridiemOf(h));
+            clockMeridiemEl.style.visibility = 'visible';
+            clockTzEl.classList.add('hidden');
+        } else {
+            setText(clockTimeEl, pad2(h) + ':' + pad2(m));
+            setText(clockSecondsEl, ':' + pad2(s));
+            setText(clockMeridiemEl, '');
+            clockMeridiemEl.style.visibility = 'hidden';
+            setText(clockTzEl, tzLabel());
+            clockTzEl.classList.remove('hidden');
+        }
+
+        if (s !== lastRenderedSecond) {
+            lastRenderedSecond = s;
+            try {
+                setText(clockDateEl, now.toLocaleDateString(undefined, {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                }));
+            } catch (e) {
+                setText(clockDateEl, now.toDateString());
+            }
+        }
+    }
+
+    /* ============================================================
+       8. Format handling
+       ============================================================ */
+    function detectFormatFromLocale() {
+        try {
+            const lang = navigator.language || 'en-US';
+            const opts = new Intl.DateTimeFormat(lang, { hour: 'numeric' }).resolvedOptions();
+            if (opts.hourCycle === 'h23' || opts.hourCycle === 'h24') return 24;
+            if (opts.hourCycle === 'h11' || opts.hourCycle === 'h12') return 12;
+            const sample = new Intl.DateTimeFormat(lang, { hour: 'numeric' }).format(new Date(2000, 0, 1, 13, 0, 0));
+            if (/pm|p\.m\.|م/i.test(sample)) return 12;
+            return 24;
+        } catch (e) {
+            return 12;
+        }
     }
 
     function loadFormat() {
         try {
-            const v = localStorage.getItem(STORAGE_KEYS.format);
-            if (v === '12' || v === '24') return v;
-        } catch (e) { /* noop */ }
-        try {
-            const resolved = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions();
-            if (resolved.hourCycle === 'h11' || resolved.hourCycle === 'h12') return '12';
-        } catch (e) { /* noop */ }
-        return '24';
+            const raw = localStorage.getItem(STORAGE_KEYS.format);
+            if (raw === '12' || raw === '24') return parseInt(raw, 10);
+        } catch (e) { /* ignore */ }
+        return detectFormatFromLocale();
     }
 
     function saveFormat() {
-        try { localStorage.setItem(STORAGE_KEYS.format, timeFormat); }
-        catch (e) { /* noop */ }
+        try { localStorage.setItem(STORAGE_KEYS.format, String(currentFormat)); } catch (e) { /* ignore */ }
     }
 
-    /* ============================================================
-       5. Clock
-       ============================================================ */
-    function getUserTimezoneLabel() {
-        try {
-            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-            if (!tz) return '';
-            const now = new Date();
-            const offsetMin = -now.getTimezoneOffset();
-            const sign = offsetMin >= 0 ? '+' : '-';
-            const abs = Math.abs(offsetMin);
-            const hours = Math.floor(abs / 60);
-            const mins = abs % 60;
-            const offsetStr = 'GMT' + sign + pad2(hours) + (mins ? ':' + pad2(mins) : '');
-            return tz + ' (' + offsetStr + ')';
-        } catch (e) { return ''; }
+    function readFormTime24() {
+        const rawH = parseInt(alarmHour.value, 10);
+        const hSel = isNaN(rawH) ? 0 : rawH;
+        const rawM = parseInt(alarmMinute.value, 10);
+        const m = isNaN(rawM) ? 0 : rawM;
+
+        if (currentFormat === 12) {
+            let h = hSel % 12;
+            if (alarmMeridiem.value === 'PM') h += 12;
+            return { h: h, m: m };
+        }
+        return { h: hSel, m: m };
     }
 
-    function formatClockParts(date) {
-        const h24 = date.getHours();
-        const m = date.getMinutes();
-        const s = date.getSeconds();
-        if (timeFormat === '12') {
-            const meridiem = h24 >= 12 ? 'PM' : 'AM';
-            let h12 = h24 % 12;
+    function setFormTime24(h, m) {
+        if (currentFormat === 12) {
+            let h12 = h % 12;
             if (h12 === 0) h12 = 12;
-            return { main: pad2(h12) + ':' + pad2(m), sec: ':' + pad2(s), meridiem };
-        }
-        return { main: pad2(h24) + ':' + pad2(m), sec: ':' + pad2(s), meridiem: '' };
-    }
-
-    function formatDateLabel(date) {
-        try {
-            return new Intl.DateTimeFormat(undefined, {
-                weekday: 'short', month: 'short', day: 'numeric'
-            }).format(date);
-        } catch (e) { return ''; }
-    }
-
-    function renderClock() {
-        const now = new Date();
-        const parts = formatClockParts(now);
-        clockTimeEl.textContent = parts.main;
-        clockSecondsEl.textContent = parts.sec;
-        clockMeridiemEl.textContent = parts.meridiem;
-        clockMeridiemEl.style.display = parts.meridiem ? '' : 'none';
-        clockDateEl.textContent = formatDateLabel(now);
-        if (timeFormat === '24') {
-            const tz = getUserTimezoneLabel();
-            clockTzEl.textContent = tz;
-            clockTzEl.classList.toggle('hidden', !tz);
+            alarmHour.value = String(h12);
+            alarmMeridiem.value = meridiemOf(h);
         } else {
-            clockTzEl.classList.add('hidden');
+            alarmHour.value = String(h);
         }
-        document.title = parts.main + parts.sec + (parts.meridiem ? ' ' + parts.meridiem : '') + ' – Alarm Clock';
-    }
-
-    function startClock() {
-        if (clockTimer) clearInterval(clockTimer);
-        renderClock();
-        clockTimer = setInterval(renderClock, 1000);
-    }
-
-    /* ============================================================
-       6. Format toggle
-       ============================================================ */
-    function setFormat(fmt) {
-        if (fmt !== '12' && fmt !== '24') return;
-        timeFormat = fmt;
-        saveFormat();
-        format12Btn.classList.toggle('active', fmt === '12');
-        format24Btn.classList.toggle('active', fmt === '24');
-        format12Btn.setAttribute('aria-pressed', fmt === '12' ? 'true' : 'false');
-        format24Btn.setAttribute('aria-pressed', fmt === '24' ? 'true' : 'false');
-        meridiemField.style.display = fmt === '12' ? '' : 'none';
-        rebuildHourOptions();
-        renderClock();
-        renderAlarms();
-    }
-
-    /* ============================================================
-       7. Hour / minute option builders
-       ============================================================ */
-    function rebuildHourOptions() {
-        const current = alarmHour.value;
-        alarmHour.innerHTML = '';
-        if (timeFormat === '12') {
-            for (let h = 1; h <= 12; h++) {
-                const opt = document.createElement('option');
-                opt.value = String(h);
-                opt.textContent = pad2(h);
-                alarmHour.appendChild(opt);
-            }
-        } else {
-            for (let h = 0; h <= 23; h++) {
-                const opt = document.createElement('option');
-                opt.value = String(h);
-                opt.textContent = pad2(h);
-                alarmHour.appendChild(opt);
-            }
-        }
-        if (current && Array.from(alarmHour.options).some(o => o.value === current)) {
-            alarmHour.value = current;
-        }
+        alarmMinute.value = String(m);
     }
 
     function buildMinuteOptions() {
-        if (alarmMinute.options.length) return;
-        for (let m = 0; m <= 59; m++) {
-            const opt = document.createElement('option');
-            opt.value = String(m);
-            opt.textContent = pad2(m);
-            alarmMinute.appendChild(opt);
+        alarmMinute.innerHTML = '';
+        for (let i = 0; i < 60; i++) {
+            const o = document.createElement('option');
+            o.value = String(i);
+            o.textContent = pad2(i);
+            alarmMinute.appendChild(o);
         }
     }
+
+    function rebuildHourOptions() {
+        const cur = readFormTime24();
+        alarmHour.innerHTML = '';
+        const start = currentFormat === 12 ? 1 : 0;
+        const end = currentFormat === 12 ? 12 : 23;
+        for (let i = start; i <= end; i++) {
+            const o = document.createElement('option');
+            o.value = String(i);
+            o.textContent = pad2(i);
+            alarmHour.appendChild(o);
+        }
+        setFormTime24(cur.h, cur.m);
+    }
+
+    function setFormat(fmt, persist) {
+        currentFormat = (fmt === 24) ? 24 : 12;
+
+        format12Btn.classList.toggle('active', currentFormat === 12);
+        format24Btn.classList.toggle('active', currentFormat === 24);
+        format12Btn.setAttribute('aria-pressed', currentFormat === 12 ? 'true' : 'false');
+        format24Btn.setAttribute('aria-pressed', currentFormat === 24 ? 'true' : 'false');
+
+        meridiemField.classList.toggle('hidden', currentFormat === 24);
+
+        rebuildHourOptions();
+        renderAlarms();
+        lastRenderedSecond = -1;
+        renderClock(new Date());
+
+        if (persist) saveFormat();
+    }
+
+    format12Btn.addEventListener('click', () => setFormat(12, true));
+    format24Btn.addEventListener('click', () => setFormat(24, true));
 
     /* ============================================================
-       8. Alarm helpers
+       9. Alarm storage
        ============================================================ */
-    function nextAlarmDate(hour24, minute) {
-        const now = new Date();
-        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour24, minute, 0, 0);
-        if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1);
-        return target;
-    }
-
-    function formatAlarmTime(hour24, minute) {
-        if (timeFormat === '12') {
-            const meridiem = hour24 >= 12 ? 'PM' : 'AM';
-            let h12 = hour24 % 12;
-            if (h12 === 0) h12 = 12;
-            return { main: pad2(h12) + ':' + pad2(minute), meridiem };
-        }
-        return { main: pad2(hour24) + ':' + pad2(minute), meridiem: '' };
-    }
-
     function makeId() {
         return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     }
 
-    /* ============================================================
-       9. Render alarms
-       ============================================================ */
-    function renderAlarms() {
-        const count = alarms.length;
-        alarmsCount.textContent = count + (count === 1 ? ' alarm' : ' alarms');
-        alarmsFooter.classList.toggle('hidden', count === 0);
-        alarmsEmpty.style.display = count === 0 ? 'block' : 'none';
-
-        // Sort by next occurrence (enabled first, then by time).
-        const sorted = alarms.slice().sort((a, b) => {
-            if (a.enabled !== b.enabled) return a.enabled ? -1 : 1;
-            const da = nextAlarmDate(a.hour24, a.minute).getTime();
-            const db = nextAlarmDate(b.hour24, b.minute).getTime();
-            return da - db;
-        });
-
-        const frag = document.createDocumentFragment();
-        for (const alarm of sorted) {
-            frag.appendChild(buildAlarmRow(alarm));
-        }
-        alarmsList.innerHTML = '';
-        alarmsList.appendChild(frag);
+    function saveAlarms() {
+        try {
+            const data = alarms.map((a) => ({
+                id: a.id, h: a.h, m: a.m, label: a.label, enabled: a.enabled
+            }));
+            localStorage.setItem(STORAGE_KEYS.alarms, JSON.stringify(data));
+        } catch (e) { /* ignore */ }
     }
 
-    function buildAlarmRow(alarm) {
-        const row = document.createElement('div');
-        row.className = 'alarm-row' + (alarm.enabled ? '' : ' disabled');
-        row.setAttribute('role', 'listitem');
-        row.dataset.id = alarm.id;
+    function loadAlarms() {
+        let parsed = null;
+        try {
+            const raw = localStorage.getItem(STORAGE_KEYS.alarms);
+            if (!raw) return [];
+            parsed = JSON.parse(raw);
+        } catch (e) {
+            return [];
+        }
+        if (!Array.isArray(parsed)) return [];
 
-        // Switch
+        const now = Date.now();
+        const out = [];
+        for (const a of parsed) {
+            if (!a || typeof a !== 'object') continue;
+            const h = Number(a.h);
+            const m = Number(a.m);
+            if (!isFinite(h) || !isFinite(m)) continue;
+            const hh = Math.min(23, Math.max(0, Math.floor(h)));
+            const mm = Math.min(59, Math.max(0, Math.floor(m)));
+            out.push({
+                id: (typeof a.id === 'string' && a.id) ? a.id : makeId(),
+                h: hh,
+                m: mm,
+                label: (typeof a.label === 'string') ? a.label.slice(0, 40) : '',
+                enabled: a.enabled !== false,
+                nextAt: nextOccurrence(hh, mm, now)
+            });
+            if (out.length >= MAX_ALARMS) break;
+        }
+        return out;
+    }
+
+    /* ============================================================
+       10. Alarm list rendering
+       ============================================================ */
+    function buildAlarmRow(a) {
+        const row = document.createElement('div');
+        row.className = 'alarm-row'
+            + (a.enabled ? '' : ' disabled')
+            + (a.id === ringingAlarmId ? ' ringing' : '');
+        row.setAttribute('role', 'listitem');
+        row.dataset.id = a.id;
+
+        /* switch */
         const sw = document.createElement('button');
         sw.type = 'button';
         sw.className = 'alarm-switch';
         sw.setAttribute('role', 'switch');
-        sw.setAttribute('aria-checked', alarm.enabled ? 'true' : 'false');
-        sw.setAttribute('aria-label', (alarm.enabled ? 'Disable' : 'Enable') + ' alarm at ' + formatAlarmTime(alarm.hour24, alarm.minute).main);
-        sw.addEventListener('click', () => toggleAlarm(alarm.id));
+        sw.setAttribute('aria-checked', a.enabled ? 'true' : 'false');
+        sw.setAttribute('aria-label', 'Toggle alarm ' + formatAlarmTime(a));
+        sw.addEventListener('click', () => toggleAlarm(a.id));
+        row.appendChild(sw);
 
-        // Info
+        /* info */
         const info = document.createElement('div');
         info.className = 'alarm-info';
 
-        const t = formatAlarmTime(alarm.hour24, alarm.minute);
         const timeEl = document.createElement('div');
         timeEl.className = 'alarm-time';
-        timeEl.textContent = t.main;
-        if (t.meridiem) {
+        const mainSpan = document.createElement('span');
+        mainSpan.textContent = formatAlarmTime(a);
+        timeEl.appendChild(mainSpan);
+
+        if (currentFormat === 12) {
             const mer = document.createElement('span');
             mer.className = 'meridiem';
-            mer.textContent = t.meridiem;
+            mer.textContent = meridiemOf(a.h);
             timeEl.appendChild(mer);
         }
         info.appendChild(timeEl);
 
         const labelEl = document.createElement('div');
-        labelEl.className = 'alarm-label' + (alarm.label ? '' : ' empty');
-        labelEl.textContent = alarm.label || 'No label';
+        labelEl.className = 'alarm-label' + (a.label ? '' : ' empty');
+        labelEl.textContent = a.label || 'No label';
         info.appendChild(labelEl);
 
-        // Delete
+        row.appendChild(info);
+
+        /* delete */
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'alarm-delete';
-        del.setAttribute('aria-label', 'Delete alarm');
+        del.setAttribute('aria-label', 'Delete alarm ' + formatAlarmTime(a));
         del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>';
-        del.addEventListener('click', () => deleteAlarm(alarm.id));
-
-        row.appendChild(sw);
-        row.appendChild(info);
+        del.addEventListener('click', () => deleteAlarm(a.id));
         row.appendChild(del);
+
         return row;
     }
 
-    /* ============================================================
-       10. Alarm CRUD
-       ============================================================ */
+    function renderAlarms() {
+        alarmsList.innerHTML = '';
+        const sorted = alarms.slice().sort((x, y) => (x.h * 60 + x.m) - (y.h * 60 + y.m));
+        for (const a of sorted) {
+            alarmsList.appendChild(buildAlarmRow(a));
+        }
+        alarmsCount.textContent = alarms.length === 1 ? '1 alarm' : (alarms.length + ' alarms');
+        alarmsEmpty.classList.toggle('hidden', alarms.length > 0);
+        alarmsFooter.classList.toggle('hidden', alarms.length === 0);
+
+        /* Fullscreen-aware empty-state copy */
+        if (alarms.length === 0) {
+            alarmsEmpty.textContent = isFullscreen()
+                ? 'No alarms set. Exit fullscreen to add one.'
+                : 'No alarms yet — add one above.';
+        }
+    }
+
     function toggleAlarm(id) {
-        const a = alarms.find(x => x.id === id);
+        const a = alarms.find((x) => x.id === id);
         if (!a) return;
         a.enabled = !a.enabled;
+        a.nextAt = nextOccurrence(a.h, a.m, Date.now());
         saveAlarms();
         renderAlarms();
         showToast(a.enabled ? 'Alarm enabled' : 'Alarm disabled');
     }
 
     function deleteAlarm(id) {
-        const idx = alarms.findIndex(x => x.id === id);
+        const idx = alarms.findIndex((x) => x.id === id);
         if (idx === -1) return;
         alarms.splice(idx, 1);
         saveAlarms();
@@ -2338,449 +2579,361 @@
         showToast('Alarm deleted');
     }
 
-    async function deleteAllAlarms() {
-        if (alarms.length === 0) return;
-        const ok = await showModal('Delete all ' + alarms.length + ' alarm' + (alarms.length === 1 ? '' : 's') + '?');
+    deleteAllBtn.addEventListener('click', async () => {
+        if (!alarms.length) return;
+        const ok = await confirmDialog('Delete all alarms? This cannot be undone.');
         if (!ok) return;
         alarms = [];
         saveAlarms();
         renderAlarms();
         showToast('All alarms deleted');
-    }
+    });
 
-    function addAlarmFromForm(e) {
+    /* ============================================================
+       11. Add alarm
+       ============================================================ */
+    alarmForm.addEventListener('submit', (e) => {
         e.preventDefault();
+
         if (alarms.length >= MAX_ALARMS) {
-            showToast('Maximum of ' + MAX_ALARMS + ' alarms reached');
+            showToast('You can set up to ' + MAX_ALARMS + ' alarms.');
             return;
         }
-        const hRaw = parseInt(alarmHour.value, 10);
-        const m = parseInt(alarmMinute.value, 10);
-        if (!Number.isInteger(hRaw) || !Number.isInteger(m)) {
-            showToast('Please choose a valid hour and minute');
-            return;
-        }
-        let hour24 = hRaw;
-        if (timeFormat === '12') {
-            const mer = alarmMeridiem.value === 'PM' ? 'PM' : 'AM';
-            if (hRaw < 1 || hRaw > 12) { showToast('Hour must be 1–12'); return; }
-            if (mer === 'AM') hour24 = hRaw === 12 ? 0 : hRaw;
-            else hour24 = hRaw === 12 ? 12 : hRaw + 12;
-        }
-        if (hour24 < 0 || hour24 > 23 || m < 0 || m > 59) {
-            showToast('Please choose a valid time');
-            return;
-        }
-        const label = (alarmLabel.value || '').trim().slice(0, 40);
-        const alarm = { id: makeId(), hour24, minute: m, label, enabled: true };
+
+        const time = readFormTime24();
+        const label = alarmLabel.value.trim().slice(0, 40);
+
+        const alarm = {
+            id: makeId(),
+            h: time.h,
+            m: time.m,
+            label: label,
+            enabled: true,
+            nextAt: nextOccurrence(time.h, time.m, Date.now())
+        };
+
         alarms.push(alarm);
         saveAlarms();
         renderAlarms();
+
         alarmLabel.value = '';
-        showToast('Alarm set for ' + formatAlarmTime(hour24, m).main + (formatAlarmTime(hour24, m).meridiem ? ' ' + formatAlarmTime(hour24, m).meridiem : ''));
-    }
+
+        let msg = 'Alarm set for ' + formatAlarmTime(alarm);
+        if (currentFormat === 12) msg += ' ' + meridiemOf(alarm.h);
+        showToast(msg);
+    });
 
     /* ============================================================
-       11. Alarm ringing
+       12. Ringing
        ============================================================ */
-    function unlockAudio() {
-        try {
-            if (!audioCtx) {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (!Ctx) return;
-                audioCtx = new Ctx();
-            }
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-        } catch (e) { /* noop */ }
+    function mountRingOverlay() {
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        const target = fsEl || document.body;
+        if (ringOverlay.parentNode !== target) target.appendChild(ringOverlay);
     }
-
-    function startRingSound() {
-        if (!audioCtx) return;
-        stopRingSound();
-        const patterns = [
-            { freq: 880, dur: 0.22, gap: 0.18 },
-            { freq: 660, dur: 0.22, gap: 0.18 },
-            { freq: 990, dur: 0.3,  gap: 0.25 }
-        ];
-        let i = 0;
-        const playOne = () => {
-            if (!audioCtx) return;
-            const p = patterns[i % patterns.length];
-            i++;
-            const t = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(p.freq, t);
-            gain.gain.setValueAtTime(0.0001, t);
-            gain.gain.exponentialRampToValueAtTime(0.45, t + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + p.dur);
-            osc.connect(gain).connect(audioCtx.destination);
-            osc.start(t);
-            osc.stop(t + p.dur + 0.02);
-            ringOscillators.push(osc);
-            osc.onended = () => {
-                const idx = ringOscillators.indexOf(osc);
-                if (idx !== -1) ringOscillators.splice(idx, 1);
-            };
-        };
-        playOne();
-        ringInterval = setInterval(playOne, 1400);
-    }
-
-    function stopRingSound() {
-        if (ringInterval) { clearInterval(ringInterval); ringInterval = null; }
-        for (const osc of ringOscillators) {
-            try { osc.stop(); } catch (e) { /* noop */ }
+    function unmountRingOverlay() {
+        if (ringOverlay.parentNode && ringOverlay.parentNode !== document.body) {
+            document.body.appendChild(ringOverlay);
         }
-        ringOscillators = [];
     }
 
-    function triggerAlarm(alarm) {
-        if (ringingAlarm) return;
-        ringingAlarm = alarm;
-        unlockAudio();
-        startRingSound();
+    function ringAlarm(a) {
+        ringingAlarmId = a.id;
+
+        /* schedule the next occurrence for tomorrow */
+        a.nextAt = nextOccurrence(a.h, a.m, a.nextAt + 1000);
+        saveAlarms();
+
         ringTitle.textContent = 'Alarm ringing';
-        if (alarm.label) {
-            ringLabelText.textContent = alarm.label;
+        if (a.label) {
+            ringLabelText.textContent = a.label;
             ringLabelText.classList.remove('hidden');
         } else {
             ringLabelText.textContent = '';
             ringLabelText.classList.add('hidden');
         }
+
+        mountRingOverlay();
         ringOverlay.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        // Focus the STOP button for keyboard users.
-        setTimeout(() => { try { stopAlarmBtn.focus(); } catch (e) {} }, 50);
+        document.body.classList.add('no-scroll');
+        document.title = '\u23F0 Alarm ringing – Timer Clock';
+
+        startAlarmSound();
+
+        /* Strong wake-up vibration for mobile devices */
+        if (navigator.vibrate) {
+            const pattern = [800, 200, 800, 200, 800, 200, 800, 200];
+            try { navigator.vibrate(pattern); } catch (e) { /* ignore */ }
+            clearInterval(vibrateTimer);
+            vibrateTimer = setInterval(() => {
+                try { navigator.vibrate(pattern); } catch (e) { /* ignore */ }
+            }, 3300);
+        }
+
+        renderAlarms();
+
+        setTimeout(() => {
+            try { stopAlarmBtn.focus(); } catch (e) { /* ignore */ }
+        }, 60);
     }
 
-    function dismissAlarm() {
-        if (!ringingAlarm) return;
-        stopRingSound();
-        ringingAlarm = null;
+    function stopAlarm() {
+        if (!ringingAlarmId && ringOverlay.classList.contains('hidden')) return;
+
+        ringingAlarmId = null;
         ringOverlay.classList.add('hidden');
-        document.body.style.overflow = '';
-        // Disable one-shot alarm after it rings (user can re-enable in the list).
-        try { stopAlarmBtn.blur(); } catch (e) {}
+        document.body.classList.remove('no-scroll');
+        document.title = BASE_TITLE;
+
+        stopAlarmSound();
+
+        if (vibrateTimer) {
+            clearInterval(vibrateTimer);
+            vibrateTimer = null;
+        }
+        if (navigator.vibrate) {
+            try { navigator.vibrate(0); } catch (e) { /* ignore */ }
+        }
+
+        unmountRingOverlay();
+        renderAlarms();
     }
 
-    function checkAlarms() {
-        if (ringingAlarm) return;
-        const now = new Date();
-        const h = now.getHours();
-        const m = now.getMinutes();
-        const s = now.getSeconds();
-        // Fire at the top of the minute only (avoids re-firing within the same minute).
-        if (s !== 0) return;
-        for (const alarm of alarms) {
-            if (!alarm.enabled) continue;
-            if (alarm.hour24 === h && alarm.minute === m) {
-                alarm.enabled = false;
-                saveAlarms();
-                renderAlarms();
-                triggerAlarm(alarm);
-                break;
+    stopAlarmBtn.addEventListener('click', stopAlarm);
+
+    /* ============================================================
+       13. Alarm checking loop
+       ============================================================ */
+    function checkAlarms(ts) {
+        if (ringingAlarmId) return;
+        for (const a of alarms) {
+            if (!a.enabled) continue;
+            if (ts >= a.nextAt) {
+                ringAlarm(a);
+                return;
             }
         }
     }
 
-    /* ============================================================
-       12. Toast
-       ============================================================ */
-    function showToast(message, duration) {
-        duration = duration || 2200;
-        toastEl.textContent = message;
-        toastEl.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-            toastEl.classList.remove('show');
-            toastTimer = null;
-        }, duration);
+    function tick() {
+        const now = new Date();
+        renderClock(now);
+        checkAlarms(now.getTime());
     }
 
     /* ============================================================
-       13. Modal (Promise-based, focus-trapped)
-       ============================================================ */
-    function showModal(message) {
-        return new Promise((resolve) => {
-            modalPrevFocus = document.activeElement;
-            modalMessage.textContent = message;
-            modalOverlay.classList.remove('hidden');
-            modalResolver = resolve;
-            setTimeout(() => { try { modalOk.focus(); } catch (e) {} }, 50);
-            document.addEventListener('keydown', modalKeyHandler);
-        });
-    }
-
-    function closeModal(result) {
-        if (!modalResolver) return;
-        modalOverlay.classList.add('hidden');
-        document.removeEventListener('keydown', modalKeyHandler);
-        const resolver = modalResolver;
-        modalResolver = null;
-        if (modalPrevFocus && typeof modalPrevFocus.focus === 'function') {
-            try { modalPrevFocus.focus(); } catch (e) {}
-        }
-        modalPrevFocus = null;
-        resolver(result);
-    }
-
-    function modalKeyHandler(e) {
-        if (e.key === 'Escape') {
-            e.preventDefault();
-            closeModal(false);
-        } else if (e.key === 'Tab') {
-            const focusables = [modalOk, modalCancel];
-            const idx = focusables.indexOf(document.activeElement);
-            if (idx === -1) { e.preventDefault(); focusables[0].focus(); }
-            else if (e.shiftKey && idx === 0) { e.preventDefault(); focusables[focusables.length - 1].focus(); }
-            else if (!e.shiftKey && idx === focusables.length - 1) { e.preventDefault(); focusables[0].focus(); }
-        }
-    }
-
-    modalOk.addEventListener('click', () => closeModal(true));
-    modalCancel.addEventListener('click', () => closeModal(false));
-    modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(false); });
-
-    /* ============================================================
-       14. Sidebar
-       ============================================================ */
-    function openSidebar() {
-        if (mobileSidebar.classList.contains('open')) return;
-        sidebarPrevFocus = document.activeElement;
-        bodyPrevOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        mobileSidebar.inert = false;
-        mobileSidebar.setAttribute('aria-hidden', 'false');
-        mobileSidebar.classList.add('open');
-        sidebarOverlay.classList.add('active');
-        sidebarOverlay.setAttribute('aria-hidden', 'false');
-        mobileMenuBtn.setAttribute('aria-expanded', 'true');
-        setTimeout(() => {
-            const first = mobileSidebar.querySelector('.sidebar-item');
-            if (first) { try { first.focus(); } catch (e) {} }
-        }, 50);
-        document.addEventListener('keydown', sidebarKeyHandler);
-    }
-
-    function closeSidebar() {
-        if (!mobileSidebar.classList.contains('open')) return;
-        mobileSidebar.classList.remove('open');
-        sidebarOverlay.classList.remove('active');
-        sidebarOverlay.setAttribute('aria-hidden', 'true');
-        mobileSidebar.inert = true;
-        mobileSidebar.setAttribute('aria-hidden', 'true');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = bodyPrevOverflow;
-        document.removeEventListener('keydown', sidebarKeyHandler);
-        if (sidebarPrevFocus && typeof sidebarPrevFocus.focus === 'function') {
-            try { sidebarPrevFocus.focus(); } catch (e) {}
-        }
-        sidebarPrevFocus = null;
-    }
-
-    function sidebarKeyHandler(e) {
-        if (e.key === 'Escape') { e.preventDefault(); closeSidebar(); }
-        else if (e.key === 'Tab') {
-            const focusables = mobileSidebar.querySelectorAll('a, button');
-            if (!focusables.length) return;
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
-    }
-
-    function toggleSidebarLang() {
-        const isOpen = sidebarLangList.classList.toggle('show');
-        sidebarLangBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    }
-
-    /* ============================================================
-       15. Language dropdown
-       ============================================================ */
-    function toggleLangDropdown(e) {
-        if (e) e.stopPropagation();
-        const isOpen = langDropdown.classList.toggle('show');
-        langBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen) {
-            langPrevFocus = document.activeElement;
-            setTimeout(() => {
-                const first = langDropdown.querySelector('a');
-                if (first) { try { first.focus(); } catch (e) {} }
-            }, 30);
-        }
-    }
-
-    function closeLangDropdown() {
-        if (!langDropdown.classList.contains('show')) return;
-        langDropdown.classList.remove('show');
-        langBtn.setAttribute('aria-expanded', 'false');
-        if (langPrevFocus && typeof langPrevFocus.focus === 'function') {
-            try { langPrevFocus.focus(); } catch (e) {}
-        }
-        langPrevFocus = null;
-    }
-
-    /* ============================================================
-       16. Fullscreen
-       ============================================================ */
-    function enterFullscreen() {
-        const el = mainContent;
-        try {
-            if (el.requestFullscreen) el.requestFullscreen();
-            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        } catch (e) { /* noop */ }
-    }
-
-    function exitFullscreen() {
-        try {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        } catch (e) { /* noop */ }
-    }
-
-    function toggleFullscreen() {
-        if (document.fullscreenElement || document.webkitFullscreenElement) exitFullscreen();
-        else enterFullscreen();
-    }
-
-    function syncFullscreenIcons() {
-        const fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-        if (fsEnterIcon) fsEnterIcon.style.display = fs ? 'none' : 'block';
-        if (fsExitIcon) fsExitIcon.style.display = fs ? 'block' : 'none';
-        if (fsBtn) {
-            fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen clock' : 'Enter fullscreen clock');
-            fsBtn.setAttribute('title', fs ? 'Exit fullscreen (Esc)' : 'Fullscreen clock');
-        }
-    }
-
-    document.addEventListener('fullscreenchange', syncFullscreenIcons);
-    document.addEventListener('webkitfullscreenchange', syncFullscreenIcons);
-
-    /* ============================================================
-       17. Ripple
-       ============================================================ */
-    function attachRipple(el) {
-        el.addEventListener('pointerdown', (e) => {
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const rect = el.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const ripple = document.createElement('span');
-            ripple.className = 'ripple';
-            ripple.style.width = ripple.style.height = size + 'px';
-            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-            el.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 700);
-        });
-    }
-
-    /* ============================================================
-       18. Keyboard — Space / Esc stop ringing
+       14. Keyboard shortcuts
        ============================================================ */
     document.addEventListener('keydown', (e) => {
-        if (ringingAlarm) {
-            if (e.code === 'Space' || e.key === ' ' || e.key === 'Escape') {
+        /* Ringing overlay first */
+        if (!ringOverlay.classList.contains('hidden')) {
+            if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter' || e.code === 'Space') {
                 e.preventDefault();
-                dismissAlarm();
+                stopAlarm();
             }
             return;
         }
-        // Global Space to enter fullscreen is intentionally not bound here —
-        // the clock is always visible; fullscreen is optional via the hidden control.
+        /* Modal */
+        if (!modalOverlay.classList.contains('hidden')) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal(false);
+            }
+            return;
+        }
+        /* Sidebar */
+        if (mobileSidebar.classList.contains('open') && e.key === 'Escape') {
+            closeSidebar();
+        }
     });
 
     /* ============================================================
-       19. Event wiring
+       15. Fullscreen
        ============================================================ */
-    alarmForm.addEventListener('submit', addAlarmFromForm);
-    deleteAllBtn.addEventListener('click', deleteAllAlarms);
-    stopAlarmBtn.addEventListener('click', dismissAlarm);
+    function isFullscreen() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+    }
+
+    function requestFullscreen() {
+        const el = mainContent;
+        const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (!fn) {
+            showToast('Fullscreen is not supported in this browser.');
+            return;
+        }
+        try {
+            const p = fn.call(el);
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => showToast('Fullscreen was blocked by the browser.'));
+            }
+        } catch (e) {
+            showToast('Fullscreen is not available.');
+        }
+    }
+
+    function exitFullscreen() {
+        const fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (!fn) return;
+        try {
+            const p = fn.call(document);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (e) { /* ignore */ }
+    }
+
+    function toggleFullscreen() {
+        if (isFullscreen()) exitFullscreen();
+        else requestFullscreen();
+    }
+
+    function syncFsUi() {
+        const on = isFullscreen();
+        fsBtn.setAttribute('aria-label', on ? 'Exit fullscreen clock' : 'Enter fullscreen clock');
+        fsBtn.title = on ? 'Exit fullscreen (Esc)' : 'Fullscreen clock';
+
+        /* Update empty-state copy for fullscreen */
+        if (alarms.length === 0) {
+            alarmsEmpty.textContent = on
+                ? 'No alarms set. Exit fullscreen to add one.'
+                : 'No alarms yet — add one above.';
+        }
+
+        /* Mount/unmount overlays into the fullscreen element */
+        if (on) {
+            mountModalOverlay();
+            mountToast();
+            if (!ringOverlay.classList.contains('hidden')) mountRingOverlay();
+        } else {
+            unmountModalOverlay();
+            unmountToast();
+            unmountRingOverlay();
+        }
+    }
+
     fsBtn.addEventListener('click', toggleFullscreen);
     fsExitBtn.addEventListener('click', exitFullscreen);
-    mobileMenuBtn.addEventListener('click', openSidebar);
+    document.addEventListener('fullscreenchange', syncFsUi);
+    document.addEventListener('webkitfullscreenchange', syncFsUi);
+    document.addEventListener('MSFullscreenChange', syncFsUi);
+
+    /* ============================================================
+       16. Sidebar (mobile)
+       ============================================================ */
+    function openSidebar() {
+        mobileSidebar.classList.add('open');
+        mobileSidebar.removeAttribute('inert');
+        mobileSidebar.setAttribute('aria-hidden', 'false');
+        sidebarOverlay.classList.add('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('no-scroll');
+    }
+
+    function closeSidebar() {
+        mobileSidebar.classList.remove('open');
+        mobileSidebar.setAttribute('inert', '');
+        mobileSidebar.setAttribute('aria-hidden', 'true');
+        sidebarOverlay.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        if (ringOverlay.classList.contains('hidden') && modalOverlay.classList.contains('hidden')) {
+            document.body.classList.remove('no-scroll');
+        }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+        if (mobileSidebar.classList.contains('open')) closeSidebar();
+        else openSidebar();
+    });
     sidebarOverlay.addEventListener('click', closeSidebar);
-    langBtn.addEventListener('click', toggleLangDropdown);
-    sidebarLangBtn.addEventListener('click', toggleSidebarLang);
-    format12Btn.addEventListener('click', () => setFormat('12'));
-    format24Btn.addEventListener('click', () => setFormat('24'));
+
+    sidebarLangBtn.addEventListener('click', () => {
+        const expanded = sidebarLangBtn.getAttribute('aria-expanded') === 'true';
+        sidebarLangBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        sidebarLangList.classList.toggle('show', !expanded);
+    });
+
+    /* ============================================================
+       17. Language dropdown (desktop)
+       ============================================================ */
+    function closeLangDropdown() {
+        langDropdown.classList.remove('show');
+        langBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    langBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = langDropdown.classList.contains('show');
+        if (isOpen) {
+            closeLangDropdown();
+        } else {
+            langDropdown.classList.add('show');
+            langBtn.setAttribute('aria-expanded', 'true');
+        }
+    });
 
     document.addEventListener('click', (e) => {
         if (!langDropdown.classList.contains('show')) return;
-        if (e.target.closest('.lang-dropdown')) return;
+        if (langDropdown.contains(e.target) || langBtn.contains(e.target)) return;
         closeLangDropdown();
     });
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && langDropdown.classList.contains('show')) closeLangDropdown();
-    });
-
-    window.addEventListener('beforeunload', (e) => {
-        if (ringingAlarm) {
-            e.preventDefault();
-            e.returnValue = '';
+    function initLangUI() {
+        const lang = detectLang();
+        langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
+        const links = document.querySelectorAll('#langDropdown a, #sidebarLangList a');
+        for (const link of links) {
+            link.classList.toggle('active', link.dataset.lang === lang);
         }
-    });
+    }
 
     /* ============================================================
-       20. Init
+       18. Init
        ============================================================ */
     function init() {
-        const lang = detectLang();
-        if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
-        document.querySelectorAll('[data-lang]').forEach((a) => {
-            a.classList.toggle('active', a.getAttribute('data-lang') === lang);
-        });
+        /* format + clock */
+        currentFormat = loadFormat();
 
-        // Restore format
-        timeFormat = loadFormat();
-
-        // Build selects
-        rebuildHourOptions();
+        /* time selects */
         buildMinuteOptions();
+        setFormat(currentFormat, false);
 
-        // Pre-select the next minute (nice default)
-        const now = new Date();
-        const next = new Date(now.getTime() + 60 * 1000);
-        if (timeFormat === '12') {
-            let h12 = next.getHours() % 12;
-            if (h12 === 0) h12 = 12;
-            alarmHour.value = String(h12);
-            alarmMeridiem.value = next.getHours() >= 12 ? 'PM' : 'AM';
-        } else {
-            alarmHour.value = String(next.getHours());
-        }
-        alarmMinute.value = String(next.getMinutes());
+        /* default form time = now + 5 minutes */
+        const d = new Date();
+        d.setMinutes(d.getMinutes() + 5);
+        setFormTime24(d.getHours(), d.getMinutes());
 
-        // Reflect format UI
-        format12Btn.classList.toggle('active', timeFormat === '12');
-        format24Btn.classList.toggle('active', timeFormat === '24');
-        format12Btn.setAttribute('aria-pressed', timeFormat === '12' ? 'true' : 'false');
-        format24Btn.setAttribute('aria-pressed', timeFormat === '24' ? 'true' : 'false');
-        meridiemField.style.display = timeFormat === '12' ? '' : 'none';
-
-        // Load alarms
+        /* alarms */
         alarms = loadAlarms();
         renderAlarms();
 
-        // Start clock + alarm ticker
-        startClock();
-        setInterval(checkAlarms, 1000);
-        // Also check immediately in case the minute rolls over during load
-        checkAlarms();
+        /* clock */
+        lastRenderedSecond = -1;
+        renderClock(new Date());
 
-        // Fullscreen icons
-        syncFullscreenIcons();
+        /* ui */
+        initLangUI();
+        syncFsUi();
 
-        // Ripple on main buttons
-        document.querySelectorAll('.btn, .btn-icon, .format-btn').forEach(attachRipple);
+        /* start ticking */
+        tick();
+        setInterval(tick, 250);
 
-        setTimeout(() => document.body.classList.add('entrance-done'), 1200);
+        /* re-sync when tab becomes visible again */
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                lastRenderedSecond = -1;
+                tick();
+            }
+        });
+        window.addEventListener('focus', () => {
+            lastRenderedSecond = -1;
+            tick();
+        });
     }
 
-    init();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
     </script>
 </body>
 </html>

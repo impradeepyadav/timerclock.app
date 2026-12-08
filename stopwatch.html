@@ -22,7 +22,17 @@
     <meta name="apple-mobile-web-app-title" content="Timer Clock">
     <meta name="mobile-web-app-capable" content="yes">
 
+    <!-- FIX: full hreflang map for every language offered in the UI -->
     <link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch">
+    <link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi/stopwatch">
+    <link rel="alternate" hreflang="es"        href="https://timerclock.app/es/stopwatch">
+    <link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr/stopwatch">
+    <link rel="alternate" hreflang="de"        href="https://timerclock.app/de/stopwatch">
+    <link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt/stopwatch">
+    <link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru/stopwatch">
+    <link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja/stopwatch">
+    <link rel="alternate" hreflang="zh"        href="https://timerclock.app/zh/stopwatch">
+    <link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar/stopwatch">
     <link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch">
 
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
@@ -258,14 +268,15 @@
             overflow-x: hidden;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            /* FIX: safe-area insets are applied once, in .container */
             transition: background-color 0.4s ease, color 0.4s ease;
             position: relative;
         }
 
-        input, textarea, h1, h2, h3, p, a, .how-to-use, .time-text, .status-text,
-        .brand-text, .hero-title, .hero-subtitle, .footer-links a, .step-body p,
-        .lap-time, .lap-total {
+        /* FIX: allow text selection on all informational sections */
+        input, textarea, h1, h2, h3, p, a, .how-to-use, .use-cases, .faq-section,
+        .laps-section, .time-text, .status-text, .brand-text, .hero-title,
+        .hero-subtitle, .footer-links a, .step-body p, .lap-time, .lap-total,
+        .lap-num, .faq-body, .section-intro, .how-to-intro {
             user-select: text;
             -webkit-user-select: text;
         }
@@ -290,7 +301,6 @@
         @keyframes haloRotate { to { transform: rotate(360deg); } }
         @keyframes statusPulse { 0% { transform: scale(0.92); opacity: 0; filter: blur(3px); } 60% { transform: scale(1.03); opacity: 1; filter: blur(0); } 100% { transform: scale(1); opacity: 1; filter: blur(0); } }
         @keyframes iconWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
-        @keyframes presetPop { 0% { transform: scale(0.88); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
         @keyframes rippleAnim { to { transform: scale(2.6); opacity: 0; } }
         @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 24px) scale(0.92); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
         @keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
@@ -307,6 +317,9 @@
         @keyframes sidebarItemIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
         @keyframes lapIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* FIX: orbs at z-index 0; container has no stacking context so
+           modal/toast (inside it) participate in the root stacking context
+           and can sit above the sidebar. */
         .bg-orbs {
             position: fixed;
             inset: 0;
@@ -327,8 +340,13 @@
         .orb-4 { width: 380px; height: 380px; top: 62%; right: 18%; animation: orbFloat4 24s ease-in-out infinite; background: rgba(var(--orb-color), 0.035); }
 
         .container {
+            /* FIX: safe-area-aware insets used consistently by .container and .top-shell */
             --pad-x: clamp(12px, 4vw, 40px);
             --pad-top: clamp(14px, 3vh, 32px);
+            --inset-left: max(var(--pad-x), env(safe-area-inset-left, 0px));
+            --inset-right: max(var(--pad-x), env(safe-area-inset-right, 0px));
+            --inset-top: max(var(--pad-top), env(safe-area-inset-top, 0px));
+            --inset-bottom: max(clamp(12px, 2.5vh, 24px), env(safe-area-inset-bottom, 0px));
             background: transparent;
             width: 100%;
             min-height: 100vh;
@@ -337,17 +355,10 @@
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            padding: var(--pad-top) var(--pad-x) clamp(12px, 2.5vh, 24px);
+            padding: var(--inset-top) var(--inset-right) var(--inset-bottom) var(--inset-left);
             gap: clamp(10px, 2vh, 20px);
             position: relative;
-            z-index: 1;
-        }
-        @supports (padding: max(0px)) {
-            .container {
-                padding-left: max(var(--pad-x), env(safe-area-inset-left));
-                padding-right: max(var(--pad-x), env(safe-area-inset-right));
-                padding-bottom: max(clamp(12px, 2.5vh, 24px), env(safe-area-inset-bottom));
-            }
+            /* no z-index: do not create a stacking context */
         }
 
         .sidebar-overlay {
@@ -377,7 +388,7 @@
             visibility: hidden;
             display: flex;
             flex-direction: column;
-            padding: calc(30px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+            padding: calc(30px + env(safe-area-inset-top, 0px)) 14px calc(20px + env(safe-area-inset-bottom, 0px));
             overflow-y: auto;
             overflow-x: hidden;
             overscroll-behavior: contain;
@@ -415,7 +426,7 @@
             text-align: left;
             margin-bottom: 2px;
             text-decoration: none;
-            transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+            transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease, opacity 0.25s ease;
             opacity: 0;
         }
         .sidebar.open .sidebar-item {
@@ -434,8 +445,17 @@
             transform: translateX(3px);
         }
         .sidebar-item:active { transform: translateX(1px) scale(0.99); }
+
+        /* FIX: visible active state for current page in mobile sidebar */
+        .sidebar-item.active {
+            background: var(--sidebar-active);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .sidebar-item.active:hover { transform: none; }
+
         .sidebar-item svg { width: 20px; height: 20px; fill: currentColor; color: var(--text-muted); flex-shrink: 0; transition: color 0.22s; }
-        .sidebar-item:hover svg { color: var(--text-main); }
+        .sidebar-item:hover svg, .sidebar-item.active svg { color: var(--text-main); }
         .sidebar-item .chevron { margin-left: auto; width: 14px !important; height: 14px !important; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
         #sidebarLangBtn[aria-expanded="true"] .chevron { transform: rotate(180deg); }
 
@@ -672,17 +692,17 @@
 
         .top-shell {
             position: relative;
-            width: calc(100% + (var(--pad-x) * 2));
+            width: calc(100% + var(--inset-left) + var(--inset-right));
             max-width: none;
-            margin-left: calc(var(--pad-x) * -1);
-            margin-right: calc(var(--pad-x) * -1);
-            margin-top: calc(var(--pad-top) * -1);
+            margin-left: calc(var(--inset-left) * -1);
+            margin-right: calc(var(--inset-right) * -1);
+            margin-top: calc(var(--inset-top) * -1);
             flex: 1 0 auto;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: clamp(8px, 1.6vh, 18px);
-            padding: calc(var(--pad-top) + 4px) var(--pad-x) clamp(16px, 2.6vh, 28px);
+            padding: calc(var(--inset-top) + 4px) var(--inset-right) clamp(16px, 2.6vh, 28px) var(--inset-left);
         }
 
         .main-content {
@@ -712,8 +732,6 @@
             container-type: inline-size;
             animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
         }
-        /* FIX: once the entrance zoom has finished, kill the base animation so
-           switching running -> paused can't replay `scaleIn`. */
         body.entrance-done:not([data-timer-state="running"]) .timer-display {
             animation: none;
         }
@@ -758,8 +776,6 @@
             stroke: var(--ring-progress);
             stroke-width: 10;
             stroke-linecap: round;
-            /* FIX: no CSS transition — the value is updated every rAF and a
-               transition made the ring visibly lag behind the digits. */
         }
 
         .time-text {
@@ -782,6 +798,9 @@
             justify-content: center;
             width: 100%;
         }
+        .time-text.has-hours {
+            font-size: clamp(1rem, 10cqi, 2.6rem);
+        }
 
         .status-text {
             font-family: var(--font-display);
@@ -798,14 +817,17 @@
         .status-text.status-pulse { animation: statusPulse 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 
         /* ============================================================
-           FULLSCREEN MODE (native + .pseudo-fullscreen fallback)
+           FULLSCREEN MODE
            ============================================================ */
         .main-content:fullscreen,
         .main-content:-webkit-full-screen,
         .main-content.pseudo-fullscreen {
             width: 100vw; height: 100vh;
             max-width: 100vw; max-height: 100vh;
-            padding: clamp(14px, 2.5vh, 32px) clamp(12px, 3vw, 40px);
+            padding: max(clamp(14px, 2.5vh, 32px), env(safe-area-inset-top, 0px))
+                     max(clamp(12px, 3vw, 40px), env(safe-area-inset-right, 0px))
+                     max(clamp(14px, 2.5vh, 32px), env(safe-area-inset-bottom, 0px))
+                     max(clamp(12px, 3vw, 40px), env(safe-area-inset-left, 0px));
             background: var(--bg);
             display: flex;
             flex-direction: column;
@@ -814,12 +836,13 @@
             gap: clamp(10px, 1.8vh, 22px);
             overflow-y: auto;
             overflow-x: hidden;
+            overscroll-behavior: contain;
         }
-        /* FIX: iOS Safari cannot fullscreen a <div>; use a fixed overlay instead. */
+        /* FIX: pseudo-fullscreen must sit above the sidebar (2000) */
         .main-content.pseudo-fullscreen {
             position: fixed;
             inset: 0;
-            z-index: 1500;
+            z-index: 2500;
             height: 100dvh;
             max-height: 100dvh;
         }
@@ -835,6 +858,11 @@
         .main-content:-webkit-full-screen .time-text,
         .main-content.pseudo-fullscreen .time-text {
             font-size: clamp(1.4rem, 13cqi, 3.4rem);
+        }
+        .main-content:fullscreen .time-text.has-hours,
+        .main-content:-webkit-full-screen .time-text.has-hours,
+        .main-content.pseudo-fullscreen .time-text.has-hours {
+            font-size: clamp(1.1rem, 10cqi, 2.8rem);
         }
         .main-content:fullscreen .status-text,
         .main-content:-webkit-full-screen .status-text,
@@ -864,8 +892,8 @@
         .fs-exit-btn {
             display: none;
             position: fixed;
-            top: calc(12px + env(safe-area-inset-top));
-            right: calc(12px + env(safe-area-inset-right));
+            top: calc(12px + env(safe-area-inset-top, 0px));
+            right: calc(12px + env(safe-area-inset-right, 0px));
             width: 48px; height: 48px;
             padding: 0; margin: 0;
             border: 0;
@@ -1026,6 +1054,17 @@
 
         .hidden { display: none !important; opacity: 0; pointer-events: none; }
 
+        /* FIX: screen-reader-only helper for live announcements */
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .laps-section {
             width: 100%;
             max-width: 560px;
@@ -1096,6 +1135,20 @@
         .lap-row.fastest .lap-time { color: var(--success); }
         .lap-row.slowest .lap-time { color: var(--danger); }
         .lap-row.latest { background: var(--active-bg); }
+
+        /* FIX: non-color indicator for fastest / slowest laps */
+        .lap-row.fastest .lap-num::after {
+            content: ' ▲';
+            color: var(--success);
+            font-size: 9px;
+            vertical-align: 1px;
+        }
+        .lap-row.slowest .lap-num::after {
+            content: ' ▼';
+            color: var(--danger);
+            font-size: 9px;
+            vertical-align: 1px;
+        }
 
         .laps-empty {
             text-align: center;
@@ -1326,7 +1379,7 @@
 
         .toast {
             position: fixed;
-            bottom: calc(24px + env(safe-area-inset-bottom));
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
             left: 50%;
             transform: translateX(-50%);
             background: var(--text-main);
@@ -1356,13 +1409,17 @@
             .laps-section { max-width: 100%; }
         }
         @media (max-width: 480px) {
-            .container { --pad-x: 16px; --pad-top: 16px; padding-bottom: 16px; }
+            .container {
+                --pad-x: 16px;
+                --pad-top: 16px;
+                --inset-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+            }
             .controls-wrapper { gap: 1.5vh; }
             .btn { gap: 7px; }
             .fs-exit-btn {
                 width: 44px; height: 44px;
-                top: calc(8px + env(safe-area-inset-top));
-                right: calc(8px + env(safe-area-inset-right));
+                top: calc(8px + env(safe-area-inset-top, 0px));
+                right: calc(8px + env(safe-area-inset-right, 0px));
             }
             .fs-exit-btn svg { width: 26px; height: 26px; }
             .brand-text { font-size: 18px; }
@@ -1428,13 +1485,15 @@
     </div>
 
     <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
-    <aside class="sidebar" id="mobileSidebar" aria-label="Mobile menu" aria-hidden="true" inert>
+    <!-- FIX: no duplicate aria-label; <nav> inside carries the label -->
+    <aside class="sidebar" id="mobileSidebar" aria-hidden="true" inert>
         <nav class="sidebar-nav" aria-label="Mobile menu">
             <a href="/" class="sidebar-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
                 Online Timer
             </a>
-            <a href="/stopwatch" class="sidebar-item">
+            <!-- FIX: active state for current page in sidebar -->
+            <a href="/stopwatch" class="sidebar-item active" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
                 Stopwatch
             </a>
@@ -1582,9 +1641,25 @@
                         <span class="laps-count" id="lapsCount">0 laps</span>
                     </div>
                     <div class="laps-list" id="lapsList" role="list" aria-label="Lap times">
-                        <div class="laps-empty" id="lapsEmpty">No laps yet. Press Lap while running.</div>
+                        <div class="laps-empty" id="lapsEmpty" role="presentation">No laps yet. Press Lap while running.</div>
                     </div>
                 </div>
+
+                <!-- FIX: live region for screen-reader lap announcements -->
+                <div id="lapAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+                <!-- modal + toast inside .main-content so they stay visible in native fullscreen -->
+                <div class="modal-overlay hidden" id="modalOverlay" aria-hidden="true">
+                    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalMessage">
+                        <p id="modalMessage"></p>
+                        <div class="modal-buttons">
+                            <button type="button" class="btn btn-reset" id="modalCancel">Cancel</button>
+                            <button type="button" class="btn btn-start" id="modalOk">OK</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toast" id="toast" role="status" aria-live="polite"></div>
             </main>
         </div>
 
@@ -1686,18 +1761,6 @@
         </footer>
     </div>
 
-    <div class="modal-overlay hidden" id="modalOverlay" aria-hidden="true">
-        <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalMessage">
-            <p id="modalMessage"></p>
-            <div class="modal-buttons">
-                <button type="button" class="btn btn-reset" id="modalCancel">Cancel</button>
-                <button type="button" class="btn btn-start" id="modalOk">OK</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
     <script>
     'use strict';
 
@@ -1716,17 +1779,19 @@
         en: 'English', hi: 'हिंदी', es: 'Español', fr: 'Français', de: 'Deutsch',
         pt: 'Português', ru: 'Русский', ja: '日本語', zh: '中文', ar: 'العربية'
     };
+    const REDUCED_MOTION = window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        : false;
 
     function normalisePath(p) {
         if (!p) return '/';
-        if (p.length > 1 && p.charAt(p.length - 1) === '/') return p.slice(0, -1);
-        return p;
+        return (p.length > 1 && p.charAt(p.length - 1) === '/') ? p.slice(0, -1) : p;
     }
 
-    /* FIX: strip any language prefix so links can be rebuilt idempotently */
     function stripLangPrefix(path) {
         const p = normalisePath(path);
-        for (const pre of LANG_PREFIXES) {
+        for (let i = 0; i < LANG_PREFIXES.length; i++) {
+            const pre = LANG_PREFIXES[i];
             if (p === '/' + pre) return '/';
             if (p.indexOf('/' + pre + '/') === 0) return p.slice(pre.length + 1) || '/';
         }
@@ -1735,7 +1800,8 @@
 
     function detectLang() {
         const p = normalisePath(window.location.pathname);
-        for (const pre of LANG_PREFIXES) {
+        for (let i = 0; i < LANG_PREFIXES.length; i++) {
+            const pre = LANG_PREFIXES[i];
             if (p === '/' + pre || p.indexOf('/' + pre + '/') === 0) return pre;
         }
         return 'en';
@@ -1751,6 +1817,7 @@
        2. DOM references
        ============================================================ */
     const mainTime        = $id('mainTime');
+    const timeTextEl      = $id('timeDisplay');
     const statusText      = $id('statusText');
     const startBtnText    = $id('startBtnText');
     const startBtn        = $id('startBtn');
@@ -1780,9 +1847,9 @@
     const lapsList        = $id('lapsList');
     const lapsCount       = $id('lapsCount');
     const lapsEmpty       = $id('lapsEmpty');
+    const lapAnnouncer    = $id('lapAnnouncer');
     const timerDisplay    = $id('timerDisplay');
 
-    /* Ring starts EMPTY (fully offset) */
     if (progressRing) {
         progressRing.style.strokeDasharray = RING_CIRCUMFERENCE + ' ' + RING_CIRCUMFERENCE;
         progressRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
@@ -1799,23 +1866,28 @@
     let lastLapTotal = 0;
 
     let lastText = '';
+    let lastHasHours = false;
     let lastTitle = '';
     let lastTitleSec = -1;
     let lastTitleState = '';
     let lastRingOffset = -1;
     let lastBodyState = '';
     let lastButtonState = '';
-    let toastTimer = null;
 
+    let toastTimer = null;
     let modalResolver = null;
     let modalPrevFocus = null;
     let sidebarPrevFocus = null;
+    let sidebarOpen = false;
+    let pseudoFullscreen = false;
 
-    /* FIX: centralised body scroll lock — sidebar + pseudo-fullscreen can't fight */
+    /* centralised scroll lock — html + body overflow is reliable on modern browsers */
     const scrollLocks = new Set();
     function setScrollLock(id, on) {
         if (on) scrollLocks.add(id); else scrollLocks.delete(id);
-        document.body.style.overflow = scrollLocks.size ? 'hidden' : '';
+        const locked = scrollLocks.size > 0;
+        document.documentElement.style.overflow = locked ? 'hidden' : '';
+        document.body.style.overflow = locked ? 'hidden' : '';
     }
 
     /* ============================================================
@@ -1833,6 +1905,22 @@
         return pad2(minutes) + ':' + pad2(seconds) + '.' + pad3(millis);
     }
 
+    /* FIX: title uses seconds precision, not stale milliseconds */
+    function formatTitleTime(ms) {
+        const total = Math.floor(ms / 1000);
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        return h > 0 ? `${pad2(h)}:${pad2(m)}:${pad2(s)}` : `${pad2(m)}:${pad2(s)}`;
+    }
+
+    function currentElapsed() {
+        if (stopwatchState === 'running') {
+            return elapsedMs + (performance.now() - runStartedAt);
+        }
+        return elapsedMs;
+    }
+
     /* ============================================================
        5. Rendering
        ============================================================ */
@@ -1843,27 +1931,28 @@
         }
     }
 
-    function currentElapsed() {
-        if (stopwatchState === 'running') {
-            return elapsedMs + (performance.now() - runStartedAt);
-        }
-        return elapsedMs;
-    }
-
     function renderTime() {
         const ms = currentElapsed();
         const text = formatStopwatch(ms);
+        /* FIX: derive has-hours from the actual hour value, not string length */
+        const hasHours = ms >= 3600000;
+
         if (text !== lastText) {
             mainTime.textContent = text;
+            if (hasHours !== lastHasHours) {
+                lastHasHours = hasHours;
+                if (timeTextEl) timeTextEl.classList.toggle('has-hours', hasHours);
+            }
             lastText = text;
         }
+
         const sec = Math.floor(ms / 1000);
         if (sec !== lastTitleSec || stopwatchState !== lastTitleState) {
             lastTitleSec = sec;
             lastTitleState = stopwatchState;
             let title;
-            if (stopwatchState === 'running') title = formatStopwatch(ms) + ' – Stopwatch';
-            else if (stopwatchState === 'paused') title = formatStopwatch(ms) + ' (paused) – Stopwatch';
+            if (stopwatchState === 'running') title = formatTitleTime(ms) + ' – Stopwatch';
+            else if (stopwatchState === 'paused') title = formatTitleTime(ms) + ' (paused) – Stopwatch';
             else title = BASE_TITLE;
             if (title !== lastTitle) {
                 document.title = title;
@@ -1875,10 +1964,10 @@
     function renderRing() {
         if (!progressRing) return;
         const ms = currentElapsed();
-        const withinMinute = ms % 60000;
-        const fraction = withinMinute / 60000;
+        /* seconds dial: one full revolution per minute */
+        const fraction = (ms % 60000) / 60000;
         const offset = RING_CIRCUMFERENCE * (1 - fraction);
-        if (Math.abs(offset - lastRingOffset) > 1) {
+        if (Math.abs(offset - lastRingOffset) > 0.5) {
             progressRing.style.strokeDashoffset = offset.toFixed(1);
             lastRingOffset = offset;
         }
@@ -1891,15 +1980,18 @@
         else text = 'PAUSED';
         if (statusText.textContent !== text) {
             statusText.textContent = text;
-            statusText.classList.remove('status-pulse');
-            void statusText.offsetWidth;
-            statusText.classList.add('status-pulse');
+            if (!REDUCED_MOTION) {
+                statusText.classList.remove('status-pulse');
+                void statusText.offsetWidth;
+                statusText.classList.add('status-pulse');
+            }
         }
     }
 
     function renderStartButton() {
         if (stopwatchState === lastButtonState) return;
         lastButtonState = stopwatchState;
+
         if (stopwatchState === 'running') {
             playIcon.style.display = 'none';
             pauseIcon.style.display = 'block';
@@ -1913,7 +2005,6 @@
             startBtnText.textContent = 'Resume';
             startBtn.setAttribute('aria-label', 'Resume stopwatch');
             startBtn.classList.remove('is-running');
-            /* FIX: a lap taken while paused would always be a 0 ms split — disable it */
             lapBtn.disabled = true;
         } else {
             playIcon.style.display = 'block';
@@ -1930,11 +2021,19 @@
         row.className = 'lap-row';
         row.dataset.lap = String(lap.n);
         row.setAttribute('role', 'listitem');
-        if (isFastest) row.classList.add('fastest');
-        if (isSlowest) row.classList.add('slowest');
+
+        let ariaParts = [
+            'Lap ' + lap.n,
+            'split ' + formatStopwatch(lap.split),
+            'total ' + formatStopwatch(lap.total)
+        ];
+        if (isFastest) { row.classList.add('fastest'); ariaParts.push('fastest'); }
+        if (isSlowest) { row.classList.add('slowest'); ariaParts.push('slowest'); }
+        row.setAttribute('aria-label', ariaParts.join(', '));
+
         if (isLatest) {
             row.classList.add('latest');
-            row.style.animation = 'lapIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both';
+            if (!REDUCED_MOTION) row.style.animation = 'lapIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both';
         }
 
         const n = document.createElement('span');
@@ -1955,8 +2054,20 @@
         return row;
     }
 
-    /* Incremental rendering — prepend only new row, preserve scroll,
-       update fastest/slowest in place. Works in fullscreen too. */
+    function computeFastestSlowest() {
+        const count = laps.length;
+        if (count < 2) return { fastestIdx: -1, slowestIdx: -1 };
+        let fastest = Infinity, slowest = -Infinity;
+        let fastestIdx = -1, slowestIdx = -1;
+        for (let i = 0; i < count; i++) {
+            if (laps[i].split < fastest) { fastest = laps[i].split; fastestIdx = i; }
+            if (laps[i].split > slowest) { slowest = laps[i].split; slowestIdx = i; }
+        }
+        /* equal splits: do not mark the same lap as both fastest and slowest */
+        if (fastestIdx === slowestIdx) { fastestIdx = -1; slowestIdx = -1; }
+        return { fastestIdx, slowestIdx };
+    }
+
     function renderLaps() {
         const count = laps.length;
         lapsCount.textContent = count + (count === 1 ? ' lap' : ' laps');
@@ -1970,18 +2081,7 @@
 
         lapsEmpty.style.display = 'none';
 
-        let fastestIdx = -1, slowestIdx = -1;
-        if (count >= 2) {
-            let fastest = Infinity, slowest = -Infinity;
-            for (let i = 0; i < count; i++) {
-                if (laps[i].split < fastest) { fastest = laps[i].split; fastestIdx = i; }
-                if (laps[i].split > slowest) { slowest = laps[i].split; slowestIdx = i; }
-            }
-            /* FIX: with equal splits the "fastest" and "slowest" lap are the same
-               row — it would paint red and the other row would stay neutral.
-               Only highlight when the two are genuinely different laps. */
-            if (fastestIdx === slowestIdx) { fastestIdx = -1; slowestIdx = -1; }
-        }
+        const { fastestIdx, slowestIdx } = computeFastestSlowest();
 
         const existingRows = lapsList.querySelectorAll('.lap-row');
         const isIncremental = existingRows.length === count - 1;
@@ -1990,11 +2090,12 @@
             const newIdx = count - 1;
             const prevScrollTop = lapsList.scrollTop;
             const newRow = buildLapRow(laps[newIdx], newIdx === fastestIdx, newIdx === slowestIdx, true);
+            /* FIX: account for flex row-gap when preserving scroll position */
+            const gap = parseFloat(getComputedStyle(lapsList).rowGap) || 0;
             lapsList.prepend(newRow);
 
-            /* FIX: keep the user's scroll position stable when a row is prepended */
             if (prevScrollTop > 0) {
-                lapsList.scrollTop = prevScrollTop + newRow.offsetHeight;
+                lapsList.scrollTop = prevScrollTop + newRow.offsetHeight + gap;
             }
 
             const rows = lapsList.querySelectorAll('.lap-row');
@@ -2002,9 +2103,16 @@
                 const lapIdx = count - 1 - j;
                 const r = rows[j];
                 r.classList.remove('fastest', 'slowest', 'latest');
-                r.style.animation = '';   /* FIX: drop the one-shot inline animation */
-                if (lapIdx === fastestIdx) r.classList.add('fastest');
-                if (lapIdx === slowestIdx) r.classList.add('slowest');
+                r.style.animation = '';
+                const lap = laps[lapIdx];
+                let ariaParts = [
+                    'Lap ' + lap.n,
+                    'split ' + formatStopwatch(lap.split),
+                    'total ' + formatStopwatch(lap.total)
+                ];
+                if (lapIdx === fastestIdx) { r.classList.add('fastest'); ariaParts.push('fastest'); }
+                if (lapIdx === slowestIdx) { r.classList.add('slowest'); ariaParts.push('slowest'); }
+                r.setAttribute('aria-label', ariaParts.join(', '));
             }
             return;
         }
@@ -2020,31 +2128,24 @@
         lapsList.scrollTop = scrollTop;
     }
 
-    function renderAll() {
-        syncBodyState();
-        renderStatus();
-        renderTime();
-        renderRing();
-        renderStartButton();
-    }
-
     /* ============================================================
        6. Stopwatch lifecycle
        ============================================================ */
-    function tickLoop() {
-        renderTime();
-        renderRing();
-        if (stopwatchState === 'running') {
-            rafHandle = requestAnimationFrame(tickLoop);
-        }
+    function startRafLoop() {
+        if (rafHandle !== null) return;
+        const loop = () => {
+            renderTime();
+            renderRing();
+            if (stopwatchState === 'running') {
+                rafHandle = requestAnimationFrame(loop);
+            } else {
+                rafHandle = null;
+            }
+        };
+        rafHandle = requestAnimationFrame(loop);
     }
 
-    function startLoop() {
-        cancelLoop();
-        rafHandle = requestAnimationFrame(tickLoop);
-    }
-
-    function cancelLoop() {
+    function stopRafLoop() {
         if (rafHandle !== null) {
             cancelAnimationFrame(rafHandle);
             rafHandle = null;
@@ -2055,412 +2156,429 @@
         if (stopwatchState === 'running') return;
         runStartedAt = performance.now();
         stopwatchState = 'running';
-        lastButtonState = '';
-        lastText = '';
-        lastRingOffset = -1;
-        requestWakeLock();
-        startLoop();
-        renderAll();
+        syncBodyState();
+        renderStatus();
+        renderStartButton();
+        startRafLoop();
     }
 
     function pauseStopwatch() {
         if (stopwatchState !== 'running') return;
-        elapsedMs = currentElapsed();
-        cancelLoop();
+        elapsedMs += performance.now() - runStartedAt;
         stopwatchState = 'paused';
-        releaseWakeLock();
-        lastButtonState = '';
-        lastText = '';
-        lastRingOffset = -1;
-        renderAll();
+        stopRafLoop();
+        syncBodyState();
+        renderStatus();
+        renderStartButton();
+        renderTime();
+        renderRing();
     }
 
-    function toggleStopwatch() {
+    function resumeStopwatch() {
+        if (stopwatchState !== 'paused') return;
+        startStopwatch();
+    }
+
+    function toggleStart() {
         if (stopwatchState === 'running') pauseStopwatch();
+        else if (stopwatchState === 'paused') resumeStopwatch();
         else startStopwatch();
     }
 
-    function recordLap() {
-        if (stopwatchState !== 'running') {
-            if (stopwatchState === 'paused') showToast('Resume the stopwatch to record a lap');
-            return;
-        }
+    function addLap() {
+        if (stopwatchState !== 'running') return;
         const total = currentElapsed();
         const split = total - lastLapTotal;
-        if (split <= 0) {
-            showToast('No time elapsed since the last lap');
-            return;
-        }
-        laps.push({ n: laps.length + 1, split: split, total: total });
         lastLapTotal = total;
+        laps.push({ n: laps.length + 1, split, total });
         renderLaps();
+        /* FIX: announce the new lap to screen readers */
+        if (lapAnnouncer) {
+            lapAnnouncer.textContent = 'Lap ' + laps.length + ', split ' + formatStopwatch(split);
+        }
     }
 
-    async function resetStopwatch() {
-        /* FIX: also confirm from the paused state — otherwise a paused run with
-           recorded laps is wiped by a single stray click. */
-        if (stopwatchState !== 'idle') {
-            const ok = await showModal('The stopwatch is running. Reset it?');
-            if (!ok) return;
-        }
-        cancelLoop();
-        releaseWakeLock();
+    function resetStopwatch() {
+        stopRafLoop();
         stopwatchState = 'idle';
         elapsedMs = 0;
         runStartedAt = 0;
-        lastLapTotal = 0;
         laps = [];
-        lastButtonState = '';
+        lastLapTotal = 0;
         lastText = '';
+        lastHasHours = false;
         lastTitle = '';
         lastTitleSec = -1;
         lastTitleState = '';
         lastRingOffset = -1;
-        renderAll();
+        lastButtonState = '';
+        if (timeTextEl) timeTextEl.classList.remove('has-hours');
+        if (progressRing) progressRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+        syncBodyState();
+        renderTime();
+        renderRing();
+        renderStatus();
+        renderStartButton();
         renderLaps();
     }
 
-    /* ============================================================
-       7. Wake Lock (FIX: re-acquired on visibility change, race-free)
-       ============================================================ */
-    let wakeLock = null;
-    let wakeLockPending = null;
-    let wakeLockWanted = false;
-
-    async function requestWakeLock() {
-        wakeLockWanted = true;
-        if (!('wakeLock' in navigator)) return;
-        if (document.visibilityState !== 'visible') return;
-        if (wakeLock || wakeLockPending) return;
-        try {
-            wakeLockPending = navigator.wakeLock.request('screen');
-            const sentinel = await wakeLockPending;
-            wakeLockPending = null;
-            if (!wakeLockWanted) {           /* paused while the request was in flight */
-                try { sentinel.release(); } catch (e) {}
-                return;
-            }
-            wakeLock = sentinel;
-            sentinel.addEventListener('release', () => {
-                if (wakeLock === sentinel) wakeLock = null;
-            });
-        } catch (err) {
-            wakeLockPending = null;
-        }
-    }
-
-    function releaseWakeLock() {
-        wakeLockWanted = false;
-        wakeLockPending = null;
-        if (wakeLock) {
-            try { wakeLock.release(); } catch (e) {}
-            wakeLock = null;
-        }
-    }
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && wakeLockWanted && stopwatchState === 'running') {
-            requestWakeLock();
-        }
-    });
-    window.addEventListener('pagehide', releaseWakeLock);
-
-    /* ============================================================
-       8. Fullscreen (native + pseudo fallback)
-       ============================================================ */
-    function isFullscreen() {
-        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
-    }
-
-    function isPseudoFullscreen() {
-        return mainContent.classList.contains('pseudo-fullscreen');
-    }
-
-    function updateFullscreenUI() {
-        const fs = isFullscreen() || isPseudoFullscreen();
-        fsEnterIcon.style.display = fs ? 'none' : 'block';
-        fsExitIcon.style.display = fs ? 'block' : 'none';
-        fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen stopwatch' : 'Enter fullscreen stopwatch');
-    }
-
-    function enterPseudoFullscreen() {
-        mainContent.classList.add('pseudo-fullscreen');
-        setScrollLock('pseudo-fs', true);
-        updateFullscreenUI();
-    }
-
-    function exitPseudoFullscreen() {
-        mainContent.classList.remove('pseudo-fullscreen');
-        setScrollLock('pseudo-fs', false);
-        updateFullscreenUI();
-    }
-
-    function requestFullscreenMode() {
-        if (isFullscreen()) return;
-        const req = mainContent.requestFullscreen ||
-                    mainContent.webkitRequestFullscreen ||
-                    mainContent.msRequestFullscreen;
-        if (!req) { enterPseudoFullscreen(); return; }
-        try {
-            const p = req.call(mainContent);
-            if (p && typeof p.then === 'function') {
-                p.catch(() => enterPseudoFullscreen());
-            }
-        } catch (e) {
-            enterPseudoFullscreen();
-        }
-    }
-
-    function exitFullscreenMode() {
-        if (isFullscreen()) {
-            const exit = document.exitFullscreen ||
-                         document.webkitExitFullscreen ||
-                         document.msExitFullscreen;
-            if (exit) {
-                try {
-                    const p = exit.call(document);
-                    if (p && typeof p.then === 'function') p.catch(() => {});
-                } catch (e) {}
-            }
-            return;
-        }
-        if (isPseudoFullscreen()) exitPseudoFullscreen();
-    }
-
-    function toggleFullscreen() {
-        if (isFullscreen() || isPseudoFullscreen()) exitFullscreenMode();
-        else requestFullscreenMode();
-    }
-
-    ['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach((evt) => {
-        document.addEventListener(evt, () => {
-            if (isFullscreen()) exitPseudoFullscreen();
-            updateFullscreenUI();
+    function requestReset() {
+        if (stopwatchState === 'idle' && laps.length === 0) return;
+        showModal('Reset the stopwatch and clear all laps?').then((ok) => {
+            if (ok) resetStopwatch();
         });
-    });
+    }
 
     /* ============================================================
-       9. Modal & toast
+       7. Toast
+       ============================================================ */
+    function showToast(msg, duration) {
+        if (!toastEl) return;
+        duration = typeof duration === 'number' ? duration : 2200;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toastEl.classList.remove('show');
+            toastTimer = null;
+        }, duration);
+    }
+
+    /* ============================================================
+       8. Modal (promise-based, focus-trapped)
        ============================================================ */
     function showModal(message) {
+        if (!modalOverlay) return Promise.resolve(false);
+        modalMessage.textContent = message;
+        modalPrevFocus = document.activeElement;
+        modalOverlay.classList.remove('hidden');
+        modalOverlay.setAttribute('aria-hidden', 'false');
+        setScrollLock('modal', true);
+        requestAnimationFrame(() => {
+            if (modalOk) modalOk.focus();
+        });
         return new Promise((resolve) => {
             modalResolver = resolve;
-            modalPrevFocus = document.activeElement;
-            modalMessage.textContent = message;
-            modalOverlay.classList.remove('hidden');
-            modalOverlay.setAttribute('aria-hidden', 'false');
-            modalOk.focus();
         });
     }
 
     function closeModal(result) {
-        if (!modalResolver) return;
-        const resolve = modalResolver;
-        modalResolver = null;
+        if (!modalOverlay || modalOverlay.classList.contains('hidden')) return;
         modalOverlay.classList.add('hidden');
         modalOverlay.setAttribute('aria-hidden', 'true');
+        setScrollLock('modal', false);
         if (modalPrevFocus && typeof modalPrevFocus.focus === 'function') {
-            try { modalPrevFocus.focus(); } catch (e) {}
+            modalPrevFocus.focus();
         }
         modalPrevFocus = null;
-        resolve(result);
+        const r = modalResolver;
+        modalResolver = null;
+        if (r) r(result);
     }
 
-    function showToast(message) {
-        toastEl.textContent = message;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    /* ============================================================
+       9. Fullscreen
+       ============================================================ */
+    function isNativeFullscreen() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function isFullscreen() {
+        return isNativeFullscreen() || pseudoFullscreen;
+    }
+
+    function updateFullscreenIcons() {
+        const fs = isFullscreen();
+        if (fsEnterIcon) fsEnterIcon.style.display = fs ? 'none' : 'block';
+        if (fsExitIcon) fsExitIcon.style.display = fs ? 'block' : 'none';
+        if (fsBtn) {
+            fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen stopwatch' : 'Enter fullscreen stopwatch');
+            fsBtn.title = fs ? 'Exit fullscreen stopwatch' : 'Fullscreen stopwatch';
+        }
+    }
+
+    function enterFullscreen() {
+        if (isFullscreen()) return;
+        const el = mainContent;
+        if (!el) return;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) {
+            const p = req.call(el);
+            if (p && typeof p.then === 'function') {
+                p.then(updateFullscreenIcons).catch(() => {
+                    enterPseudoFullscreen();
+                });
+            } else {
+                updateFullscreenIcons();
+            }
+        } else {
+            enterPseudoFullscreen();
+        }
+    }
+
+    function exitFullscreen() {
+        if (isNativeFullscreen()) {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+            if (exit) {
+                const p = exit.call(document);
+                if (p && typeof p.then === 'function') p.then(updateFullscreenIcons).catch(() => {});
+            }
+        }
+        if (pseudoFullscreen) {
+            pseudoFullscreen = false;
+            mainContent.classList.remove('pseudo-fullscreen');
+            setScrollLock('pseudo-fs', false);
+        }
+        updateFullscreenIcons();
+    }
+
+    function enterPseudoFullscreen() {
+        if (!mainContent) return;
+        pseudoFullscreen = true;
+        mainContent.classList.add('pseudo-fullscreen');
+        setScrollLock('pseudo-fs', true);
+        updateFullscreenIcons();
+    }
+
+    function toggleFullscreen() {
+        if (isFullscreen()) exitFullscreen();
+        else enterFullscreen();
     }
 
     /* ============================================================
        10. Sidebar
        ============================================================ */
     function openSidebar() {
-        if (mobileSidebar.classList.contains('open')) return;
+        if (sidebarOpen) return;
+        sidebarOpen = true;
         sidebarPrevFocus = document.activeElement;
-        mobileSidebar.classList.add('open');
-        mobileSidebar.removeAttribute('inert');
-        mobileSidebar.setAttribute('aria-hidden', 'false');
-        sidebarOverlay.classList.add('active');
-        sidebarOverlay.setAttribute('aria-hidden', 'false');
-        mobileMenuBtn.setAttribute('aria-expanded', 'true');
-        mobileMenuBtn.setAttribute('aria-label', 'Close menu');
+        if (mobileSidebar) {
+            /* FIX: remove inert so items become interactive */
+            mobileSidebar.removeAttribute('inert');
+            mobileSidebar.setAttribute('aria-hidden', 'false');
+            mobileSidebar.classList.add('open');
+        }
+        if (sidebarOverlay) sidebarOverlay.classList.add('active');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            mobileMenuBtn.setAttribute('aria-label', 'Close menu');
+        }
         setScrollLock('sidebar', true);
-        const first = mobileSidebar.querySelector('.sidebar-item');
-        if (first) first.focus();
+        const first = mobileSidebar ? mobileSidebar.querySelector('.sidebar-item') : null;
+        if (first) requestAnimationFrame(() => first.focus());
     }
 
     function closeSidebar() {
-        if (!mobileSidebar.classList.contains('open')) return;
-        mobileSidebar.classList.remove('open');
-        mobileSidebar.setAttribute('inert', '');
-        mobileSidebar.setAttribute('aria-hidden', 'true');
-        sidebarOverlay.classList.remove('active');
-        sidebarOverlay.setAttribute('aria-hidden', 'true');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.setAttribute('aria-label', 'Open menu');
+        if (!sidebarOpen) return;
+        sidebarOpen = false;
+        if (mobileSidebar) {
+            mobileSidebar.setAttribute('inert', '');
+            mobileSidebar.setAttribute('aria-hidden', 'true');
+            mobileSidebar.classList.remove('open');
+        }
+        if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuBtn.setAttribute('aria-label', 'Open menu');
+        }
         setScrollLock('sidebar', false);
+        if (sidebarLangList) sidebarLangList.classList.remove('show');
+        if (sidebarLangBtn) sidebarLangBtn.setAttribute('aria-expanded', 'false');
         if (sidebarPrevFocus && typeof sidebarPrevFocus.focus === 'function') {
-            try { sidebarPrevFocus.focus(); } catch (e) {}
+            sidebarPrevFocus.focus();
         }
         sidebarPrevFocus = null;
     }
 
     /* ============================================================
-       11. Language wiring (FIX: links keep the current page)
+       11. Language dropdown
        ============================================================ */
-    function applyLanguage() {
-        const lang = detectLang();
-        document.documentElement.lang = lang === 'en' ? 'en-US' : lang;
-
-        if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
-
-        /* Nav / footer / brand / sidebar links keep the active language prefix */
-        document.querySelectorAll(
-            '.main-nav .nav-item, .footer-links a, .brand, .sidebar-nav a.sidebar-item'
-        ).forEach((a) => {
-            const raw = a.getAttribute('href');
-            if (!raw || raw.charAt(0) !== '/') return;
-            a.setAttribute('href', withLang(raw, lang));
-        });
-
-        /* Language links point at the current page, not the site root */
-        const page = normalisePath(stripLangPrefix(normalisePath(location.pathname)));
-        document.querySelectorAll('a[data-lang]').forEach((a) => {
-            const l = a.getAttribute('data-lang');
-            a.setAttribute('href', l === 'en' ? page : (page === '/' ? '/' + l : '/' + l + page));
-            a.classList.toggle('active', l === lang);
-        });
+    function openLangDropdown() {
+        if (!langDropdown || !langBtn) return;
+        langDropdown.classList.add('show');
+        langBtn.setAttribute('aria-expanded', 'true');
     }
 
-    /* ============================================================
-       12. Keyboard
-       ============================================================ */
-    document.addEventListener('keydown', (e) => {
-        /* Modal traps the keyboard */
-        if (modalOverlay && !modalOverlay.classList.contains('hidden')) {
-            if (e.key === 'Escape') {
-                e.preventDefault();
-                closeModal(false);
-            } else if (e.key === 'Tab') {
-                const focusables = [modalCancel, modalOk];
-                const idx = focusables.indexOf(document.activeElement);
-                let next;
-                if (e.shiftKey) next = idx <= 0 ? focusables.length - 1 : idx - 1;
-                else next = (idx === -1 || idx === focusables.length - 1) ? 0 : idx + 1;
-                e.preventDefault();
-                focusables[next].focus();
-            }
-            return;
-        }
-
-        if (e.key === 'Escape') {
-            if (isFullscreen() || isPseudoFullscreen()) { exitFullscreenMode(); return; }
-            if (mobileSidebar.classList.contains('open')) { closeSidebar(); return; }
-            if (langDropdown.classList.contains('show')) closeLangDropdown();
-            if (sidebarLangList.classList.contains('show')) {
-                sidebarLangList.classList.remove('show');
-                sidebarLangBtn.setAttribute('aria-expanded', 'false');
-            }
-            return;
-        }
-
-        if (mobileSidebar.classList.contains('open')) return;
-        if (e.repeat) return;                                   /* FIX: no key-repeat storm */
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-        /* FIX: don't hijack Space when a button/link/input is focused — the
-           browser already turns it into a click, which caused a double toggle. */
-        const t = e.target;
-        if (t && t !== document.body && (
-            t.isContentEditable ||
-            (typeof t.closest === 'function' && t.closest('button, a, input, textarea, select, summary'))
-        )) return;
-
-        const k = e.key;
-        if (k === ' ' || k === 'Spacebar' || e.code === 'Space') {
-            e.preventDefault();
-            toggleStopwatch();
-        } else if (k === 'l' || k === 'L') {
-            e.preventDefault();
-            recordLap();
-        } else if (k === 'r' || k === 'R') {
-            e.preventDefault();
-            resetStopwatch();
-        }
-    });
-
-    /* ============================================================
-       13. Language dropdowns
-       ============================================================ */
     function closeLangDropdown() {
+        if (!langDropdown || !langBtn) return;
         langDropdown.classList.remove('show');
         langBtn.setAttribute('aria-expanded', 'false');
     }
 
     function toggleLangDropdown() {
-        const open = langDropdown.classList.toggle('show');
-        langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (langDropdown.classList.contains('show')) closeLangDropdown();
+        else openLangDropdown();
     }
 
     /* ============================================================
-       14. Wiring
+       12. Focus trap helper
        ============================================================ */
-    startBtn.addEventListener('click', toggleStopwatch);
-    lapBtn.addEventListener('click', recordLap);
-    resetBtn.addEventListener('click', resetStopwatch);
-    fsBtn.addEventListener('click', toggleFullscreen);
-    fsExitBtn.addEventListener('click', exitFullscreenMode);
-    modalOk.addEventListener('click', () => closeModal(true));
-    modalCancel.addEventListener('click', () => closeModal(false));
-    modalOverlay.addEventListener('click', (e) => {
-        if (e.target === modalOverlay) closeModal(false);
+    function trapFocus(container, e) {
+        if (e.key !== 'Tab') return;
+        const focusables = container.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+
+    /* ============================================================
+       13. Keyboard shortcuts
+       ============================================================ */
+    document.addEventListener('keydown', (e) => {
+        /* Escape closes the topmost layer */
+        if (e.key === 'Escape') {
+            if (modalOverlay && !modalOverlay.classList.contains('hidden')) {
+                e.preventDefault();
+                closeModal(false);
+                return;
+            }
+            if (sidebarOpen) {
+                e.preventDefault();
+                closeSidebar();
+                return;
+            }
+            if (langDropdown && langDropdown.classList.contains('show')) {
+                e.preventDefault();
+                closeLangDropdown();
+                if (langBtn) langBtn.focus();
+                return;
+            }
+            if (isFullscreen()) {
+                e.preventDefault();
+                exitFullscreen();
+                return;
+            }
+        }
+
+        /* Modal open: trap focus, let native button activation handle Enter/Space */
+        if (modalOverlay && !modalOverlay.classList.contains('hidden')) {
+            trapFocus(modalOverlay, e);
+            return;
+        }
+
+        /* Sidebar open: trap focus */
+        if (sidebarOpen) {
+            trapFocus(mobileSidebar, e);
+            return;
+        }
+
+        /* Don't hijack shortcuts while typing */
+        const target = e.target;
+        if (target && target.closest && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+
+        /* Space: let native activation handle it when a button/link is focused */
+        if (e.key === ' ' || e.key === 'Spacebar') {
+            if (target && target.closest && target.closest('button, a')) return;
+            e.preventDefault();
+            toggleStart();
+            return;
+        }
+
+        /* L: lap — only while running, ignore on form fields */
+        if (e.key === 'l' || e.key === 'L') {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (stopwatchState !== 'running') return;
+            e.preventDefault();
+            addLap();
+            return;
+        }
+
+        /* R: reset — ignore on form fields */
+        if (e.key === 'r' || e.key === 'R') {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            e.preventDefault();
+            requestReset();
+        }
     });
 
-    langBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleLangDropdown();
-    });
+    /* ============================================================
+       14. Event wiring
+       ============================================================ */
+    if (startBtn) startBtn.addEventListener('click', toggleStart);
+    if (lapBtn) lapBtn.addEventListener('click', addLap);
+    if (resetBtn) resetBtn.addEventListener('click', requestReset);
+    if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
+    if (fsExitBtn) fsExitBtn.addEventListener('click', exitFullscreen);
+
+    if (modalOk) modalOk.addEventListener('click', () => closeModal(true));
+    if (modalCancel) modalCancel.addEventListener('click', () => closeModal(false));
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal(false);
+        });
+    }
+
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+            if (sidebarOpen) closeSidebar();
+            else openSidebar();
+        });
+    }
+    if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+    if (sidebarLangBtn) {
+        sidebarLangBtn.addEventListener('click', () => {
+            const isOpen = sidebarLangList.classList.toggle('show');
+            sidebarLangBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+    }
+
+    if (langBtn) {
+        langBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleLangDropdown();
+        });
+    }
     document.addEventListener('click', (e) => {
-        if (!langDropdown.classList.contains('show')) return;
-        if (e.target.closest('.lang-dropdown')) return;
+        if (!langDropdown || !langDropdown.classList.contains('show')) return;
+        if (langBtn && (langBtn.contains(e.target) || langDropdown.contains(e.target))) return;
         closeLangDropdown();
     });
 
-    mobileMenuBtn.addEventListener('click', () => {
-        if (mobileSidebar.classList.contains('open')) closeSidebar();
-        else openSidebar();
-    });
-    sidebarOverlay.addEventListener('click', closeSidebar);
+    document.addEventListener('fullscreenchange', updateFullscreenIcons);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenIcons);
 
-    sidebarLangBtn.addEventListener('click', () => {
-        const open = sidebarLangList.classList.toggle('show');
-        sidebarLangBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    /* ============================================================
+       15. Initialisation
+       ============================================================ */
+    (function init() {
+        const path = window.location.pathname;
 
-    /* Close the mobile menu if the viewport grows into desktop layout */
-    const mqDesktop = window.matchMedia('(min-width: 769px)');
-    const onMqChange = () => { if (mqDesktop.matches) closeSidebar(); };
-    if (typeof mqDesktop.addEventListener === 'function') mqDesktop.addEventListener('change', onMqChange);
-    else if (typeof mqDesktop.addListener === 'function') mqDesktop.addListener(onMqChange);
+        /* FIX: rewrite every language link to point at the current page */
+        document.querySelectorAll('a[data-lang]').forEach((a) => {
+            a.href = withLang(path, a.dataset.lang);
+        });
 
-    /* FIX: mark the entrance zoom as finished so pause/reset can't replay it */
-    timerDisplay.addEventListener('animationend', (e) => {
-        if (e.animationName === 'scaleIn') document.body.classList.add('entrance-done');
-    });
-    setTimeout(() => document.body.classList.add('entrance-done'), 1500);
+        /* FIX: derive the language button label from the URL instead of the static HTML */
+        const detected = detectLang();
+        if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[detected] || 'English';
 
-    /* Prevent iOS double-tap zoom on the controls */
-    document.querySelectorAll('.btn, .btn-icon, .lap-row').forEach((el) => {
-        el.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
-    });
+        /* Mark active language links */
+        document.querySelectorAll('[data-lang]').forEach((a) => {
+            if (a.dataset.lang === detected) {
+                a.classList.add('active');
+                a.setAttribute('aria-current', 'true');
+            }
+        });
 
-    /* ---- boot ---- */
-    applyLanguage();
-    updateFullscreenUI();
-    renderAll();
-    renderLaps();
+        /* Clean idle state */
+        resetStopwatch();
+        updateFullscreenIcons();
+
+        /* Disable the entrance animation once it has finished so later
+           state changes cannot replay it */
+        setTimeout(() => {
+            document.body.classList.add('entrance-done');
+        }, 1200);
+    })();
     </script>
 </body>
 </html>

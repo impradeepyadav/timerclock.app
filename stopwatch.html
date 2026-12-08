@@ -258,8 +258,7 @@
             overflow-x: hidden;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            padding-left: env(safe-area-inset-left);
-            padding-right: env(safe-area-inset-right);
+            /* FIX: safe-area insets are applied once, in .container */
             transition: background-color 0.4s ease, color 0.4s ease;
             position: relative;
         }
@@ -471,16 +470,6 @@
             transition: background-color 0.22s, color 0.22s, padding-left 0.22s;
             animation: sidebarItemIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
-        .sidebar-lang-list a:nth-child(1) { animation-delay: 0.02s; }
-        .sidebar-lang-list a:nth-child(2) { animation-delay: 0.04s; }
-        .sidebar-lang-list a:nth-child(3) { animation-delay: 0.06s; }
-        .sidebar-lang-list a:nth-child(4) { animation-delay: 0.08s; }
-        .sidebar-lang-list a:nth-child(5) { animation-delay: 0.10s; }
-        .sidebar-lang-list a:nth-child(6) { animation-delay: 0.12s; }
-        .sidebar-lang-list a:nth-child(7) { animation-delay: 0.14s; }
-        .sidebar-lang-list a:nth-child(8) { animation-delay: 0.16s; }
-        .sidebar-lang-list a:nth-child(9) { animation-delay: 0.18s; }
-        .sidebar-lang-list a:nth-child(10) { animation-delay: 0.20s; }
         .sidebar-lang-list a:hover {
             background: var(--sidebar-hover);
             color: var(--text-main);
@@ -723,6 +712,8 @@
             container-type: inline-size;
             animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
         }
+        /* FIX: once the entrance zoom has finished, kill the base animation so
+           switching running -> paused can't replay `scaleIn`. */
         body.entrance-done:not([data-timer-state="running"]) .timer-display {
             animation: none;
         }
@@ -767,7 +758,8 @@
             stroke: var(--ring-progress);
             stroke-width: 10;
             stroke-linecap: round;
-            transition: stroke-dashoffset 0.1s linear;
+            /* FIX: no CSS transition — the value is updated every rAF and a
+               transition made the ring visibly lag behind the digits. */
         }
 
         .time-text {
@@ -805,37 +797,69 @@
         }
         .status-text.status-pulse { animation: statusPulse 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 
+        /* ============================================================
+           FULLSCREEN MODE (native + .pseudo-fullscreen fallback)
+           ============================================================ */
         .main-content:fullscreen,
-        .main-content:-webkit-full-screen {
+        .main-content:-webkit-full-screen,
+        .main-content.pseudo-fullscreen {
             width: 100vw; height: 100vh;
             max-width: 100vw; max-height: 100vh;
             padding: clamp(14px, 2.5vh, 32px) clamp(12px, 3vw, 40px);
             background: var(--bg);
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
             gap: clamp(10px, 1.8vh, 22px);
             overflow-y: auto;
             overflow-x: hidden;
         }
+        /* FIX: iOS Safari cannot fullscreen a <div>; use a fixed overlay instead. */
+        .main-content.pseudo-fullscreen {
+            position: fixed;
+            inset: 0;
+            z-index: 1500;
+            height: 100dvh;
+            max-height: 100dvh;
+        }
         .main-content:fullscreen .timer-display,
-        .main-content:-webkit-full-screen .timer-display {
-            width: clamp(220px, min(50vh, 60vw), 500px);
-            height: clamp(220px, min(50vh, 60vw), 500px);
+        .main-content:-webkit-full-screen .timer-display,
+        .main-content.pseudo-fullscreen .timer-display {
+            width: clamp(160px, min(34vh, 42vw), 320px);
+            height: clamp(160px, min(34vh, 42vw), 320px);
             margin: 0.5vh 0;
+            flex-shrink: 0;
         }
         .main-content:fullscreen .time-text,
-        .main-content:-webkit-full-screen .time-text {
-            font-size: clamp(1.8rem, 13cqi, 4rem);
+        .main-content:-webkit-full-screen .time-text,
+        .main-content.pseudo-fullscreen .time-text {
+            font-size: clamp(1.4rem, 13cqi, 3.4rem);
         }
         .main-content:fullscreen .status-text,
-        .main-content:-webkit-full-screen .status-text {
-            font-size: clamp(12px, min(2.2vh, 3.4vw), 20px);
-            letter-spacing: 0.5vh;
+        .main-content:-webkit-full-screen .status-text,
+        .main-content.pseudo-fullscreen .status-text {
+            font-size: clamp(11px, min(2vh, 3.2vw), 16px);
+            letter-spacing: 0.4vh;
         }
         .main-content:fullscreen .laps-section,
-        .main-content:-webkit-full-screen .laps-section { display: none !important; }
+        .main-content:-webkit-full-screen .laps-section,
+        .main-content.pseudo-fullscreen .laps-section {
+            display: block !important;
+            max-width: 560px;
+            width: 100%;
+            margin-top: 4px;
+        }
+        .main-content:fullscreen .laps-list,
+        .main-content:-webkit-full-screen .laps-list,
+        .main-content.pseudo-fullscreen .laps-list {
+            max-height: min(28vh, 220px);
+        }
+        .main-content:fullscreen .controls-wrapper,
+        .main-content:-webkit-full-screen .controls-wrapper,
+        .main-content.pseudo-fullscreen .controls-wrapper {
+            gap: 1.2vh;
+        }
 
         .fs-exit-btn {
             display: none;
@@ -858,7 +882,8 @@
             transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .main-content:fullscreen .fs-exit-btn,
-        .main-content:-webkit-full-screen .fs-exit-btn { display: flex; }
+        .main-content:-webkit-full-screen .fs-exit-btn,
+        .main-content.pseudo-fullscreen .fs-exit-btn { display: flex; }
         .fs-exit-btn:hover,
         .fs-exit-btn:focus-visible { opacity: 1; transform: scale(1.12) rotate(90deg); }
         .fs-exit-btn:active { opacity: 1; transform: scale(0.9) rotate(90deg); }
@@ -1051,7 +1076,6 @@
             border-radius: 10px;
             font-variant-numeric: tabular-nums;
             transition: background-color 0.2s ease;
-            animation: lapIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
         .lap-row:hover { background: var(--active-bg); }
         .lap-num {
@@ -1371,41 +1395,15 @@
             .top-shell { gap: 6px; padding-bottom: 12px; }
             .hero-title { font-size: 17px; margin-bottom: 2px; line-height: 1.25; }
             .hero-subtitle { font-size: 12px; line-height: 1.35; }
-            .main-content:not(:fullscreen):not(:-webkit-full-screen) .timer-display {
-                width: clamp(150px, min(48vh, 56vw), 240px);
-                height: clamp(150px, min(48vh, 56vw), 240px);
-                margin: 0.5vh 0;
-            }
             .main-content { gap: 8px; }
             .btn { font-size: 14px; padding: 9px 14px; }
             .hint { font-size: 11px; }
             .laps-list { max-height: 26vh; }
         }
-        @media (orientation: landscape) and (max-height: 500px) {
-            .container { --pad-top: 8px; gap: 6px; }
-            .top-shell { gap: 4px; padding-bottom: 8px; }
-            .site-header { padding-bottom: 8px; }
-            .hero-title { font-size: 15px; margin-bottom: 2px; }
-            .hero-subtitle { font-size: 11.5px; line-height: 1.3; }
-            .main-content { gap: 6px; }
-            .main-content:not(:fullscreen):not(:-webkit-full-screen) .timer-display {
-                width: clamp(120px, min(50vh, 40vw), 200px);
-                height: clamp(120px, min(50vh, 40vw), 200px);
-                margin: 0;
-            }
-            .btn { padding: 8px 12px; font-size: 13px; }
-            .hint { display: none; }
-            .how-to-use, .site-footer, .use-cases, .faq-section { margin-top: 16px; padding-top: 16px; }
-            .laps-section { display: none; }
-        }
         @media (max-height: 400px) {
             .hero-section { margin: 0; }
             .hero-title { font-size: 14px; }
             .hero-subtitle { display: none; }
-            .main-content:not(:fullscreen):not(:-webkit-full-screen) .timer-display {
-                width: clamp(100px, min(45vh, 35vw), 160px);
-                height: clamp(100px, min(45vh, 35vw), 160px);
-            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1539,7 +1537,7 @@
                         <circle class="ring-bg" cx="140" cy="140" r="130"></circle>
                         <circle class="ring-progress" id="progressRing" cx="140" cy="140" r="130"></circle>
                     </svg>
-                    <div class="time-text" id="timeDisplay" aria-live="off" aria-atomic="true" aria-label="Stopwatch display">
+                    <div class="time-text" id="timeDisplay" role="timer" aria-live="off" aria-atomic="true">
                         <span id="mainTime">00:00.000</span>
                     </div>
                     <div class="status-text" id="statusText" aria-live="polite" aria-atomic="true">READY</div>
@@ -1688,7 +1686,7 @@
         </footer>
     </div>
 
-    <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal-overlay hidden" id="modalOverlay" aria-hidden="true">
         <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalMessage">
             <p id="modalMessage"></p>
             <div class="modal-buttons">
@@ -1704,56 +1702,73 @@
     'use strict';
 
     /* ============================================================
-       1. Helpers
+       1. Constants & helpers
        ============================================================ */
     const $id = (id) => document.getElementById(id);
     const pad2 = (n) => String(n).padStart(2, '0');
     const pad3 = (n) => String(n).padStart(3, '0');
-    const prefersReducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const normalisePath = (p) => {
-        if (!p) return '/';
-        if (p.length > 1 && p.charAt(p.length - 1) === '/') return p.slice(0, -1);
-        return p;
-    };
-    const detectLang = () => {
-        const p = normalisePath(window.location.pathname);
-        for (const pre of LANG_PREFIXES) {
-            if (p === pre || p.indexOf(pre + '/') === 0) return pre.slice(1);
-        }
-        return 'en';
-    };
 
     const RING_RADIUS = 130;
     const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
     const BASE_TITLE = 'Online Stopwatch – Timer Clock';
-    const LANG_PREFIXES = ['/hi', '/es', '/fr', '/de', '/pt', '/ru', '/ja', '/zh', '/ar'];
+    const LANG_PREFIXES = ['hi', 'es', 'fr', 'de', 'pt', 'ru', 'ja', 'zh', 'ar'];
     const LANG_LABELS = {
         en: 'English', hi: 'हिंदी', es: 'Español', fr: 'Français', de: 'Deutsch',
         pt: 'Português', ru: 'Русский', ja: '日本語', zh: '中文', ar: 'العربية'
     };
 
+    function normalisePath(p) {
+        if (!p) return '/';
+        if (p.length > 1 && p.charAt(p.length - 1) === '/') return p.slice(0, -1);
+        return p;
+    }
+
+    /* FIX: strip any language prefix so links can be rebuilt idempotently */
+    function stripLangPrefix(path) {
+        const p = normalisePath(path);
+        for (const pre of LANG_PREFIXES) {
+            if (p === '/' + pre) return '/';
+            if (p.indexOf('/' + pre + '/') === 0) return p.slice(pre.length + 1) || '/';
+        }
+        return p;
+    }
+
+    function detectLang() {
+        const p = normalisePath(window.location.pathname);
+        for (const pre of LANG_PREFIXES) {
+            if (p === '/' + pre || p.indexOf('/' + pre + '/') === 0) return pre;
+        }
+        return 'en';
+    }
+
+    function withLang(path, lang) {
+        const clean = normalisePath(stripLangPrefix(normalisePath(path)));
+        if (lang === 'en') return clean;
+        return clean === '/' ? '/' + lang : '/' + lang + clean;
+    }
+
     /* ============================================================
        2. DOM references
        ============================================================ */
-    const mainTime       = $id('mainTime');
-    const statusText     = $id('statusText');
-    const startBtnText   = $id('startBtnText');
-    const startBtn       = $id('startBtn');
-    const lapBtn         = $id('lapBtn');
-    const resetBtn       = $id('resetBtn');
-    const playIcon       = $id('playIcon');
-    const pauseIcon      = $id('pauseIcon');
-    const langBtn        = $id('langBtn');
-    const langBtnLabel   = $id('langBtnLabel');
-    const langDropdown   = $id('langDropdown');
-    const mainContent    = $id('mainContent');
-    const modalOverlay   = $id('modalOverlay');
-    const modalMessage   = $id('modalMessage');
-    const modalOk        = $id('modalOk');
-    const modalCancel    = $id('modalCancel');
-    const toastEl        = $id('toast');
-    const mobileSidebar  = $id('mobileSidebar');
-    const sidebarOverlay = $id('sidebarOverlay');
+    const mainTime        = $id('mainTime');
+    const statusText      = $id('statusText');
+    const startBtnText    = $id('startBtnText');
+    const startBtn        = $id('startBtn');
+    const lapBtn          = $id('lapBtn');
+    const resetBtn        = $id('resetBtn');
+    const playIcon        = $id('playIcon');
+    const pauseIcon       = $id('pauseIcon');
+    const langBtn         = $id('langBtn');
+    const langBtnLabel    = $id('langBtnLabel');
+    const langDropdown    = $id('langDropdown');
+    const mainContent     = $id('mainContent');
+    const modalOverlay    = $id('modalOverlay');
+    const modalMessage    = $id('modalMessage');
+    const modalOk         = $id('modalOk');
+    const modalCancel     = $id('modalCancel');
+    const toastEl         = $id('toast');
+    const mobileSidebar   = $id('mobileSidebar');
+    const sidebarOverlay  = $id('sidebarOverlay');
     const sidebarLangList = $id('sidebarLangList');
     const sidebarLangBtn  = $id('sidebarLangBtn');
     const mobileMenuBtn   = $id('mobileMenuBtn');
@@ -1765,26 +1780,28 @@
     const lapsList        = $id('lapsList');
     const lapsCount       = $id('lapsCount');
     const lapsEmpty       = $id('lapsEmpty');
-    const timerDisplayEl  = $id('timerDisplay');
+    const timerDisplay    = $id('timerDisplay');
 
+    /* Ring starts EMPTY (fully offset) */
     if (progressRing) {
         progressRing.style.strokeDasharray = RING_CIRCUMFERENCE + ' ' + RING_CIRCUMFERENCE;
-        progressRing.style.strokeDashoffset = '0';
+        progressRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
     }
 
     /* ============================================================
        3. State
        ============================================================ */
     let stopwatchState = 'idle';   // idle | running | paused
-    let elapsedMs = 0;             // accumulated time before current run
-    let runStartedAt = 0;          // performance.now() when the current run began
+    let elapsedMs = 0;
+    let runStartedAt = 0;
     let rafHandle = null;
-    let laps = [];                 // { n, split, total }
+    let laps = [];
     let lastLapTotal = 0;
-    let wakeLock = null;
 
     let lastText = '';
     let lastTitle = '';
+    let lastTitleSec = -1;
+    let lastTitleState = '';
     let lastRingOffset = -1;
     let lastBodyState = '';
     let lastButtonState = '';
@@ -1793,25 +1810,18 @@
     let modalResolver = null;
     let modalPrevFocus = null;
     let sidebarPrevFocus = null;
-    let langPrevFocus = null;
-    let bodyPrevOverflow = '';
+
+    /* FIX: centralised body scroll lock — sidebar + pseudo-fullscreen can't fight */
+    const scrollLocks = new Set();
+    function setScrollLock(id, on) {
+        if (on) scrollLocks.add(id); else scrollLocks.delete(id);
+        document.body.style.overflow = scrollLocks.size ? 'hidden' : '';
+    }
 
     /* ============================================================
        4. Formatting
        ============================================================ */
     function formatStopwatch(ms) {
-        const total = Math.max(0, Math.floor(ms));
-        const hours = Math.floor(total / 3600000);
-        const minutes = Math.floor((total % 3600000) / 60000);
-        const seconds = Math.floor((total % 60000) / 1000);
-        const millis = total % 1000;
-        if (hours > 0) {
-            return pad2(hours) + ':' + pad2(minutes) + ':' + pad2(seconds) + '.' + pad3(millis);
-        }
-        return pad2(minutes) + ':' + pad2(seconds) + '.' + pad3(millis);
-    }
-
-    function formatTitle(ms) {
         const total = Math.max(0, Math.floor(ms));
         const hours = Math.floor(total / 3600000);
         const minutes = Math.floor((total % 3600000) / 60000);
@@ -1847,20 +1857,24 @@
             mainTime.textContent = text;
             lastText = text;
         }
-        let title;
-        if (stopwatchState === 'running') title = formatTitle(ms) + ' – Stopwatch';
-        else if (stopwatchState === 'paused') title = formatTitle(ms) + ' (paused) – Stopwatch';
-        else title = BASE_TITLE;
-        if (title !== lastTitle) {
-            document.title = title;
-            lastTitle = title;
+        const sec = Math.floor(ms / 1000);
+        if (sec !== lastTitleSec || stopwatchState !== lastTitleState) {
+            lastTitleSec = sec;
+            lastTitleState = stopwatchState;
+            let title;
+            if (stopwatchState === 'running') title = formatStopwatch(ms) + ' – Stopwatch';
+            else if (stopwatchState === 'paused') title = formatStopwatch(ms) + ' (paused) – Stopwatch';
+            else title = BASE_TITLE;
+            if (title !== lastTitle) {
+                document.title = title;
+                lastTitle = title;
+            }
         }
     }
 
     function renderRing() {
         if (!progressRing) return;
         const ms = currentElapsed();
-        // Ring shows progress within the current minute (0–60s).
         const withinMinute = ms % 60000;
         const fraction = withinMinute / 60000;
         const offset = RING_CIRCUMFERENCE * (1 - fraction);
@@ -1899,7 +1913,8 @@
             startBtnText.textContent = 'Resume';
             startBtn.setAttribute('aria-label', 'Resume stopwatch');
             startBtn.classList.remove('is-running');
-            lapBtn.disabled = false;
+            /* FIX: a lap taken while paused would always be a 0 ms split — disable it */
+            lapBtn.disabled = true;
         } else {
             playIcon.style.display = 'block';
             pauseIcon.style.display = 'none';
@@ -1910,20 +1925,51 @@
         }
     }
 
+    function buildLapRow(lap, isFastest, isSlowest, isLatest) {
+        const row = document.createElement('div');
+        row.className = 'lap-row';
+        row.dataset.lap = String(lap.n);
+        row.setAttribute('role', 'listitem');
+        if (isFastest) row.classList.add('fastest');
+        if (isSlowest) row.classList.add('slowest');
+        if (isLatest) {
+            row.classList.add('latest');
+            row.style.animation = 'lapIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both';
+        }
+
+        const n = document.createElement('span');
+        n.className = 'lap-num';
+        n.textContent = '#' + lap.n;
+
+        const split = document.createElement('span');
+        split.className = 'lap-time';
+        split.textContent = formatStopwatch(lap.split);
+
+        const total = document.createElement('span');
+        total.className = 'lap-total';
+        total.textContent = formatStopwatch(lap.total);
+
+        row.appendChild(n);
+        row.appendChild(split);
+        row.appendChild(total);
+        return row;
+    }
+
+    /* Incremental rendering — prepend only new row, preserve scroll,
+       update fastest/slowest in place. Works in fullscreen too. */
     function renderLaps() {
         const count = laps.length;
         lapsCount.textContent = count + (count === 1 ? ' lap' : ' laps');
 
         if (count === 0) {
             lapsList.innerHTML = '';
-            lapsList.appendChild(lapsEmpty);
             lapsEmpty.style.display = 'block';
+            lapsList.appendChild(lapsEmpty);
             return;
         }
 
         lapsEmpty.style.display = 'none';
 
-        // Compute fastest / slowest split indices (only meaningful with >= 2 laps).
         let fastestIdx = -1, slowestIdx = -1;
         if (count >= 2) {
             let fastest = Infinity, slowest = -Infinity;
@@ -1931,40 +1977,47 @@
                 if (laps[i].split < fastest) { fastest = laps[i].split; fastestIdx = i; }
                 if (laps[i].split > slowest) { slowest = laps[i].split; slowestIdx = i; }
             }
+            /* FIX: with equal splits the "fastest" and "slowest" lap are the same
+               row — it would paint red and the other row would stay neutral.
+               Only highlight when the two are genuinely different laps. */
+            if (fastestIdx === slowestIdx) { fastestIdx = -1; slowestIdx = -1; }
         }
 
-        // Rebuild the list (newest first).
+        const existingRows = lapsList.querySelectorAll('.lap-row');
+        const isIncremental = existingRows.length === count - 1;
+
+        if (isIncremental) {
+            const newIdx = count - 1;
+            const prevScrollTop = lapsList.scrollTop;
+            const newRow = buildLapRow(laps[newIdx], newIdx === fastestIdx, newIdx === slowestIdx, true);
+            lapsList.prepend(newRow);
+
+            /* FIX: keep the user's scroll position stable when a row is prepended */
+            if (prevScrollTop > 0) {
+                lapsList.scrollTop = prevScrollTop + newRow.offsetHeight;
+            }
+
+            const rows = lapsList.querySelectorAll('.lap-row');
+            for (let j = 1; j < rows.length; j++) {
+                const lapIdx = count - 1 - j;
+                const r = rows[j];
+                r.classList.remove('fastest', 'slowest', 'latest');
+                r.style.animation = '';   /* FIX: drop the one-shot inline animation */
+                if (lapIdx === fastestIdx) r.classList.add('fastest');
+                if (lapIdx === slowestIdx) r.classList.add('slowest');
+            }
+            return;
+        }
+
+        /* Full rebuild (reset, or list out of sync) */
+        const scrollTop = lapsList.scrollTop;
         const frag = document.createDocumentFragment();
         for (let i = count - 1; i >= 0; i--) {
-            const lap = laps[i];
-            const row = document.createElement('div');
-            row.className = 'lap-row';
-            row.setAttribute('role', 'listitem');
-            if (i === fastestIdx) row.classList.add('fastest');
-            if (i === slowestIdx) row.classList.add('slowest');
-            if (i === count - 1) row.classList.add('latest');
-            row.style.animationDelay = Math.min(0.15, (count - 1 - i) * 0.02) + 's';
-
-            const n = document.createElement('span');
-            n.className = 'lap-num';
-            n.textContent = '#' + lap.n;
-
-            const split = document.createElement('span');
-            split.className = 'lap-time';
-            split.textContent = formatStopwatch(lap.split);
-
-            const total = document.createElement('span');
-            total.className = 'lap-total';
-            total.textContent = formatStopwatch(lap.total);
-
-            row.appendChild(n);
-            row.appendChild(split);
-            row.appendChild(total);
-            frag.appendChild(row);
+            frag.appendChild(buildLapRow(laps[i], i === fastestIdx, i === slowestIdx, i === count - 1));
         }
-
         lapsList.innerHTML = '';
         lapsList.appendChild(frag);
+        lapsList.scrollTop = scrollTop;
     }
 
     function renderAll() {
@@ -2028,17 +2081,25 @@
     }
 
     function recordLap() {
-        if (stopwatchState !== 'running') return;
+        if (stopwatchState !== 'running') {
+            if (stopwatchState === 'paused') showToast('Resume the stopwatch to record a lap');
+            return;
+        }
         const total = currentElapsed();
         const split = total - lastLapTotal;
-        if (split <= 0) return;
-        laps.push({ n: laps.length + 1, split, total });
+        if (split <= 0) {
+            showToast('No time elapsed since the last lap');
+            return;
+        }
+        laps.push({ n: laps.length + 1, split: split, total: total });
         lastLapTotal = total;
         renderLaps();
     }
 
     async function resetStopwatch() {
-        if (stopwatchState === 'running') {
+        /* FIX: also confirm from the paused state — otherwise a paused run with
+           recorded laps is wiped by a single stray click. */
+        if (stopwatchState !== 'idle') {
             const ok = await showModal('The stopwatch is running. Reset it?');
             if (!ok) return;
         }
@@ -2049,111 +2110,168 @@
         runStartedAt = 0;
         lastLapTotal = 0;
         laps = [];
+        lastButtonState = '';
         lastText = '';
         lastTitle = '';
+        lastTitleSec = -1;
+        lastTitleState = '';
         lastRingOffset = -1;
-        lastButtonState = '';
-        lastBodyState = '';
         renderAll();
         renderLaps();
-        document.title = BASE_TITLE;
-        lastTitle = BASE_TITLE;
     }
 
     /* ============================================================
-       7. Wake lock
+       7. Wake Lock (FIX: re-acquired on visibility change, race-free)
        ============================================================ */
+    let wakeLock = null;
+    let wakeLockPending = null;
+    let wakeLockWanted = false;
+
     async function requestWakeLock() {
+        wakeLockWanted = true;
         if (!('wakeLock' in navigator)) return;
-        if (wakeLock) return;
+        if (document.visibilityState !== 'visible') return;
+        if (wakeLock || wakeLockPending) return;
         try {
-            wakeLock = await navigator.wakeLock.request('screen');
-            wakeLock.addEventListener('release', () => { wakeLock = null; });
-        } catch (e) { wakeLock = null; }
+            wakeLockPending = navigator.wakeLock.request('screen');
+            const sentinel = await wakeLockPending;
+            wakeLockPending = null;
+            if (!wakeLockWanted) {           /* paused while the request was in flight */
+                try { sentinel.release(); } catch (e) {}
+                return;
+            }
+            wakeLock = sentinel;
+            sentinel.addEventListener('release', () => {
+                if (wakeLock === sentinel) wakeLock = null;
+            });
+        } catch (err) {
+            wakeLockPending = null;
+        }
     }
 
-    async function releaseWakeLock() {
-        if (!wakeLock) return;
-        try { await wakeLock.release(); } catch (e) { /* noop */ }
-        wakeLock = null;
+    function releaseWakeLock() {
+        wakeLockWanted = false;
+        wakeLockPending = null;
+        if (wakeLock) {
+            try { wakeLock.release(); } catch (e) {}
+            wakeLock = null;
+        }
     }
 
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-            if (stopwatchState === 'running' && !wakeLock) requestWakeLock();
-            if (stopwatchState === 'running') {
-                renderTime();
-                renderRing();
-            }
-        } else {
-            releaseWakeLock();
+        if (document.visibilityState === 'visible' && wakeLockWanted && stopwatchState === 'running') {
+            requestWakeLock();
         }
+    });
+    window.addEventListener('pagehide', releaseWakeLock);
+
+    /* ============================================================
+       8. Fullscreen (native + pseudo fallback)
+       ============================================================ */
+    function isFullscreen() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+    }
+
+    function isPseudoFullscreen() {
+        return mainContent.classList.contains('pseudo-fullscreen');
+    }
+
+    function updateFullscreenUI() {
+        const fs = isFullscreen() || isPseudoFullscreen();
+        fsEnterIcon.style.display = fs ? 'none' : 'block';
+        fsExitIcon.style.display = fs ? 'block' : 'none';
+        fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen stopwatch' : 'Enter fullscreen stopwatch');
+    }
+
+    function enterPseudoFullscreen() {
+        mainContent.classList.add('pseudo-fullscreen');
+        setScrollLock('pseudo-fs', true);
+        updateFullscreenUI();
+    }
+
+    function exitPseudoFullscreen() {
+        mainContent.classList.remove('pseudo-fullscreen');
+        setScrollLock('pseudo-fs', false);
+        updateFullscreenUI();
+    }
+
+    function requestFullscreenMode() {
+        if (isFullscreen()) return;
+        const req = mainContent.requestFullscreen ||
+                    mainContent.webkitRequestFullscreen ||
+                    mainContent.msRequestFullscreen;
+        if (!req) { enterPseudoFullscreen(); return; }
+        try {
+            const p = req.call(mainContent);
+            if (p && typeof p.then === 'function') {
+                p.catch(() => enterPseudoFullscreen());
+            }
+        } catch (e) {
+            enterPseudoFullscreen();
+        }
+    }
+
+    function exitFullscreenMode() {
+        if (isFullscreen()) {
+            const exit = document.exitFullscreen ||
+                         document.webkitExitFullscreen ||
+                         document.msExitFullscreen;
+            if (exit) {
+                try {
+                    const p = exit.call(document);
+                    if (p && typeof p.then === 'function') p.catch(() => {});
+                } catch (e) {}
+            }
+            return;
+        }
+        if (isPseudoFullscreen()) exitPseudoFullscreen();
+    }
+
+    function toggleFullscreen() {
+        if (isFullscreen() || isPseudoFullscreen()) exitFullscreenMode();
+        else requestFullscreenMode();
+    }
+
+    ['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach((evt) => {
+        document.addEventListener(evt, () => {
+            if (isFullscreen()) exitPseudoFullscreen();
+            updateFullscreenUI();
+        });
     });
 
     /* ============================================================
-       8. Toast
-       ============================================================ */
-    function showToast(message, duration) {
-        duration = duration || 2200;
-        toastEl.textContent = message;
-        toastEl.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-            toastEl.classList.remove('show');
-            toastTimer = null;
-        }, duration);
-    }
-
-    /* ============================================================
-       9. Modal (Promise-based, focus-trapped)
+       9. Modal & toast
        ============================================================ */
     function showModal(message) {
         return new Promise((resolve) => {
+            modalResolver = resolve;
             modalPrevFocus = document.activeElement;
             modalMessage.textContent = message;
             modalOverlay.classList.remove('hidden');
-            modalResolver = resolve;
-            setTimeout(() => { try { modalOk.focus(); } catch (e) {} }, 50);
-            document.addEventListener('keydown', modalKeyHandler);
+            modalOverlay.setAttribute('aria-hidden', 'false');
+            modalOk.focus();
         });
     }
 
     function closeModal(result) {
         if (!modalResolver) return;
-        modalOverlay.classList.add('hidden');
-        document.removeEventListener('keydown', modalKeyHandler);
-        const resolver = modalResolver;
+        const resolve = modalResolver;
         modalResolver = null;
+        modalOverlay.classList.add('hidden');
+        modalOverlay.setAttribute('aria-hidden', 'true');
         if (modalPrevFocus && typeof modalPrevFocus.focus === 'function') {
             try { modalPrevFocus.focus(); } catch (e) {}
         }
         modalPrevFocus = null;
-        resolver(result);
+        resolve(result);
     }
 
-    function modalKeyHandler(e) {
-        if (e.key === 'Escape') {
-            e.preventDefault();
-            closeModal(false);
-        } else if (e.key === 'Tab') {
-            const focusables = [modalOk, modalCancel];
-            const idx = focusables.indexOf(document.activeElement);
-            if (idx === -1) {
-                e.preventDefault();
-                focusables[0].focus();
-            } else if (e.shiftKey) {
-                if (idx === 0) { e.preventDefault(); focusables[focusables.length - 1].focus(); }
-            } else {
-                if (idx === focusables.length - 1) { e.preventDefault(); focusables[0].focus(); }
-            }
-        }
+    function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
     }
-
-    modalOk.addEventListener('click', () => closeModal(true));
-    modalCancel.addEventListener('click', () => closeModal(false));
-    modalOverlay.addEventListener('click', (e) => {
-        if (e.target === modalOverlay) closeModal(false);
-    });
 
     /* ============================================================
        10. Sidebar
@@ -2161,222 +2279,188 @@
     function openSidebar() {
         if (mobileSidebar.classList.contains('open')) return;
         sidebarPrevFocus = document.activeElement;
-        bodyPrevOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        mobileSidebar.inert = false;
-        mobileSidebar.setAttribute('aria-hidden', 'false');
         mobileSidebar.classList.add('open');
+        mobileSidebar.removeAttribute('inert');
+        mobileSidebar.setAttribute('aria-hidden', 'false');
         sidebarOverlay.classList.add('active');
         sidebarOverlay.setAttribute('aria-hidden', 'false');
         mobileMenuBtn.setAttribute('aria-expanded', 'true');
-        setTimeout(() => {
-            const first = mobileSidebar.querySelector('.sidebar-item');
-            if (first) { try { first.focus(); } catch (e) {} }
-        }, 50);
-        document.addEventListener('keydown', sidebarKeyHandler);
+        mobileMenuBtn.setAttribute('aria-label', 'Close menu');
+        setScrollLock('sidebar', true);
+        const first = mobileSidebar.querySelector('.sidebar-item');
+        if (first) first.focus();
     }
 
     function closeSidebar() {
         if (!mobileSidebar.classList.contains('open')) return;
         mobileSidebar.classList.remove('open');
+        mobileSidebar.setAttribute('inert', '');
+        mobileSidebar.setAttribute('aria-hidden', 'true');
         sidebarOverlay.classList.remove('active');
         sidebarOverlay.setAttribute('aria-hidden', 'true');
-        mobileSidebar.inert = true;
-        mobileSidebar.setAttribute('aria-hidden', 'true');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = bodyPrevOverflow;
-        document.removeEventListener('keydown', sidebarKeyHandler);
+        mobileMenuBtn.setAttribute('aria-label', 'Open menu');
+        setScrollLock('sidebar', false);
         if (sidebarPrevFocus && typeof sidebarPrevFocus.focus === 'function') {
             try { sidebarPrevFocus.focus(); } catch (e) {}
         }
         sidebarPrevFocus = null;
     }
 
-    function sidebarKeyHandler(e) {
-        if (e.key === 'Escape') {
-            e.preventDefault();
-            closeSidebar();
-        } else if (e.key === 'Tab') {
-            const focusables = mobileSidebar.querySelectorAll('a, button');
-            if (!focusables.length) return;
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        }
-    }
-
-    function toggleSidebarLang() {
-        const isOpen = sidebarLangList.classList.toggle('show');
-        sidebarLangBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    }
-
     /* ============================================================
-       11. Language dropdown
+       11. Language wiring (FIX: links keep the current page)
        ============================================================ */
-    function toggleLangDropdown(e) {
-        if (e) e.stopPropagation();
-        const isOpen = langDropdown.classList.toggle('show');
-        langBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen) {
-            langPrevFocus = document.activeElement;
-            setTimeout(() => {
-                const first = langDropdown.querySelector('a');
-                if (first) { try { first.focus(); } catch (e) {} }
-            }, 30);
-        }
-    }
+    function applyLanguage() {
+        const lang = detectLang();
+        document.documentElement.lang = lang === 'en' ? 'en-US' : lang;
 
-    function closeLangDropdown() {
-        if (!langDropdown.classList.contains('show')) return;
-        langDropdown.classList.remove('show');
-        langBtn.setAttribute('aria-expanded', 'false');
-        if (langPrevFocus && typeof langPrevFocus.focus === 'function') {
-            try { langPrevFocus.focus(); } catch (e) {}
-        }
-        langPrevFocus = null;
-    }
+        if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
 
-    /* ============================================================
-       12. Fullscreen
-       ============================================================ */
-    function enterFullscreen() {
-        const el = mainContent;
-        try {
-            if (el.requestFullscreen) el.requestFullscreen();
-            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        } catch (e) { /* noop */ }
-    }
+        /* Nav / footer / brand / sidebar links keep the active language prefix */
+        document.querySelectorAll(
+            '.main-nav .nav-item, .footer-links a, .brand, .sidebar-nav a.sidebar-item'
+        ).forEach((a) => {
+            const raw = a.getAttribute('href');
+            if (!raw || raw.charAt(0) !== '/') return;
+            a.setAttribute('href', withLang(raw, lang));
+        });
 
-    function exitFullscreen() {
-        try {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        } catch (e) { /* noop */ }
-    }
-
-    function toggleFullscreen() {
-        if (document.fullscreenElement || document.webkitFullscreenElement) exitFullscreen();
-        else enterFullscreen();
-    }
-
-    function syncFullscreenIcons() {
-        const fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-        fsEnterIcon.style.display = fs ? 'none' : 'block';
-        fsExitIcon.style.display = fs ? 'block' : 'none';
-        fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen stopwatch' : 'Enter fullscreen stopwatch');
-        fsBtn.setAttribute('title', fs ? 'Exit fullscreen (Esc)' : 'Fullscreen stopwatch');
-    }
-
-    document.addEventListener('fullscreenchange', syncFullscreenIcons);
-    document.addEventListener('webkitfullscreenchange', syncFullscreenIcons);
-
-    /* ============================================================
-       13. Ripple
-       ============================================================ */
-    function attachRipple(el) {
-        el.addEventListener('pointerdown', (e) => {
-            if (prefersReducedMotion()) return;
-            const rect = el.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const ripple = document.createElement('span');
-            ripple.className = 'ripple';
-            ripple.style.width = ripple.style.height = size + 'px';
-            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-            el.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 700);
+        /* Language links point at the current page, not the site root */
+        const page = normalisePath(stripLangPrefix(normalisePath(location.pathname)));
+        document.querySelectorAll('a[data-lang]').forEach((a) => {
+            const l = a.getAttribute('data-lang');
+            a.setAttribute('href', l === 'en' ? page : (page === '/' ? '/' + l : '/' + l + page));
+            a.classList.toggle('active', l === lang);
         });
     }
 
     /* ============================================================
-       14. Keyboard
+       12. Keyboard
        ============================================================ */
     document.addEventListener('keydown', (e) => {
-        if (!modalOverlay.classList.contains('hidden')) return;
+        /* Modal traps the keyboard */
+        if (modalOverlay && !modalOverlay.classList.contains('hidden')) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal(false);
+            } else if (e.key === 'Tab') {
+                const focusables = [modalCancel, modalOk];
+                const idx = focusables.indexOf(document.activeElement);
+                let next;
+                if (e.shiftKey) next = idx <= 0 ? focusables.length - 1 : idx - 1;
+                else next = (idx === -1 || idx === focusables.length - 1) ? 0 : idx + 1;
+                e.preventDefault();
+                focusables[next].focus();
+            }
+            return;
+        }
+
+        if (e.key === 'Escape') {
+            if (isFullscreen() || isPseudoFullscreen()) { exitFullscreenMode(); return; }
+            if (mobileSidebar.classList.contains('open')) { closeSidebar(); return; }
+            if (langDropdown.classList.contains('show')) closeLangDropdown();
+            if (sidebarLangList.classList.contains('show')) {
+                sidebarLangList.classList.remove('show');
+                sidebarLangBtn.setAttribute('aria-expanded', 'false');
+            }
+            return;
+        }
+
         if (mobileSidebar.classList.contains('open')) return;
-        if (langDropdown.classList.contains('show')) return;
+        if (e.repeat) return;                                   /* FIX: no key-repeat storm */
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
 
+        /* FIX: don't hijack Space when a button/link/input is focused — the
+           browser already turns it into a click, which caused a double toggle. */
         const t = e.target;
-        const inField = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-        const inButton = t && t.closest && t.closest('button, a, [role="button"]');
+        if (t && t !== document.body && (
+            t.isContentEditable ||
+            (typeof t.closest === 'function' && t.closest('button, a, input, textarea, select, summary'))
+        )) return;
 
-        if (e.code === 'Space' || e.key === ' ') {
-            if (inField || inButton) return;
+        const k = e.key;
+        if (k === ' ' || k === 'Spacebar' || e.code === 'Space') {
             e.preventDefault();
             toggleStopwatch();
-        } else if (e.key === 'l' || e.key === 'L') {
-            if (inField) return;
+        } else if (k === 'l' || k === 'L') {
             e.preventDefault();
             recordLap();
-        } else if (e.key === 'r' || e.key === 'R') {
-            if (inField) return;
+        } else if (k === 'r' || k === 'R') {
             e.preventDefault();
             resetStopwatch();
         }
     });
 
     /* ============================================================
-       15. Event wiring
+       13. Language dropdowns
+       ============================================================ */
+    function closeLangDropdown() {
+        langDropdown.classList.remove('show');
+        langBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleLangDropdown() {
+        const open = langDropdown.classList.toggle('show');
+        langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    /* ============================================================
+       14. Wiring
        ============================================================ */
     startBtn.addEventListener('click', toggleStopwatch);
     lapBtn.addEventListener('click', recordLap);
     resetBtn.addEventListener('click', resetStopwatch);
     fsBtn.addEventListener('click', toggleFullscreen);
-    fsExitBtn.addEventListener('click', exitFullscreen);
-    mobileMenuBtn.addEventListener('click', openSidebar);
-    sidebarOverlay.addEventListener('click', closeSidebar);
-    langBtn.addEventListener('click', toggleLangDropdown);
-    sidebarLangBtn.addEventListener('click', toggleSidebarLang);
+    fsExitBtn.addEventListener('click', exitFullscreenMode);
+    modalOk.addEventListener('click', () => closeModal(true));
+    modalCancel.addEventListener('click', () => closeModal(false));
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal(false);
+    });
 
+    langBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleLangDropdown();
+    });
     document.addEventListener('click', (e) => {
         if (!langDropdown.classList.contains('show')) return;
         if (e.target.closest('.lang-dropdown')) return;
         closeLangDropdown();
     });
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && langDropdown.classList.contains('show')) closeLangDropdown();
+    mobileMenuBtn.addEventListener('click', () => {
+        if (mobileSidebar.classList.contains('open')) closeSidebar();
+        else openSidebar();
+    });
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    sidebarLangBtn.addEventListener('click', () => {
+        const open = sidebarLangList.classList.toggle('show');
+        sidebarLangBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
-    window.addEventListener('beforeunload', (e) => {
-        if (stopwatchState === 'running' || stopwatchState === 'paused') {
-            e.preventDefault();
-            e.returnValue = '';
-        }
+    /* Close the mobile menu if the viewport grows into desktop layout */
+    const mqDesktop = window.matchMedia('(min-width: 769px)');
+    const onMqChange = () => { if (mqDesktop.matches) closeSidebar(); };
+    if (typeof mqDesktop.addEventListener === 'function') mqDesktop.addEventListener('change', onMqChange);
+    else if (typeof mqDesktop.addListener === 'function') mqDesktop.addListener(onMqChange);
+
+    /* FIX: mark the entrance zoom as finished so pause/reset can't replay it */
+    timerDisplay.addEventListener('animationend', (e) => {
+        if (e.animationName === 'scaleIn') document.body.classList.add('entrance-done');
+    });
+    setTimeout(() => document.body.classList.add('entrance-done'), 1500);
+
+    /* Prevent iOS double-tap zoom on the controls */
+    document.querySelectorAll('.btn, .btn-icon, .lap-row').forEach((el) => {
+        el.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
     });
 
-    /* ============================================================
-       16. Init
-       ============================================================ */
-    function init() {
-        const lang = detectLang();
-        langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
-        document.querySelectorAll('[data-lang]').forEach((a) => {
-            a.classList.toggle('active', a.getAttribute('data-lang') === lang);
-        });
-
-        stopwatchState = 'idle';
-        elapsedMs = 0;
-        lastLapTotal = 0;
-        laps = [];
-        renderAll();
-        renderLaps();
-        syncFullscreenIcons();
-        document.title = BASE_TITLE;
-        lastTitle = BASE_TITLE;
-
-        document.querySelectorAll('.btn, .btn-icon').forEach(attachRipple);
-
-        setTimeout(() => document.body.classList.add('entrance-done'), 1200);
-    }
-
-    init();
+    /* ---- boot ---- */
+    applyLanguage();
+    updateFullscreenUI();
+    renderAll();
+    renderLaps();
     </script>
 </body>
 </html>

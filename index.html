@@ -353,6 +353,8 @@
             position: relative;
         }
 
+        body.no-scroll { overflow: hidden; }
+
         input, textarea, h1, h2, h3, p, a, .how-to-use, .time-text, .status-text,
         .brand-text, .hero-title, .hero-subtitle, .footer-links a, .step-body p,
         .faq-body {
@@ -371,6 +373,22 @@
             border-radius: 4px;
         }
 
+        /* ---------- Skip link ---------- */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 12px;
+            z-index: 10000;
+            background: var(--text-main);
+            color: var(--bg);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+        .skip-link:focus { top: 12px; }
+
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -379,7 +397,10 @@
         @keyframes timerBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.01); } }
         @keyframes haloRotate { to { transform: rotate(360deg); } }
         @keyframes blinkAlert { 0%, 60%, 100% { opacity: 1; } 30%, 80% { opacity: 0.35; } }
-        @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 24px) scale(0.92); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+        @keyframes toastIn {
+            from { transform: translate(-50%, 24px) scale(0.92); }
+            to   { transform: translate(-50%, 0) scale(1); }
+        }
         @keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
         @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes orbFloat1 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(70px, 90px) scale(1.15); } 66% { transform: translate(-50px, 40px) scale(0.9); } }
@@ -401,7 +422,10 @@
             60% { opacity: 1; transform: translateY(2px) scale(1.01); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-        @keyframes sidebarItemIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes sidebarItemIn {
+            from { opacity: 0; transform: translateX(-12px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
 
         .bg-orbs {
             position: fixed;
@@ -440,6 +464,7 @@
         }
         @supports (padding: max(0px)) {
             .container {
+                --pad-top: max(clamp(14px, 3vh, 32px), env(safe-area-inset-top));
                 padding-left: max(var(--pad-x), env(safe-area-inset-left));
                 padding-right: max(var(--pad-x), env(safe-area-inset-right));
                 padding-bottom: max(clamp(12px, 2.5vh, 24px), env(safe-area-inset-bottom));
@@ -515,14 +540,14 @@
             opacity: 0;
         }
         .sidebar.open .sidebar-item {
-            animation: sidebarItemIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 1;
+            animation: sidebarItemIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
         .sidebar.open .sidebar-item:nth-child(1) { animation-delay: 0.06s; }
         .sidebar.open .sidebar-item:nth-child(2) { animation-delay: 0.10s; }
         .sidebar.open .sidebar-item:nth-child(3) { animation-delay: 0.14s; }
         .sidebar.open .sidebar-item:nth-child(4) { animation-delay: 0.18s; }
         .sidebar.open .sidebar-lang-container .sidebar-item { animation-delay: 0.22s; }
-        .sidebar.open .sidebar-item:nth-child(n+5) { animation-delay: 0.26s; }
 
         .sidebar-item:hover {
             background: var(--sidebar-hover);
@@ -629,13 +654,17 @@
 
         .header-left { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); flex: 0 0 auto; min-width: 0; }
 
-        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; color: var(--text-main); }
 
+        /* Favicon-based logo — explicit dimensions prevent layout shift */
         .brand-logo {
-            width: 32px; height: 32px;
-            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
             object-fit: contain;
             flex-shrink: 0;
+            display: block;
+            background: transparent;
         }
 
         .brand-text {
@@ -826,7 +855,7 @@
             cursor: pointer;
             white-space: nowrap;
             letter-spacing: 0.2px;
-            min-height: 34px;
+            min-height: 44px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -930,7 +959,6 @@
             stroke: var(--ring-progress);
             stroke-width: 10;
             stroke-linecap: round;
-            transition: stroke-dashoffset 0.1s linear;
         }
 
         .time-text {
@@ -984,6 +1012,8 @@
         }
         .main-content:fullscreen .presets,
         .main-content:-webkit-full-screen .presets { display: none !important; }
+        .main-content:fullscreen #fsBtn,
+        .main-content:-webkit-full-screen #fsBtn { display: none !important; }
         .main-content:fullscreen .timer-display,
         .main-content:-webkit-full-screen .timer-display {
             width: clamp(200px, min(50vh, 58vw), 480px);
@@ -1459,7 +1489,10 @@
             text-align: center;
             transition: opacity 0.3s ease;
         }
-        .toast.show { opacity: 1; animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .toast.show {
+            opacity: 1;
+            animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
 
         .confetti-piece {
             position: fixed;
@@ -1499,7 +1532,7 @@
             .footer-links a { font-size: 12px; }
         }
         @media (max-width: 380px) {
-            .preset-btn { padding: 7px 11px; font-size: 12px; min-height: 32px; }
+            .preset-btn { padding: 7px 11px; font-size: 12px; min-height: 40px; }
             .btn { padding: 10px 14px; font-size: 13.5px; }
             .btn-icon { width: 42px; height: 42px; }
             .controls { gap: 7px; }
@@ -1509,7 +1542,7 @@
         }
         @media (max-width: 360px) {
             .container { --pad-x: 12px; --pad-top: 12px; }
-            .preset-btn { padding: 6px 10px; font-size: 11.5px; min-height: 30px; }
+            .preset-btn { padding: 6px 10px; font-size: 11.5px; min-height: 40px; }
             .btn { padding: 9px 12px; font-size: 13px; }
             .btn-icon { width: 40px; height: 40px; }
             .controls { gap: 6px; }
@@ -1530,7 +1563,7 @@
             }
             .main-content { gap: 8px; }
             .btn { font-size: 14px; padding: 9px 14px; }
-            .preset-btn { font-size: 12px; padding: 6px 11px; min-height: 30px; }
+            .preset-btn { font-size: 12px; padding: 6px 11px; min-height: 36px; }
             .hint { font-size: 11px; }
         }
         @media (orientation: landscape) and (max-height: 500px) {
@@ -1545,7 +1578,7 @@
                 height: clamp(120px, min(50vh, 40vw), 200px);
                 margin: 0;
             }
-            .preset-btn { padding: 5px 9px; font-size: 11px; min-height: 26px; }
+            .preset-btn { padding: 5px 9px; font-size: 11px; min-height: 32px; }
             .btn { padding: 8px 12px; font-size: 13px; }
             .input-wrapper input { height: 38px; font-size: 1rem; }
             .colon { margin-bottom: 1vh; font-size: 1rem; }
@@ -1576,6 +1609,8 @@
 </head>
 <body data-timer-state="idle">
 
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4L3JFT4"
             height="0" width="0" style="display:none;visibility:hidden"></iframe>
@@ -1590,20 +1625,20 @@
 
     <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
     <aside class="sidebar" id="mobileSidebar" aria-label="Mobile menu" aria-hidden="true" inert>
-        <nav class="sidebar-nav" aria-label="Mobile menu">
+        <nav class="sidebar-nav">
             <a href="/" class="sidebar-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
                 Online Timer
             </a>
-            <a href="/stopwatch" class="sidebar-item">
+            <a href="/stopwatch/" class="sidebar-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
                 Stopwatch
             </a>
-            <a href="/online-alarm-clock" class="sidebar-item">
+            <a href="/online-alarm-clock/" class="sidebar-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
                 Online Alarm Clock
             </a>
-            <a href="/world-clock" class="sidebar-item">
+            <a href="/world-clock/" class="sidebar-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
                 World Clock
             </a>
@@ -1616,15 +1651,15 @@
                 </button>
                 <div class="sidebar-lang-list" id="sidebarLangList">
                     <a href="/" hreflang="en" data-lang="en">English</a>
-                    <a href="/hi" hreflang="hi" data-lang="hi">हिंदी</a>
-                    <a href="/es" hreflang="es" data-lang="es">Español</a>
-                    <a href="/fr" hreflang="fr" data-lang="fr">Français</a>
-                    <a href="/de" hreflang="de" data-lang="de">Deutsch</a>
-                    <a href="/pt" hreflang="pt" data-lang="pt">Português</a>
-                    <a href="/ru" hreflang="ru" data-lang="ru">Русский</a>
-                    <a href="/ja" hreflang="ja" data-lang="ja">日本語</a>
-                    <a href="/zh" hreflang="zh" data-lang="zh">中文</a>
-                    <a href="/ar" hreflang="ar" data-lang="ar">العربية</a>
+                    <a href="/hi/" hreflang="hi" data-lang="hi">हिंदी</a>
+                    <a href="/es/" hreflang="es" data-lang="es">Español</a>
+                    <a href="/fr/" hreflang="fr" data-lang="fr">Français</a>
+                    <a href="/de/" hreflang="de" data-lang="de">Deutsch</a>
+                    <a href="/pt/" hreflang="pt" data-lang="pt">Português</a>
+                    <a href="/ru/" hreflang="ru" data-lang="ru">Русский</a>
+                    <a href="/ja/" hreflang="ja" data-lang="ja">日本語</a>
+                    <a href="/zh/" hreflang="zh" data-lang="zh">中文</a>
+                    <a href="/ar/" hreflang="ar" data-lang="ar">العربية</a>
                 </div>
             </div>
         </nav>
@@ -1635,7 +1670,17 @@
             <header class="site-header">
                 <div class="header-left">
                     <a href="/" class="brand" aria-label="timerclock.app — home">
-                        <img src="https://timerclock.app/favicon.ico" alt="Timer Clock logo" class="brand-logo" width="32" height="32">
+                        <!-- User-requested favicon logo -->
+                        <img
+                            src="https://timerclock.app/favicon.ico"
+                            alt="Timer Clock logo"
+                            class="brand-logo"
+                            width="32"
+                            height="32"
+                            loading="eager"
+                            decoding="async"
+                            onerror="this.style.visibility='hidden'"
+                        >
                         <span class="brand-text">timerclock.app</span>
                     </a>
                     <nav class="main-nav" aria-label="Primary">
@@ -1643,15 +1688,15 @@
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
                             Online Timer
                         </a>
-                        <a href="/stopwatch" class="nav-item">
+                        <a href="/stopwatch/" class="nav-item">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
                             Stopwatch
                         </a>
-                        <a href="/online-alarm-clock" class="nav-item">
+                        <a href="/online-alarm-clock/" class="nav-item">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
                             Online Alarm Clock
                         </a>
-                        <a href="/world-clock" class="nav-item">
+                        <a href="/world-clock/" class="nav-item">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
                             World Clock
                         </a>
@@ -1724,17 +1769,17 @@
                 <div class="input-group" id="inputsSection">
                     <div class="input-wrapper">
                         <label for="inputHours">Hours</label>
-                        <input type="text" id="inputHours" value="0" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" aria-label="Hours">
+                        <input type="text" id="inputHours" value="00" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" aria-label="Hours">
                     </div>
                     <div class="colon" aria-hidden="true">:</div>
                     <div class="input-wrapper">
                         <label for="inputMinutes">Minutes</label>
-                        <input type="text" id="inputMinutes" value="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" aria-label="Minutes">
+                        <input type="text" id="inputMinutes" value="01" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" aria-label="Minutes">
                     </div>
                     <div class="colon" aria-hidden="true">:</div>
                     <div class="input-wrapper">
                         <label for="inputSeconds">Seconds</label>
-                        <input type="text" id="inputSeconds" value="0" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" aria-label="Seconds">
+                        <input type="text" id="inputSeconds" value="00" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" aria-label="Seconds">
                     </div>
                 </div>
 
@@ -1884,868 +1929,676 @@
     <script>
     'use strict';
 
-    /* ============================================================
-       1. Helpers
-       ============================================================ */
-    const $id = (id) => document.getElementById(id);
-    const pad2 = (n) => String(n).padStart(2, '0');
-    const clampInt = (v, min, max) => {
-        let n = parseInt(v, 10);
-        if (isNaN(n)) n = min;
-        return Math.min(max, Math.max(min, n));
-    };
-    const prefersReducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const normalisePath = (p) => {
-        if (!p) return '/';
-        if (p.length > 1 && p.charAt(p.length - 1) === '/') return p.slice(0, -1);
-        return p;
-    };
-    const detectLang = () => {
-        const p = normalisePath(window.location.pathname);
-        for (const pre of LANG_PREFIXES) {
-            if (p === pre || p.indexOf(pre + '/') === 0) return pre.slice(1);
+    (function () {
+
+        /* ============================================================
+           1. Constants & helpers
+           ============================================================ */
+        const LANG_PREFIXES = ['/hi', '/es', '/fr', '/de', '/pt', '/ru', '/ja', '/zh', '/ar'];
+        const LANG_LABELS = {
+            en: 'English', hi: 'हिंदी', es: 'Español', fr: 'Français', de: 'Deutsch',
+            pt: 'Português', ru: 'Русский', ja: '日本語', zh: '中文', ar: 'العربية'
+        };
+        const MAX_SECONDS = 99 * 3600 + 59 * 60 + 59;
+        const RING_RADIUS = 130;
+        const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+        const BASE_TITLE = 'Online Countdown Timer – Timer Clock';
+        const TICK_MS = 100;
+
+        const $id = (id) => document.getElementById(id);
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const clampInt = (v, min, max) => {
+            let n = parseInt(v, 10);
+            if (isNaN(n)) n = min;
+            return Math.min(max, Math.max(min, n));
+        };
+        const prefersReducedMotion = () =>
+            !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const normalisePath = (p) => {
+            if (!p) return '/';
+            if (p.length > 1 && p.charAt(p.length - 1) === '/') return p.slice(0, -1);
+            return p;
+        };
+        const detectLang = () => {
+            const p = normalisePath(window.location.pathname);
+            for (const pre of LANG_PREFIXES) {
+                if (p === pre || p.indexOf(pre + '/') === 0) return pre.slice(1);
+            }
+            return 'en';
+        };
+
+        /* ============================================================
+           2. DOM references
+           ============================================================ */
+        const mainTime        = $id('mainTime');
+        const timeDisplayEl   = $id('timeDisplay');
+        const timerDisplayEl  = $id('timerDisplay');
+        const statusText      = $id('statusText');
+        const startBtnText    = $id('startBtnText');
+        const startBtn        = $id('startBtn');
+        const resetBtn        = $id('resetBtn');
+        const playIcon        = $id('playIcon');
+        const pauseIcon       = $id('pauseIcon');
+        const inputHours      = $id('inputHours');
+        const inputMinutes    = $id('inputMinutes');
+        const inputSeconds    = $id('inputSeconds');
+        const muteBtn         = $id('muteBtn');
+        const soundOnIcon     = $id('soundOnIcon');
+        const soundOffIcon    = $id('soundOffIcon');
+        const langBtn         = $id('langBtn');
+        const langBtnLabel    = $id('langBtnLabel');
+        const langDropdown    = $id('langDropdown');
+        const mainContent     = $id('mainContent');
+        const modalOverlay    = $id('modalOverlay');
+        const modalMessage    = $id('modalMessage');
+        const modalOk         = $id('modalOk');
+        const modalCancel     = $id('modalCancel');
+        const toastEl         = $id('toast');
+        const mobileSidebar   = $id('mobileSidebar');
+        const sidebarOverlay  = $id('sidebarOverlay');
+        const sidebarLangList = $id('sidebarLangList');
+        const sidebarLangBtn  = $id('sidebarLangBtn');
+        const mobileMenuBtn   = $id('mobileMenuBtn');
+        const progressRing    = $id('progressRing');
+        const fsBtn           = $id('fsBtn');
+        const fsEnterIcon     = $id('fsEnterIcon');
+        const fsExitIcon      = $id('fsExitIcon');
+        const fsExitBtn       = $id('fsExitBtn');
+        const presetBtns      = Array.from(document.querySelectorAll('.preset-btn'));
+
+        if (progressRing) {
+            progressRing.style.strokeDasharray = RING_CIRCUMFERENCE + ' ' + RING_CIRCUMFERENCE;
+            progressRing.style.strokeDashoffset = '0';
         }
-        return 'en';
-    };
 
-    const MAX_SECONDS = 99 * 3600 + 59 * 60 + 59;
-    const RING_RADIUS = 130;
-    const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-    const BASE_TITLE = 'Online Countdown Timer – Timer Clock';
-    const TICK_MS = 100;
-    const LANG_PREFIXES = ['/hi', '/es', '/fr', '/de', '/pt', '/ru', '/ja', '/zh', '/ar'];
-    const LANG_LABELS = {
-        en: 'English', hi: 'हिंदी', es: 'Español', fr: 'Français', de: 'Deutsch',
-        pt: 'Português', ru: 'Русский', ja: '日本語', zh: '中文', ar: 'العربية'
-    };
+        /* ============================================================
+           3. State
+           ============================================================ */
+        let timerState = 'idle';
+        let configuredSeconds = 60;
+        let sessionMs = 60000;
+        let remainingMs = 60000;
+        let endAt = 0;
+        let tickHandle = null;
+        let finishTimeout = null;
+        let audioCtx = null;
+        let isMuted = false;
+        let sidebarOpen = false;
+        let langOpen = false;
+        let modalResolver = null;
+        let prevFocus = null;
+        let toastTimer = null;
 
-    /* ============================================================
-       2. DOM references
-       ============================================================ */
-    const mainTime       = $id('mainTime');
-    const timeDisplayEl  = $id('timeDisplay');
-    const timerDisplayEl = $id('timerDisplay');
-    const statusText     = $id('statusText');
-    const startBtnText   = $id('startBtnText');
-    const startBtn       = $id('startBtn');
-    const resetBtn       = $id('resetBtn');
-    const playIcon       = $id('playIcon');
-    const pauseIcon      = $id('pauseIcon');
-    const inputHours     = $id('inputHours');
-    const inputMinutes   = $id('inputMinutes');
-    const inputSeconds   = $id('inputSeconds');
-    const muteBtn        = $id('muteBtn');
-    const soundOnIcon    = $id('soundOnIcon');
-    const soundOffIcon   = $id('soundOffIcon');
-    const langBtn        = $id('langBtn');
-    const langBtnLabel   = $id('langBtnLabel');
-    const langDropdown   = $id('langDropdown');
-    const mainContent    = $id('mainContent');
-    const modalOverlay   = $id('modalOverlay');
-    const modalMessage   = $id('modalMessage');
-    const modalOk        = $id('modalOk');
-    const modalCancel    = $id('modalCancel');
-    const toastEl        = $id('toast');
-    const mobileSidebar  = $id('mobileSidebar');
-    const sidebarOverlay = $id('sidebarOverlay');
-    const sidebarLangList = $id('sidebarLangList');
-    const sidebarLangBtn  = $id('sidebarLangBtn');
-    const mobileMenuBtn   = $id('mobileMenuBtn');
-    const progressRing    = $id('progressRing');
-    const fsBtn           = $id('fsBtn');
-    const fsEnterIcon     = $id('fsEnterIcon');
-    const fsExitIcon      = $id('fsExitIcon');
-    const fsExitBtn       = $id('fsExitBtn');
-    const presetBtns      = Array.from(document.querySelectorAll('.preset-btn'));
-
-    if (progressRing) {
-        progressRing.style.strokeDasharray = RING_CIRCUMFERENCE + ' ' + RING_CIRCUMFERENCE;
-        progressRing.style.strokeDashoffset = '0';
-    }
-
-    /* ============================================================
-       3. State
-       ============================================================ */
-    let timerState = 'idle';      // idle | running | paused | finished
-    let configuredSeconds = 60;
-    let sessionMs = 60000;
-    let remainingMs = 60000;
-    let endAt = 0;                // wall-clock timestamp (Date.now())
-    let tickHandle = null;
-    let finishTimeout = null;
-    let audioCtx = null;
-    let isMuted = false;
-    let wakeLock = null;
-    let notifRequested = false;
-
-    let lastText = '';
-    let lastTitle = '';
-    let lastRingOffset = -1;
-    let lastBodyState = '';
-    let lastPresetKey = '';
-    let lastButtonState = '';
-    let lastInputsDisabled = null;
-    let toastTimer = null;
-    let justFinishedTimer = null;
-
-    let modalResolver = null;
-    let modalPrevFocus = null;
-    let sidebarPrevFocus = null;
-    let langPrevFocus = null;
-    let bodyPrevOverflow = '';
-
-    /* ============================================================
-       4. Rendering
-       ============================================================ */
-    function formatTime(ms) {
-        const total = Math.ceil(ms / 1000);
-        const h = Math.floor(total / 3600);
-        const m = Math.floor((total % 3600) / 60);
-        const s = total % 60;
-        return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
-    }
-
-    function formatTitle(ms) {
-        const total = Math.ceil(ms / 1000);
-        const h = Math.floor(total / 3600);
-        const m = Math.floor((total % 3600) / 60);
-        const s = total % 60;
-        if (h > 0) return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
-        return pad2(m) + ':' + pad2(s);
-    }
-
-    function syncBodyState() {
-        if (timerState !== lastBodyState) {
-            document.body.dataset.timerState = timerState;
-            lastBodyState = timerState;
+        /* ============================================================
+           4. Formatting
+           ============================================================ */
+        function formatTime(totalSec) {
+            totalSec = Math.max(0, Math.min(MAX_SECONDS, Math.floor(totalSec)));
+            const h = Math.floor(totalSec / 3600);
+            const m = Math.floor((totalSec % 3600) / 60);
+            const s = totalSec % 60;
+            return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
         }
-    }
 
-    function renderTime() {
-        const text = formatTime(remainingMs);
-        if (text !== lastText) {
-            mainTime.textContent = text;
-            lastText = text;
+        /* ============================================================
+           5. Inputs
+           ============================================================ */
+        function readInputs() {
+            const h = clampInt(inputHours.value, 0, 99);
+            const m = clampInt(inputMinutes.value, 0, 59);
+            const s = clampInt(inputSeconds.value, 0, 59);
+            const total = h * 3600 + m * 60 + s;
+            return Math.min(total, MAX_SECONDS);
         }
-        let title;
-        if (timerState === 'running' || timerState === 'paused') {
-            title = formatTitle(remainingMs) + ' – Timer Clock';
-        } else if (timerState === 'finished') {
-            title = "Time's up! – Timer Clock";
-        } else {
-            title = BASE_TITLE;
-        }
-        if (title !== lastTitle) {
-            document.title = title;
-            lastTitle = title;
-        }
-    }
 
-    function renderRing() {
-        if (!progressRing) return;
-        let fraction;
-        if (timerState === 'running' || timerState === 'paused') {
-            fraction = sessionMs > 0 ? remainingMs / sessionMs : 0;
-        } else if (timerState === 'finished') {
-            fraction = 0;
-        } else {
-            fraction = 1;
+        function writeInputs(totalSec) {
+            totalSec = Math.max(0, Math.min(MAX_SECONDS, totalSec));
+            inputHours.value = pad2(Math.floor(totalSec / 3600));
+            inputMinutes.value = pad2(Math.floor((totalSec % 3600) / 60));
+            inputSeconds.value = pad2(totalSec % 60);
         }
-        fraction = Math.max(0, Math.min(1, fraction));
-        const offset = RING_CIRCUMFERENCE * (1 - fraction);
-        if (Math.abs(offset - lastRingOffset) > 0.5) {
-            progressRing.style.strokeDashoffset = offset.toFixed(2);
-            lastRingOffset = offset;
-        }
-    }
 
-    function renderStatus() {
-        let text;
-        if (timerState === 'idle') text = 'READY';
-        else if (timerState === 'running') text = 'RUNNING';
-        else if (timerState === 'paused') text = 'PAUSED';
-        else text = "TIME'S UP";
-        if (statusText.textContent !== text) {
+        function setInputsDisabled(disabled) {
+            inputHours.disabled = disabled;
+            inputMinutes.disabled = disabled;
+            inputSeconds.disabled = disabled;
+        }
+
+        function normaliseInput(input, max) {
+            let v = input.value.replace(/\D/g, '').slice(0, 2);
+            input.value = v;
+            const clamped = clampInt(v, 0, max);
+            input.value = pad2(clamped);
+        }
+
+        function bindInput(input, max) {
+            input.addEventListener('input', () => {
+                input.value = input.value.replace(/\D/g, '').slice(0, 2);
+            });
+            input.addEventListener('blur', () => {
+                normaliseInput(input, max);
+                if (timerState === 'idle') {
+                    updatePresetFromInputs();
+                    const secs = readInputs();
+                    configuredSeconds = secs;
+                    sessionMs = secs * 1000;
+                    remainingMs = sessionMs;
+                    render();
+                }
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    input.blur();
+                    handleStartClick();
+                }
+            });
+        }
+        bindInput(inputHours, 99);
+        bindInput(inputMinutes, 59);
+        bindInput(inputSeconds, 59);
+
+        function updatePresetFromInputs() {
+            const secs = readInputs();
+            let activeBtn = null;
+            presetBtns.forEach((btn) => {
+                const m = parseInt(btn.dataset.minutes, 10);
+                if (m * 60 === secs) activeBtn = btn;
+            });
+            presetBtns.forEach((btn) => {
+                const isActive = btn === activeBtn;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+
+        /* ============================================================
+           6. Rendering
+           ============================================================ */
+        function render() {
+            const totalSec = Math.ceil(remainingMs / 1000);
+            mainTime.textContent = formatTime(totalSec);
+            if (progressRing) {
+                const progress = sessionMs > 0
+                    ? Math.max(0, Math.min(1, remainingMs / sessionMs))
+                    : 0;
+                progressRing.style.strokeDashoffset =
+                    String(RING_CIRCUMFERENCE * (1 - progress));
+            }
+            updateTitle(totalSec);
+        }
+
+        function updateTitle(totalSec) {
+            if (timerState === 'running' || timerState === 'paused') {
+                document.title = formatTime(totalSec) + ' – ' + BASE_TITLE;
+            } else if (timerState === 'finished') {
+                document.title = "Time's up! – " + BASE_TITLE;
+            } else {
+                document.title = BASE_TITLE;
+            }
+        }
+
+        function setTimerState(state) {
+            timerState = state;
+            document.body.dataset.timerState = state;
+        }
+
+        function setStatus(text) {
             statusText.textContent = text;
             statusText.classList.remove('status-pulse');
             void statusText.offsetWidth;
             statusText.classList.add('status-pulse');
         }
-    }
 
-    function renderPresets() {
-        const key = timerState + '|' + configuredSeconds;
-        if (key === lastPresetKey) return;
-        lastPresetKey = key;
-        const disabled = (timerState === 'running' || timerState === 'paused');
-        for (const btn of presetBtns) {
-            const mins = parseInt(btn.getAttribute('data-minutes'), 10);
-            const active = (mins * 60 === configuredSeconds);
-            btn.classList.toggle('active', active);
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            btn.disabled = disabled;
+        /* ============================================================
+           7. Timer engine
+           ============================================================ */
+        function tick() {
+            if (timerState !== 'running') return;
+            remainingMs = Math.max(0, endAt - Date.now());
+            if (remainingMs <= 0) {
+                finishTimer();
+            } else {
+                render();
+            }
         }
-    }
 
-    function renderInputsDisabled() {
-        const disabled = (timerState === 'running' || timerState === 'paused');
-        if (disabled === lastInputsDisabled) return;
-        lastInputsDisabled = disabled;
-        inputHours.disabled = disabled;
-        inputMinutes.disabled = disabled;
-        inputSeconds.disabled = disabled;
-    }
-
-    function renderStartButton() {
-        if (timerState === lastButtonState) return;
-        lastButtonState = timerState;
-        if (timerState === 'running') {
+        function beginRun() {
+            endAt = Date.now() + remainingMs;
+            setTimerState('running');
+            startBtnText.textContent = 'Pause';
             playIcon.style.display = 'none';
             pauseIcon.style.display = 'block';
-            startBtnText.textContent = 'Pause';
-            startBtn.setAttribute('aria-label', 'Pause timer');
             startBtn.classList.add('is-running');
-        } else if (timerState === 'paused') {
-            playIcon.style.display = 'block';
-            pauseIcon.style.display = 'none';
-            startBtnText.textContent = 'Resume';
-            startBtn.setAttribute('aria-label', 'Resume timer');
-            startBtn.classList.remove('is-running');
-        } else {
-            playIcon.style.display = 'block';
-            pauseIcon.style.display = 'none';
-            startBtnText.textContent = 'Start';
-            startBtn.setAttribute('aria-label', 'Start timer');
-            startBtn.classList.remove('is-running');
+            startBtn.setAttribute('aria-label', 'Pause timer');
+            setStatus('RUNNING');
+            setInputsDisabled(true);
+            clearInterval(tickHandle);
+            tickHandle = setInterval(tick, TICK_MS);
+            render();
         }
-    }
 
-    function renderAll() {
-        syncBodyState();
-        renderStatus();
-        renderTime();
-        renderRing();
-        renderPresets();
-        renderInputsDisabled();
-        renderStartButton();
-    }
-
-    /* ============================================================
-       5. Inputs
-       ============================================================ */
-    function writeInputsFromConfigured() {
-        inputHours.value = String(Math.floor(configuredSeconds / 3600));
-        inputMinutes.value = String(Math.floor((configuredSeconds % 3600) / 60));
-        inputSeconds.value = String(configuredSeconds % 60);
-    }
-
-    function readInputsToConfigured() {
-        const h = clampInt(inputHours.value, 0, 99);
-        const m = clampInt(inputMinutes.value, 0, 59);
-        const s = clampInt(inputSeconds.value, 0, 59);
-        return h * 3600 + m * 60 + s;
-    }
-
-    function clampIntField(el, min, max) {
-        const n = clampInt(el.value, min, max);
-        el.value = String(n);
-    }
-
-    function applyInputsToState() {
-        if (timerState !== 'idle') return;
-        let total = readInputsToConfigured();
-        if (total < 1) total = 1;
-        if (total > MAX_SECONDS) total = MAX_SECONDS;
-        configuredSeconds = total;
-        sessionMs = total * 1000;
-        remainingMs = sessionMs;
-        lastPresetKey = '';
-        lastText = '';
-        lastRingOffset = -1;
-        renderPresets();
-        renderTime();
-        renderRing();
-    }
-
-    function handleInputBlur() {
-        if (timerState !== 'idle') return;
-        clampIntField(inputHours, 0, 99);
-        clampIntField(inputMinutes, 0, 59);
-        clampIntField(inputSeconds, 0, 59);
-        let total = readInputsToConfigured();
-        if (total < 1) {
-            inputMinutes.value = '1';
-            total = 60;
+        function startTimer() {
+            const secs = readInputs();
+            if (secs <= 0) {
+                showToast('Set a duration greater than 0');
+                return;
+            }
+            writeInputs(secs);
+            configuredSeconds = secs;
+            sessionMs = secs * 1000;
+            remainingMs = sessionMs;
+            requestNotificationPermission();
+            beginRun();
         }
-        configuredSeconds = total;
-        sessionMs = total * 1000;
-        remainingMs = sessionMs;
-        lastPresetKey = '';
-        lastText = '';
-        lastRingOffset = -1;
-        renderAll();
-    }
 
-    /* ============================================================
-       6. Timer lifecycle
-       ============================================================ */
-    function stopTicking() {
-        if (tickHandle !== null) {
+        function pauseTimer() {
+            if (timerState !== 'running') return;
+            remainingMs = Math.max(0, endAt - Date.now());
             clearInterval(tickHandle);
             tickHandle = null;
+            setTimerState('paused');
+            startBtnText.textContent = 'Resume';
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            startBtn.classList.remove('is-running');
+            startBtn.setAttribute('aria-label', 'Resume timer');
+            setStatus('PAUSED');
+            render();
         }
-        if (finishTimeout !== null) {
+
+        function resetTimer() {
+            clearInterval(tickHandle);
+            tickHandle = null;
             clearTimeout(finishTimeout);
             finishTimeout = null;
+            const secs = readInputs();
+            configuredSeconds = secs;
+            sessionMs = secs * 1000;
+            remainingMs = sessionMs;
+            endAt = 0;
+            setTimerState('idle');
+            startBtnText.textContent = 'Start';
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            startBtn.classList.remove('is-running');
+            startBtn.setAttribute('aria-label', 'Start timer');
+            setStatus('READY');
+            setInputsDisabled(false);
+            render();
         }
-    }
 
-    function startTicking() {
-        stopTicking();
-        tickHandle = setInterval(tick, TICK_MS);
-        if (finishTimeout !== null) clearTimeout(finishTimeout);
-        finishTimeout = setTimeout(() => {
-            finishTimeout = null;
-            if (timerState === 'running') {
-                remainingMs = Math.max(0, endAt - Date.now());
-                if (remainingMs <= 0) finishTimer();
+        function finishTimer() {
+            clearInterval(tickHandle);
+            tickHandle = null;
+            remainingMs = 0;
+            setTimerState('finished');
+            startBtnText.textContent = 'Restart';
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            startBtn.classList.remove('is-running');
+            startBtn.setAttribute('aria-label', 'Restart timer');
+            setStatus("TIME'S UP");
+            setInputsDisabled(false);
+            render();
+            document.body.classList.add('just-finished');
+            finishTimeout = setTimeout(() => {
+                document.body.classList.remove('just-finished');
+            }, 1000);
+            if (!isMuted) playAlert();
+            notifyUser();
+            launchConfetti();
+        }
+
+        function handleStartClick() {
+            if (timerState === 'running') { pauseTimer(); return; }
+            if (timerState === 'paused')  { beginRun(); return; }
+            if (timerState === 'finished') {
+                sessionMs = configuredSeconds * 1000;
+                remainingMs = sessionMs;
+                beginRun();
+                return;
             }
-        }, Math.max(0, remainingMs) + 50);
-    }
-
-    function tick() {
-        remainingMs = Math.max(0, endAt - Date.now());
-        renderTime();
-        renderRing();
-        if (remainingMs <= 0) {
-            finishTimer();
+            startTimer();
         }
-    }
 
-    function startTimer() {
-        if (timerState === 'idle') {
-            clampIntField(inputHours, 0, 99);
-            clampIntField(inputMinutes, 0, 59);
-            clampIntField(inputSeconds, 0, 59);
-            let total = readInputsToConfigured();
-            if (total < 1) total = 60;
-            configuredSeconds = total;
-            writeInputsFromConfigured();
+        /* ============================================================
+           8. Audio / notifications
+           ============================================================ */
+        function playAlert() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!audioCtx) audioCtx = new AC();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                for (let i = 0; i < 3; i++) {
+                    const t = now + i * 0.28;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, t);
+                    gain.gain.setValueAtTime(0.0001, t);
+                    gain.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.24);
+                }
+            } catch (e) {}
         }
-        sessionMs = configuredSeconds * 1000;
-        if (sessionMs <= 0) return;
-        remainingMs = sessionMs;
-        endAt = Date.now() + remainingMs;
 
-        timerState = 'running';
-        lastRingOffset = -1;
-        lastText = '';
-        lastButtonState = '';
-        lastInputsDisabled = null;
-        unlockAudio();
-        requestWakeLock();
-        requestNotifications();
-        startTicking();
-        renderAll();
-    }
-
-    function pauseTimer() {
-        if (timerState !== 'running') return;
-        remainingMs = Math.max(0, endAt - Date.now());
-        stopTicking();
-        timerState = 'paused';
-        releaseWakeLock();
-        renderAll();
-    }
-
-    function resumeTimer() {
-        if (timerState !== 'paused') return;
-        if (remainingMs <= 0) { finishTimer(); return; }
-        endAt = Date.now() + remainingMs;
-        timerState = 'running';
-        lastButtonState = '';
-        lastInputsDisabled = null;
-        requestWakeLock();
-        startTicking();
-        renderAll();
-    }
-
-    function toggleTimer() {
-        if (timerState === 'idle' || timerState === 'finished') startTimer();
-        else if (timerState === 'running') pauseTimer();
-        else if (timerState === 'paused') resumeTimer();
-    }
-
-    async function resetTimer() {
-        if (timerState === 'running') {
-            const ok = await showModal('A timer is running. Reset it?');
-            if (!ok) return;
-        }
-        stopTicking();
-        releaseWakeLock();
-        timerState = 'idle';
-        sessionMs = configuredSeconds * 1000;
-        remainingMs = sessionMs;
-        endAt = 0;
-        lastRingOffset = -1;
-        lastText = '';
-        lastTitle = '';
-        lastBodyState = '';
-        lastButtonState = '';
-        lastPresetKey = '';
-        lastInputsDisabled = null;
-        writeInputsFromConfigured();
-        renderAll();
-    }
-
-    function finishTimer() {
-        stopTicking();
-        releaseWakeLock();
-        remainingMs = 0;
-        timerState = 'finished';
-        lastRingOffset = -1;
-        lastText = '';
-        lastButtonState = '';
-        lastInputsDisabled = null;
-        renderAll();
-        playAlarm();
-        notifyUser();
-        spawnConfetti();
-        document.body.classList.add('just-finished');
-        if (justFinishedTimer) clearTimeout(justFinishedTimer);
-        justFinishedTimer = setTimeout(() => {
-            document.body.classList.remove('just-finished');
-            justFinishedTimer = null;
-        }, 1000);
-    }
-
-    /* ============================================================
-       7. Presets
-       ============================================================ */
-    function setPreset(mins) {
-        if (timerState === 'running' || timerState === 'paused') return;
-        stopTicking();
-        configuredSeconds = mins * 60;
-        sessionMs = configuredSeconds * 1000;
-        remainingMs = sessionMs;
-        timerState = 'idle';
-        lastPresetKey = '';
-        lastText = '';
-        lastRingOffset = -1;
-        writeInputsFromConfigured();
-        renderAll();
-    }
-
-    /* ============================================================
-       8. Audio / notifications / wake lock
-       ============================================================ */
-    function unlockAudio() {
-        try {
-            if (!audioCtx) {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (!Ctx) return;
-                audioCtx = new Ctx();
+        async function requestNotificationPermission() {
+            if (!('Notification' in window)) return;
+            if (Notification.permission === 'default') {
+                try { await Notification.requestPermission(); } catch (e) {}
             }
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-        } catch (e) { /* noop */ }
-    }
-
-    function playAlarm() {
-        if (isMuted) return;
-        try {
-            unlockAudio();
-            if (!audioCtx) return;
-            const now = audioCtx.currentTime;
-            for (let i = 0; i < 3; i++) {
-                const t = now + i * 0.42;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(880, t);
-                gain.gain.setValueAtTime(0.0001, t);
-                gain.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
-                osc.connect(gain).connect(audioCtx.destination);
-                osc.start(t);
-                osc.stop(t + 0.4);
-            }
-        } catch (e) { /* noop */ }
-    }
-
-    function requestNotifications() {
-        if (notifRequested) return;
-        if (!('Notification' in window)) return;
-        notifRequested = true;
-        if (Notification.permission === 'default') {
-            Notification.requestPermission().catch(() => {});
         }
-    }
 
-    function notifyUser() {
-        if (!('Notification' in window)) return;
-        if (Notification.permission !== 'granted') return;
-        if (document.visibilityState === 'visible') return;
-        try {
-            const n = new Notification('Timer finished', {
-                body: 'Your countdown has ended.',
-                icon: '/favicon.ico',
-                tag: 'timerclock-end',
-                requireInteraction: false
-            });
-            n.onclick = () => { window.focus(); n.close(); };
-        } catch (e) { /* noop */ }
-    }
-
-    async function requestWakeLock() {
-        if (!('wakeLock' in navigator)) return;
-        if (wakeLock) return;
-        try {
-            wakeLock = await navigator.wakeLock.request('screen');
-            wakeLock.addEventListener('release', () => { wakeLock = null; });
-        } catch (e) { wakeLock = null; }
-    }
-
-    async function releaseWakeLock() {
-        if (!wakeLock) return;
-        try { await wakeLock.release(); } catch (e) { /* noop */ }
-        wakeLock = null;
-    }
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-            if (timerState === 'running' && !wakeLock) requestWakeLock();
-            if (timerState === 'running') {
-                remainingMs = Math.max(0, endAt - Date.now());
-                renderTime();
-                renderRing();
-                if (remainingMs <= 0) finishTimer();
-            }
-        } else {
-            releaseWakeLock();
+        function notifyUser() {
+            if (!('Notification' in window)) return;
+            if (Notification.permission !== 'granted') return;
+            try {
+                new Notification("Time's up!", {
+                    body: 'Your countdown timer has finished.',
+                    icon: '/favicon.ico'
+                });
+            } catch (e) {}
         }
-    });
 
-    /* ============================================================
-       9. Confetti
-       ============================================================ */
-    function spawnConfetti() {
-        if (prefersReducedMotion()) return;
-        const rect = timerDisplayEl.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const colors = ['#111111', '#666666', '#999999', '#e5e5e5', '#333333'];
-        const count = 24;
-        for (let i = 0; i < count; i++) {
-            const piece = document.createElement('div');
-            piece.className = 'confetti-piece';
-            const size = 6 + Math.random() * 6;
-            piece.style.width = size + 'px';
-            piece.style.height = (size * 0.6) + 'px';
-            piece.style.background = colors[i % colors.length];
-            piece.style.left = cx + 'px';
-            piece.style.top = cy + 'px';
-            piece.style.borderRadius = '2px';
-            const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-            const dist = 80 + Math.random() * 120;
-            piece.style.setProperty('--tx', (Math.cos(angle) * dist) + 'px');
-            piece.style.setProperty('--ty', (Math.sin(angle) * dist) + 'px');
-            piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
-            document.body.appendChild(piece);
-            setTimeout(() => piece.remove(), 2100);
+        /* ============================================================
+           9. Toast / modal / confetti
+           ============================================================ */
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
         }
-    }
 
-    /* ============================================================
-       10. Toast
-       ============================================================ */
-    function showToast(message, duration) {
-        duration = duration || 2200;
-        toastEl.textContent = message;
-        toastEl.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-            toastEl.classList.remove('show');
-            toastTimer = null;
-        }, duration);
-    }
-
-    /* ============================================================
-       11. Modal (Promise-based, focus-trapped)
-       ============================================================ */
-    function showModal(message) {
-        return new Promise((resolve) => {
-            modalPrevFocus = document.activeElement;
+        function showModal(message) {
             modalMessage.textContent = message;
+            prevFocus = document.activeElement;
             modalOverlay.classList.remove('hidden');
-            modalResolver = resolve;
-            setTimeout(() => { try { modalOk.focus(); } catch (e) {} }, 50);
-            document.addEventListener('keydown', modalKeyHandler);
+            modalOk.focus();
+            return new Promise((resolve) => { modalResolver = resolve; });
+        }
+
+        function hideModal(result) {
+            modalOverlay.classList.add('hidden');
+            if (modalResolver) {
+                const r = modalResolver;
+                modalResolver = null;
+                r(result);
+            }
+            if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+            prevFocus = null;
+        }
+
+        modalOk.addEventListener('click', () => hideModal(true));
+        modalCancel.addEventListener('click', () => hideModal(false));
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) hideModal(false);
         });
-    }
 
-    function closeModal(result) {
-        if (!modalResolver) return;
-        modalOverlay.classList.add('hidden');
-        document.removeEventListener('keydown', modalKeyHandler);
-        const resolver = modalResolver;
-        modalResolver = null;
-        if (modalPrevFocus && typeof modalPrevFocus.focus === 'function') {
-            try { modalPrevFocus.focus(); } catch (e) {}
-        }
-        modalPrevFocus = null;
-        resolver(result);
-    }
-
-    function modalKeyHandler(e) {
-        if (e.key === 'Escape') {
-            e.preventDefault();
-            closeModal(false);
-        } else if (e.key === 'Tab') {
-            const focusables = [modalOk, modalCancel];
-            const idx = focusables.indexOf(document.activeElement);
-            if (idx === -1) { e.preventDefault(); focusables[0].focus(); }
-            else if (e.shiftKey && idx === 0) { e.preventDefault(); focusables[focusables.length - 1].focus(); }
-            else if (!e.shiftKey && idx === focusables.length - 1) { e.preventDefault(); focusables[0].focus(); }
-        }
-    }
-
-    modalOk.addEventListener('click', () => closeModal(true));
-    modalCancel.addEventListener('click', () => closeModal(false));
-    modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(false); });
-
-    /* ============================================================
-       12. Sidebar
-       ============================================================ */
-    function openSidebar() {
-        if (mobileSidebar.classList.contains('open')) return;
-        sidebarPrevFocus = document.activeElement;
-        bodyPrevOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        mobileSidebar.inert = false;
-        mobileSidebar.setAttribute('aria-hidden', 'false');
-        mobileSidebar.classList.add('open');
-        sidebarOverlay.classList.add('active');
-        sidebarOverlay.setAttribute('aria-hidden', 'false');
-        mobileMenuBtn.setAttribute('aria-expanded', 'true');
-        setTimeout(() => {
-            const first = mobileSidebar.querySelector('.sidebar-item');
-            if (first) { try { first.focus(); } catch (e) {} }
-        }, 50);
-        document.addEventListener('keydown', sidebarKeyHandler);
-    }
-
-    function closeSidebar() {
-        if (!mobileSidebar.classList.contains('open')) return;
-        mobileSidebar.classList.remove('open');
-        sidebarOverlay.classList.remove('active');
-        sidebarOverlay.setAttribute('aria-hidden', 'true');
-        mobileSidebar.inert = true;
-        mobileSidebar.setAttribute('aria-hidden', 'true');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = bodyPrevOverflow;
-        document.removeEventListener('keydown', sidebarKeyHandler);
-        if (sidebarPrevFocus && typeof sidebarPrevFocus.focus === 'function') {
-            try { sidebarPrevFocus.focus(); } catch (e) {}
-        }
-        sidebarPrevFocus = null;
-    }
-
-    function sidebarKeyHandler(e) {
-        if (e.key === 'Escape') { e.preventDefault(); closeSidebar(); }
-        else if (e.key === 'Tab') {
-            const focusables = mobileSidebar.querySelectorAll('a, button');
-            if (!focusables.length) return;
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
-    }
-
-    function toggleSidebarLang() {
-        const isOpen = sidebarLangList.classList.toggle('show');
-        sidebarLangBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    }
-
-    /* ============================================================
-       13. Language dropdown
-       ============================================================ */
-    function toggleLangDropdown(e) {
-        if (e) e.stopPropagation();
-        const isOpen = langDropdown.classList.toggle('show');
-        langBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen) {
-            langPrevFocus = document.activeElement;
-            setTimeout(() => {
-                const first = langDropdown.querySelector('a');
-                if (first) { try { first.focus(); } catch (e) {} }
-            }, 30);
-        }
-    }
-
-    function closeLangDropdown() {
-        if (!langDropdown.classList.contains('show')) return;
-        langDropdown.classList.remove('show');
-        langBtn.setAttribute('aria-expanded', 'false');
-        if (langPrevFocus && typeof langPrevFocus.focus === 'function') {
-            try { langPrevFocus.focus(); } catch (e) {}
-        }
-        langPrevFocus = null;
-    }
-
-    /* ============================================================
-       14. Fullscreen
-       ============================================================ */
-    function enterFullscreen() {
-        const el = mainContent;
-        try {
-            if (el.requestFullscreen) el.requestFullscreen();
-            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        } catch (e) { /* noop */ }
-    }
-
-    function exitFullscreen() {
-        try {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        } catch (e) { /* noop */ }
-    }
-
-    function toggleFullscreen() {
-        if (document.fullscreenElement || document.webkitFullscreenElement) exitFullscreen();
-        else enterFullscreen();
-    }
-
-    function syncFullscreenIcons() {
-        const fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-        fsEnterIcon.style.display = fs ? 'none' : 'block';
-        fsExitIcon.style.display = fs ? 'block' : 'none';
-        fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen clock' : 'Enter fullscreen clock');
-        fsBtn.setAttribute('title', fs ? 'Exit fullscreen (Esc)' : 'Fullscreen clock');
-    }
-
-    document.addEventListener('fullscreenchange', syncFullscreenIcons);
-    document.addEventListener('webkitfullscreenchange', syncFullscreenIcons);
-
-    /* ============================================================
-       15. Ripple
-       ============================================================ */
-    function attachRipple(el) {
-        el.addEventListener('pointerdown', (e) => {
+        function launchConfetti() {
             if (prefersReducedMotion()) return;
-            const rect = el.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const ripple = document.createElement('span');
-            ripple.className = 'ripple';
-            ripple.style.width = ripple.style.height = size + 'px';
-            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-            el.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 700);
-        });
-    }
-
-    /* ============================================================
-       16. Keyboard
-       ============================================================ */
-    document.addEventListener('keydown', (e) => {
-        if (e.code !== 'Space' && e.key !== ' ') return;
-        if (!modalOverlay.classList.contains('hidden')) return;
-        if (mobileSidebar.classList.contains('open')) return;
-        if (langDropdown.classList.contains('show')) return;
-        const t = e.target;
-        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-        if (t && t.closest && t.closest('button, a, [role="button"], summary')) return;
-        e.preventDefault();
-        toggleTimer();
-    });
-
-    [inputHours, inputMinutes, inputSeconds].forEach((el) => {
-        el.addEventListener('input', () => {
-            el.value = el.value.replace(/\D/g, '').slice(0, 2);
-            applyInputsToState();
-        });
-        el.addEventListener('blur', handleInputBlur);
-        el.addEventListener('keydown', (e) => {
-            if (e.key !== 'Enter') return;
-            e.preventDefault();
-            if (timerState === 'idle') { handleInputBlur(); startTimer(); }
-            else if (timerState === 'paused') { resumeTimer(); }
-        });
-    });
-
-    /* ============================================================
-       17. Event wiring
-       ============================================================ */
-    startBtn.addEventListener('click', toggleTimer);
-    resetBtn.addEventListener('click', resetTimer);
-    muteBtn.addEventListener('click', toggleMute);
-    fsBtn.addEventListener('click', toggleFullscreen);
-    fsExitBtn.addEventListener('click', exitFullscreen);
-    mobileMenuBtn.addEventListener('click', openSidebar);
-    sidebarOverlay.addEventListener('click', closeSidebar);
-    langBtn.addEventListener('click', toggleLangDropdown);
-    sidebarLangBtn.addEventListener('click', toggleSidebarLang);
-
-    for (const btn of presetBtns) {
-        btn.addEventListener('click', () => {
-            setPreset(parseInt(btn.getAttribute('data-minutes'), 10));
-        });
-    }
-
-    document.addEventListener('click', (e) => {
-        if (!langDropdown.classList.contains('show')) return;
-        if (e.target.closest('.lang-dropdown')) return;
-        closeLangDropdown();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && langDropdown.classList.contains('show')) closeLangDropdown();
-    });
-
-    window.addEventListener('beforeunload', (e) => {
-        if (timerState === 'running' || timerState === 'paused') {
-            e.preventDefault();
-            e.returnValue = '';
+            const colors = ['#111111', '#ffffff', '#666666', '#999999', '#e11d48'];
+            const rect = timerDisplayEl.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            for (let i = 0; i < 24; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                const size = 6 + Math.random() * 6;
+                piece.style.width = size + 'px';
+                piece.style.height = size + 'px';
+                piece.style.background = colors[i % colors.length];
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.left = cx + 'px';
+                piece.style.top = cy + 'px';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 120 + Math.random() * 160;
+                piece.style.setProperty('--tx', (Math.cos(angle) * dist) + 'px');
+                piece.style.setProperty('--ty', (Math.sin(angle) * dist) + 'px');
+                piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 2100);
+            }
         }
-    });
 
-    function toggleMute() {
-        isMuted = !isMuted;
-        soundOnIcon.style.display = isMuted ? 'none' : 'block';
-        soundOffIcon.style.display = isMuted ? 'block' : 'none';
-        muteBtn.classList.toggle('muted', isMuted);
-        muteBtn.setAttribute('aria-label', isMuted ? 'Unmute' : 'Mute');
-        muteBtn.setAttribute('title', isMuted ? 'Unmute sound' : 'Mute sound');
-        showToast(isMuted ? 'Sound muted' : 'Sound on');
-    }
+        /* ============================================================
+           10. Mute
+           ============================================================ */
+        function toggleMute() {
+            isMuted = !isMuted;
+            soundOnIcon.style.display = isMuted ? 'none' : 'block';
+            soundOffIcon.style.display = isMuted ? 'block' : 'none';
+            muteBtn.classList.toggle('muted', isMuted);
+            muteBtn.setAttribute('aria-label', isMuted ? 'Unmute' : 'Mute');
+            muteBtn.title = isMuted ? 'Unmute sound' : 'Mute sound';
+            showToast(isMuted ? 'Sound muted' : 'Sound on');
+        }
 
-    /* ============================================================
-       18. Init
-       ============================================================ */
-    function init() {
-        const lang = detectLang();
-        langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
-        document.querySelectorAll('[data-lang]').forEach((a) => {
-            a.classList.toggle('active', a.getAttribute('data-lang') === lang);
+        /* ============================================================
+           11. Fullscreen
+           ============================================================ */
+        function isFullscreen() {
+            return !!(document.fullscreenElement || document.webkitFullscreenElement);
+        }
+
+        function handleFsChange() {
+            const fs = isFullscreen();
+            if (fsEnterIcon) fsEnterIcon.style.display = fs ? 'none' : 'block';
+            if (fsExitIcon)  fsExitIcon.style.display  = fs ? 'block' : 'none';
+            if (fsBtn)       fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen clock' : 'Enter fullscreen clock');
+        }
+
+        function toggleFullscreen() {
+            if (isFullscreen()) {
+                const exit = document.exitFullscreen || document.webkitExitFullscreen;
+                if (exit) {
+                    try { exit.call(document).catch(() => {}); } catch (e) {}
+                }
+                return;
+            }
+            const el = mainContent;
+            const req = el.requestFullscreen || el.webkitRequestFullscreen;
+            if (!req) {
+                showToast('Fullscreen is not supported on this device');
+                return;
+            }
+            try {
+                const p = req.call(el);
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => showToast('Could not enter fullscreen'));
+                }
+            } catch (e) {
+                showToast('Could not enter fullscreen');
+            }
+        }
+
+        document.addEventListener('fullscreenchange', handleFsChange);
+        document.addEventListener('webkitfullscreenchange', handleFsChange);
+
+        /* ============================================================
+           12. Sidebar
+           ============================================================ */
+        function openSidebar() {
+            sidebarOpen = true;
+            mobileSidebar.classList.add('open');
+            sidebarOverlay.classList.add('active');
+            mobileSidebar.removeAttribute('inert');
+            mobileSidebar.setAttribute('aria-hidden', 'false');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            mobileMenuBtn.setAttribute('aria-label', 'Close menu');
+            document.body.classList.add('no-scroll');
+            const first = mobileSidebar.querySelector('.sidebar-item');
+            if (first) first.focus();
+        }
+
+        function closeSidebar() {
+            sidebarOpen = false;
+            mobileSidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+            mobileSidebar.setAttribute('inert', '');
+            mobileSidebar.setAttribute('aria-hidden', 'true');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuBtn.setAttribute('aria-label', 'Open menu');
+            document.body.classList.remove('no-scroll');
+            mobileMenuBtn.focus();
+        }
+
+        function toggleSidebar() {
+            if (sidebarOpen) closeSidebar();
+            else openSidebar();
+        }
+
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        sidebarLangBtn.addEventListener('click', () => {
+            const expanded = sidebarLangBtn.getAttribute('aria-expanded') === 'true';
+            sidebarLangBtn.setAttribute('aria-expanded', String(!expanded));
+            sidebarLangList.classList.toggle('show', !expanded);
         });
 
-        configuredSeconds = 60;
-        sessionMs = 60000;
-        remainingMs = 60000;
-        timerState = 'idle';
-        writeInputsFromConfigured();
-        renderAll();
-        syncFullscreenIcons();
-        document.title = BASE_TITLE;
-        lastTitle = BASE_TITLE;
+        /* ============================================================
+           13. Language dropdown
+           ============================================================ */
+        function openLang() {
+            langOpen = true;
+            langDropdown.classList.add('show');
+            langBtn.setAttribute('aria-expanded', 'true');
+        }
+        function closeLang() {
+            langOpen = false;
+            langDropdown.classList.remove('show');
+            langBtn.setAttribute('aria-expanded', 'false');
+        }
+        function toggleLang() {
+            if (langOpen) closeLang();
+            else openLang();
+        }
 
-        document.querySelectorAll('.btn, .btn-icon, .preset-btn').forEach(attachRipple);
+        document.addEventListener('click', (e) => {
+            if (langOpen && !e.target.closest('.lang-dropdown')) closeLang();
+        });
 
-        setTimeout(() => document.body.classList.add('entrance-done'), 1200);
-    }
+        /* ============================================================
+           14. Presets
+           ============================================================ */
+        presetBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (timerState === 'running' || timerState === 'paused') {
+                    showToast('Pause or reset the timer first');
+                    return;
+                }
+                const m = parseInt(btn.dataset.minutes, 10);
+                writeInputs(m * 60);
+                presetBtns.forEach((b) => {
+                    const isActive = b === btn;
+                    b.classList.toggle('active', isActive);
+                    b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+                resetTimer();
+            });
+        });
 
-    init();
+        /* ============================================================
+           15. Keyboard shortcuts
+           ============================================================ */
+        function isInputFocused() {
+            const a = document.activeElement;
+            if (!a) return false;
+            const tag = a.tagName;
+            return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || a.isContentEditable;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!modalOverlay.classList.contains('hidden')) { hideModal(false); return; }
+                if (langOpen) { closeLang(); return; }
+                if (sidebarOpen) { closeSidebar(); return; }
+                if (isFullscreen()) return;
+            }
+
+            if (e.code === 'Space' && !isInputFocused() && modalOverlay.classList.contains('hidden')) {
+                const a = document.activeElement;
+                const interactive = a && (a.tagName === 'BUTTON' || a.tagName === 'A');
+                if (interactive) return;
+                e.preventDefault();
+                handleStartClick();
+            }
+        });
+
+        /* ============================================================
+           16. Visibility resync
+           ============================================================ */
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) return;
+            if (timerState === 'running') {
+                remainingMs = Math.max(0, endAt - Date.now());
+                if (remainingMs <= 0) finishTimer();
+                else render();
+            }
+        });
+
+        /* ============================================================
+           17. Button wiring
+           ============================================================ */
+        startBtn.addEventListener('click', handleStartClick);
+        resetBtn.addEventListener('click', resetTimer);
+        muteBtn.addEventListener('click', toggleMute);
+        fsBtn.addEventListener('click', toggleFullscreen);
+        fsExitBtn.addEventListener('click', () => {
+            if (isFullscreen()) {
+                const exit = document.exitFullscreen || document.webkitExitFullscreen;
+                if (exit) { try { exit.call(document).catch(() => {}); } catch (e) {} }
+            }
+        });
+        langBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleLang();
+        });
+        mobileMenuBtn.addEventListener('click', toggleSidebar);
+
+        /* ============================================================
+           18. Theme-color fallback for Safari
+           ============================================================ */
+        function updateThemeColor() {
+            const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            let meta = document.querySelector('meta[name="theme-color"]:not([media])');
+            if (!meta) {
+                meta = document.createElement('meta');
+                meta.name = 'theme-color';
+                document.head.appendChild(meta);
+            }
+            meta.content = isDark ? '#0a0a0a' : '#ffffff';
+        }
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mq.addEventListener) mq.addEventListener('change', updateThemeColor);
+        else if (mq.addListener) mq.addListener(updateThemeColor);
+
+        /* ============================================================
+           19. Init
+           ============================================================ */
+        function init() {
+            const lang = detectLang();
+            if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
+            document.querySelectorAll('[data-lang]').forEach((a) => {
+                a.classList.toggle('active', a.getAttribute('data-lang') === lang);
+            });
+
+            writeInputs(60);
+            resetTimer();
+            updateThemeColor();
+
+            setTimeout(() => document.body.classList.add('entrance-done'), 1200);
+        }
+
+        init();
+    })();
     </script>
 </body>
 </html>

@@ -166,7 +166,8 @@ button:active{
 }
 
 a:focus-visible,
-button:focus-visible{
+button:focus-visible,
+summary:focus-visible{
   outline: 2px solid var(--text-strong);
   outline-offset: 2px;
 }
@@ -412,6 +413,88 @@ a:active{
 }
 
 /* ============================================================
+   FAQ ACCORDION (native <details>/<summary>)
+   — text stays dark on hover/focus/click (no blue)
+   ============================================================ */
+.faq-list{
+  margin-bottom: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-item{
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-item summary{
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 16px 44px 16px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.4;
+  transition: color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Remove default marker in all browsers */
+.faq-item summary::-webkit-details-marker{ display: none; }
+.faq-item summary::marker{ content: ""; }
+
+/* Keep text dark on hover / focus / active — no blue */
+.faq-item summary:hover,
+.faq-item summary:focus,
+.faq-item summary:active{
+  color: var(--text-strong);
+}
+
+/* Keyboard focus ring (black outline, not blue) */
+.faq-item summary:focus-visible{
+  outline: 2px solid var(--text-strong);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Custom chevron */
+.faq-item summary::after{
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+
+.faq-item[open] summary::after{
+  transform: translateY(-50%) rotate(225deg);
+}
+
+.faq-answer{
+  padding: 0 0 20px 0;
+}
+
+.faq-answer p{
+  font-size: 15.5px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.faq-answer p:last-child{
+  margin-bottom: 0;
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 .site-footer{
@@ -485,6 +568,8 @@ a:active{
   h2{ font-size: 22px; }
   h3{ font-size: 18px; }
   p, li, .intro-text{ font-size: 15.5px; }
+  .faq-item summary{ font-size: 16.5px; }
+  .faq-answer p{ font-size: 15px; }
 }
 
 @media (max-width: 380px){
@@ -503,6 +588,8 @@ a:active{
   p, li, .intro-text{ font-size: 15px; }
   .terms-container{ padding: 24px 14px 32px 14px; }
   .footer-inner{ gap: 12px; }
+  .faq-item summary{ font-size: 15.5px; padding: 14px 40px 14px 0; }
+  .faq-answer p{ font-size: 14.5px; }
 }
 
 @media (max-width: 320px){
@@ -510,6 +597,7 @@ a:active{
   h2{ font-size: 18px; }
   h3{ font-size: 16px; }
   p, li, .intro-text{ font-size: 14.5px; }
+  .faq-item summary{ font-size: 15px; }
 }
 
 @media (min-width: 1440px){
@@ -585,25 +673,37 @@ title="Google Tag Manager"></iframe></noscript>
 
   <h2>Frequently Asked Questions</h2>
 
-  <h3>Do I need an account to write in?</h3>
-  <p>
-    No. TimerClock does not create an account from this form, and no account is needed to use the timer tools.
-  </p>
+  <div class="faq-list">
 
-  <h3>What helps a bug report?</h3>
-  <p>
-    The tool name, the browser you're using, and whether the screen was locked or the tab was in the background when the issue happened. The more context you can give, the quicker we can reproduce and fix it.
-  </p>
+    <details class="faq-item" open>
+      <summary>Do I need an account to write in?</summary>
+      <div class="faq-answer">
+        <p>No. TimerClock does not create an account from this form, and no account is needed to use the timer tools.</p>
+      </div>
+    </details>
 
-  <h3>Where should I look before writing?</h3>
-  <p>
-    The <a href="/faq">FAQ</a> covers offline use, alarms, and shortcuts. The <a href="/">home page</a> links to every tool, so you may find the answer there.
-  </p>
+    <details class="faq-item">
+      <summary>What helps a bug report?</summary>
+      <div class="faq-answer">
+        <p>The tool name, the browser you're using, and whether the screen was locked or the tab was in the background when the issue happened. The more context you can give, the quicker we can reproduce and fix it.</p>
+      </div>
+    </details>
 
-  <h3>Will a timer keep running while I write?</h3>
-  <p>
-    Only if that tool's tab stays open. This contact page is separate from a running countdown.
-  </p>
+    <details class="faq-item">
+      <summary>Where should I look before writing?</summary>
+      <div class="faq-answer">
+        <p>The <a href="/faq">FAQ</a> covers offline use, alarms, and shortcuts. The <a href="/">home page</a> links to every tool, so you may find the answer there.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Will a timer keep running while I write?</summary>
+      <div class="faq-answer">
+        <p>Only if that tool's tab stays open. This contact page is separate from a running countdown.</p>
+      </div>
+    </details>
+
+  </div>
 
   <h2>Other Pages</h2>
   <ul>

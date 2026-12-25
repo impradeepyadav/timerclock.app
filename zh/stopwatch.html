@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>在线秒表 – Timer Clock</title>
+    <meta name="description" content="正在寻找快速、准确的秒表？使用我们的免费在线工具，在浏览器中测量时间、记录计圈并追踪毫秒。">
+    <meta name="author" content="Timer Clock">
+    <meta name="application-name" content="Timer Clock">
+    <meta name="generator" content="Timer Clock">
+    <link rel="canonical" href="https://timerclock.app/zh/stopwatch">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Timer Clock">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link rel="alternate" hreflang="en"        href="https://timerclock.app/stopwatch">
+    <link rel="alternate" hreflang="hi"        href="https://timerclock.app/hi/stopwatch">
+    <link rel="alternate" hreflang="es"        href="https://timerclock.app/es/stopwatch">
+    <link rel="alternate" hreflang="fr"        href="https://timerclock.app/fr/stopwatch">
+    <link rel="alternate" hreflang="de"        href="https://timerclock.app/de/stopwatch">
+    <link rel="alternate" hreflang="pt"        href="https://timerclock.app/pt/stopwatch">
+    <link rel="alternate" hreflang="ru"        href="https://timerclock.app/ru/stopwatch">
+    <link rel="alternate" hreflang="ja"        href="https://timerclock.app/ja/stopwatch">
+    <link rel="alternate" hreflang="zh-Hans"   href="https://timerclock.app/zh/stopwatch">
+    <link rel="alternate" hreflang="ar"        href="https://timerclock.app/ar/stopwatch">
+    <link rel="alternate" hreflang="x-default" href="https://timerclock.app/stopwatch">
+
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+    <meta property="og:title" content="在线秒表 – Timer Clock">
+    <meta property="og:description" content="使用我们的免费在线秒表，准确测量已用时间、记录计圈并追踪毫秒。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://timerclock.app/zh/stopwatch">
+    <meta property="og:image" content="https://timerclock.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Timer Clock – 免费在线秒表">
+    <meta property="og:site_name" content="Timer Clock">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="hi_IN">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="ar_SA">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@timerclockapp">
+    <meta name="twitter:creator" content="@timerclockapp">
+    <meta name="twitter:title" content="在线秒表 – Timer Clock">
+    <meta name="twitter:description" content="使用我们的免费在线秒表，准确测量已用时间、记录计圈并追踪毫秒。">
+    <meta name="twitter:image" content="https://timerclock.app/og-image.png">
+    <meta name="twitter:image:alt" content="Timer Clock – 免费在线秒表">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link
+        rel="preload"
+        as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Sora:wght@700;800&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'"
+    >
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Sora:wght@700;800&display=swap">
+    </noscript>
+
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-K4L3JFT4');
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://timerclock.app/#organization",
+          "name": "Timer Clock",
+          "url": "https://timerclock.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://timerclock.app/favicon.ico",
+            "width": 32,
+            "height": 32
+          },
+          "sameAs": ["https://twitter.com/timerclockapp"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://timerclock.app/#website",
+          "name": "Timer Clock",
+          "alternateName": "timerclock.app",
+          "url": "https://timerclock.app/",
+          "description": "正在寻找在线计时器或秒表？设置免费倒计时，追踪已用时间，并测量秒、分钟和小时。",
+          "publisher": { "@id": "https://timerclock.app/#organization" },
+          "inLanguage": "zh-Hans"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://timerclock.app/zh/stopwatch#webpage",
+          "url": "https://timerclock.app/zh/stopwatch",
+          "name": "在线秒表 - Timer Clock",
+          "description": "使用我们的免费在线秒表，在浏览器中准确测量已用时间、记录计圈并追踪毫秒。",
+          "isPartOf": { "@id": "https://timerclock.app/#website" },
+          "about": { "@id": "https://timerclock.app/zh/stopwatch#software" },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://timerclock.app/og-image.png"
+          },
+          "publisher": { "@id": "https://timerclock.app/#organization" },
+          "inLanguage": "zh-Hans"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://timerclock.app/zh/stopwatch#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "首页",
+              "item": "https://timerclock.app/zh/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "在线秒表",
+              "item": "https://timerclock.app/zh/stopwatch"
+            }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://timerclock.app/zh/stopwatch#software",
+          "name": "Timer Clock - 在线秒表",
+          "url": "https://timerclock.app/zh/stopwatch",
+          "description": "使用我们的免费在线秒表，在浏览器中准确测量已用时间、记录计圈并追踪毫秒。",
+          "applicationCategory": "UtilitiesApplication",
+          "applicationSubCategory": "Stopwatch",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "featureList": [
+            "毫秒级精度的在线秒表",
+            "无限计圈记录",
+            "最快与最慢计圈高亮",
+            "复制计圈结果",
+            "键盘快捷键（Space、L、R、F）",
+            "全屏秒表模式",
+            "圆形进度显示",
+            "浅色与深色主题",
+            "通过 localStorage 保存状态"
+          ],
+          "provider": { "@id": "https://timerclock.app/#organization" }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #ffffff;
+            --bg-soft: #fafafa;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --text-light: #999999;
+            --border-color: #e5e5e5;
+            --border-hover: #c9c9c9;
+            --btn-bg: #111111;
+            --btn-text: #ffffff;
+            --btn-hover: #333333;
+            --active-bg: #f5f5f5;
+            --active-border: #111111;
+            --ring-bg: #f0f0f0;
+            --ring-progress: #111111;
+            --input-bg: #ffffff;
+            --input-border: #e5e5e5;
+            --card-bg: #ffffff;
+            --danger: #e11d48;
+            --font-display: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 16px 48px rgba(0,0,0,0.14);
+            --glow-accent: rgba(17,17,17,0.10);
+            --orb-color: 17,17,17;
+
+            --dd-bg: rgba(255, 255, 255, 0.55);
+            --dd-border: rgba(0, 0, 0, 0.06);
+            --dd-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+            --dd-hover: rgba(0, 0, 0, 0.06);
+            --dd-active: rgba(0, 0, 0, 0.10);
+
+            --sidebar-bg: rgba(255, 255, 255, 0.55);
+            --sidebar-border: rgba(0, 0, 0, 0.06);
+            --sidebar-shadow: 8px 0 48px rgba(0, 0, 0, 0.16), 2px 0 12px rgba(0, 0, 0, 0.08);
+            --sidebar-hover: rgba(0, 0, 0, 0.06);
+            --sidebar-active: rgba(0, 0, 0, 0.10);
+            --sidebar-overlay-bg: rgba(0, 0, 0, 0.35);
+            --lap-fastest: #16a34a;
+            --lap-slowest: #dc2626;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+                --bg: #0a0a0a;
+                --bg-soft: #131313;
+                --text-main: #ffffff;
+                --text-muted: #a3a3a3;
+                --text-light: #666666;
+                --border-color: #262626;
+                --border-hover: #454545;
+                --btn-bg: #ffffff;
+                --btn-text: #111111;
+                --btn-hover: #e5e5e5;
+                --active-bg: #1f1f1f;
+                --active-border: #ffffff;
+                --ring-bg: #1f1f1f;
+                --ring-progress: #ffffff;
+                --input-bg: #111111;
+                --input-border: #262626;
+                --card-bg: #111111;
+                --danger: #fb7185;
+                --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+                --shadow-md: 0 4px 16px rgba(0,0,0,0.55);
+                --shadow-lg: 0 16px 48px rgba(0,0,0,0.7);
+                --glow-accent: rgba(255,255,255,0.10);
+                --orb-color: 255,255,255;
+
+                --dd-bg: rgba(20, 20, 20, 0.55);
+                --dd-border: rgba(255, 255, 255, 0.08);
+                --dd-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+                --dd-hover: rgba(255, 255, 255, 0.08);
+                --dd-active: rgba(255, 255, 255, 0.14);
+
+                --sidebar-bg: rgba(20, 20, 20, 0.55);
+                --sidebar-border: rgba(255, 255, 255, 0.08);
+                --sidebar-shadow: 8px 0 48px rgba(0, 0, 0, 0.65), 2px 0 12px rgba(0, 0, 0, 0.4);
+                --sidebar-hover: rgba(255, 255, 255, 0.08);
+                --sidebar-active: rgba(255, 255, 255, 0.14);
+                --sidebar-overlay-bg: rgba(0, 0, 0, 0.55);
+                --lap-fastest: #4ade80;
+                --lap-slowest: #f87171;
+            }
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-body);
+        }
+
+        html {
+            height: 100%;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            background: var(--bg);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            background: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            position: relative;
+        }
+
+        body.no-scroll { overflow: hidden; }
+
+        input, textarea, h1, h2, h3, p, a, .how-to-use, .time-text, .status-text,
+        .brand-text, .hero-title, .hero-subtitle, .footer-links a, .step-body p,
+        .faq-body, .lap-time, .lap-total, .lap-number {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        button, a, .btn, .btn-icon, .sidebar-item, .lang-btn,
+        .mobile-menu-btn, .fs-exit-btn, .lap-action-btn { touch-action: manipulation; }
+
+        *:focus:not(:focus-visible) { outline: none; }
+
+        button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+            outline: 2px solid var(--text-main);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 12px;
+            z-index: 10000;
+            background: var(--text-main);
+            color: var(--bg);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+        .skip-link:focus { top: 12px; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+        @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        @keyframes timerBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.01); } }
+        @keyframes haloRotate { to { transform: rotate(360deg); } }
+        @keyframes statusPulse { 0% { transform: scale(0.92); opacity: 0; filter: blur(3px); } 60% { transform: scale(1.03); opacity: 1; filter: blur(0); } 100% { transform: scale(1); opacity: 1; filter: blur(0); } }
+        @keyframes iconWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+        @keyframes toastIn {
+            from { transform: translate(-50%, 24px) scale(0.92); }
+            to   { transform: translate(-50%, 0) scale(1); }
+        }
+        @keyframes orbFloat1 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(70px, 90px) scale(1.15); } 66% { transform: translate(-50px, 40px) scale(0.9); } }
+        @keyframes orbFloat2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-90px, -70px) scale(1.2); } }
+        @keyframes orbFloat3 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(60px, -80px) scale(1.1); } }
+        @keyframes orbFloat4 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-80px, 60px) scale(0.95); } }
+        @keyframes dropdownPop {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.94); }
+            60% { opacity: 1; transform: translateY(2px) scale(1.01); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes sidebarItemIn {
+            from { opacity: 0; transform: translateX(-12px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(var(--orb-color), 0.05);
+            filter: blur(70px);
+            will-change: transform;
+        }
+        .orb-1 { width: 420px; height: 420px; top: -140px; left: -140px; animation: orbFloat1 22s ease-in-out infinite; }
+        .orb-2 { width: 520px; height: 520px; bottom: -180px; right: -180px; animation: orbFloat2 28s ease-in-out infinite; background: rgba(var(--orb-color), 0.04); }
+        .orb-3 { width: 320px; height: 320px; top: 40%; left: 30%; animation: orbFloat3 20s ease-in-out infinite; background: rgba(var(--orb-color), 0.03); }
+        .orb-4 { width: 380px; height: 380px; top: 62%; right: 18%; animation: orbFloat4 24s ease-in-out infinite; background: rgba(var(--orb-color), 0.035); }
+
+        .container {
+            --pad-x: clamp(12px, 4vw, 40px);
+            --pad-top: clamp(14px, 3vh, 32px);
+            background: transparent;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--pad-top) var(--pad-x) clamp(12px, 2.5vh, 24px);
+            gap: clamp(10px, 2vh, 20px);
+            position: relative;
+            z-index: 1;
+        }
+        @supports (padding: max(0px)) {
+            .container {
+                --pad-top: max(clamp(14px, 3vh, 32px), env(safe-area-inset-top));
+                padding-left: max(var(--pad-x), env(safe-area-inset-left));
+                padding-right: max(var(--pad-x), env(safe-area-inset-right));
+                padding-bottom: max(clamp(12px, 2.5vh, 24px), env(safe-area-inset-bottom));
+            }
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--sidebar-overlay-bg);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: min(290px, 86vw);
+            height: 100vh;
+            height: 100dvh;
+            background: var(--sidebar-bg);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            z-index: 2000;
+            transform: translateX(-104%);
+            visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: calc(30px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            box-shadow: var(--sidebar-shadow);
+            border-right: 1px solid var(--sidebar-border);
+            transition: transform 0.45s cubic-bezier(0.34, 1.28, 0.64, 1), visibility 0s linear 0.45s;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-hover) transparent;
+        }
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+
+        .sidebar.open {
+            transform: translateX(0);
+            visibility: visible;
+            transition: transform 0.45s cubic-bezier(0.34, 1.28, 0.64, 1), visibility 0s linear 0s;
+        }
+
+        .sidebar-nav { display: flex; flex-direction: column; }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 13px 16px;
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: left;
+            margin-bottom: 2px;
+            text-decoration: none;
+            transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+            opacity: 1;
+        }
+        .sidebar.open .sidebar-item {
+            animation: sidebarItemIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+        .sidebar.open .sidebar-nav > .sidebar-item:nth-child(1) { animation-delay: 0.06s; }
+        .sidebar.open .sidebar-nav > .sidebar-item:nth-child(2) { animation-delay: 0.10s; }
+        .sidebar.open .sidebar-nav > .sidebar-item:nth-child(3) { animation-delay: 0.14s; }
+        .sidebar.open .sidebar-nav > .sidebar-item:nth-child(4) { animation-delay: 0.18s; }
+        .sidebar.open .sidebar-lang-container .sidebar-item { animation-delay: 0.22s; }
+
+        .sidebar-item:hover {
+            background: var(--sidebar-hover);
+            color: var(--text-main);
+            transform: translateX(3px);
+        }
+        .sidebar-item:active { transform: translateX(1px) scale(0.99); }
+        .sidebar-item svg { width: 20px; height: 20px; fill: currentColor; color: var(--text-muted); flex-shrink: 0; transition: color 0.22s; }
+        .sidebar-item:hover svg { color: var(--text-main); }
+        .sidebar-item .chevron { margin-left: auto; width: 14px !important; height: 14px !important; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        #sidebarLangBtn[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--sidebar-border);
+            margin: 12px 16px;
+            border-radius: 1px;
+        }
+
+        .sidebar-lang-container { display: flex; flex-direction: column; }
+        .sidebar-lang-list {
+            display: none;
+            flex-direction: column;
+            padding-left: 8px;
+            gap: 2px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+        .sidebar-lang-list.show { display: flex; }
+        .sidebar-lang-list a {
+            padding: 10px 14px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: background-color 0.22s, color 0.22s, padding-left 0.22s;
+            animation: sidebarItemIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .sidebar-lang-list a:nth-child(1) { animation-delay: 0.02s; }
+        .sidebar-lang-list a:nth-child(2) { animation-delay: 0.04s; }
+        .sidebar-lang-list a:nth-child(3) { animation-delay: 0.06s; }
+        .sidebar-lang-list a:nth-child(4) { animation-delay: 0.08s; }
+        .sidebar-lang-list a:nth-child(5) { animation-delay: 0.10s; }
+        .sidebar-lang-list a:nth-child(6) { animation-delay: 0.12s; }
+        .sidebar-lang-list a:nth-child(7) { animation-delay: 0.14s; }
+        .sidebar-lang-list a:nth-child(8) { animation-delay: 0.16s; }
+        .sidebar-lang-list a:nth-child(9) { animation-delay: 0.18s; }
+        .sidebar-lang-list a:nth-child(10) { animation-delay: 0.20s; }
+        .sidebar-lang-list a:hover {
+            background: var(--sidebar-hover);
+            color: var(--text-main);
+            padding-left: 18px;
+        }
+        .sidebar-lang-list a.active {
+            background: var(--sidebar-active);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .sidebar-lang-list a.active::after {
+            content: '';
+            display: inline-block;
+            width: 6px; height: 11px;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+            flex-shrink: 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--text-main);
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .mobile-menu-btn:hover { background: var(--active-bg); }
+        .mobile-menu-btn:active { transform: scale(0.94); }
+        .mobile-menu-btn svg { width: 28px; height: 28px; display: block; }
+        .mobile-menu-btn svg path { stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+        .site-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 0 16px;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+            min-width: 0;
+            position: relative;
+            z-index: 20;
+            animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .header-left { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); flex: 0 0 auto; min-width: 0; }
+
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; color: var(--text-main); }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            object-fit: contain;
+            flex-shrink: 0;
+            display: block;
+            background: transparent;
+        }
+
+        .brand-text {
+            font-family: var(--font-display);
+            font-size: clamp(18px, 3vw, 22px);
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            color: var(--text-main);
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .main-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+        .nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            color: var(--text-muted);
+            font-size: clamp(13px, 1.4vw, 15px);
+            font-weight: 500;
+            border-radius: 8px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: color 0.25s, background-color 0.25s;
+        }
+        .nav-item:hover { color: var(--text-main); background: var(--active-bg); }
+        .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .header-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; }
+        .lang-dropdown { position: relative; }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
+            background: transparent;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .lang-btn:hover { background: var(--active-bg); }
+        .lang-btn:active { transform: scale(0.97); }
+        .lang-btn svg.globe-icon { width: 16px; height: 16px; fill: var(--text-muted); }
+        .lang-btn svg.chevron-icon { width: 14px; height: 14px; fill: var(--text-muted); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .lang-btn[aria-expanded="true"] svg.chevron-icon { transform: rotate(180deg); }
+
+        .dropdown-content {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            min-width: 200px;
+            max-width: calc(100vw - 24px);
+            max-height: 380px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            background: var(--dd-bg);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            border-radius: 16px;
+            border: 1px solid var(--dd-border);
+            box-shadow: var(--dd-shadow);
+            z-index: 100;
+            padding: 6px;
+            display: none;
+            transform-origin: top right;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-hover) transparent;
+        }
+        .dropdown-content::-webkit-scrollbar { width: 5px; }
+        .dropdown-content::-webkit-scrollbar-track { background: transparent; }
+        .dropdown-content::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+
+        .dropdown-content.show {
+            display: block;
+            animation: dropdownPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .dropdown-content a {
+            color: var(--text-main);
+            padding: 10px 14px;
+            text-decoration: none;
+            display: block;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.3;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .dropdown-content a:hover {
+            background: var(--dd-hover);
+            transform: translateX(2px);
+        }
+        .dropdown-content a.active {
+            background: var(--dd-active);
+            font-weight: 600;
+        }
+
+        .hero-section {
+            text-align: center;
+            width: 100%;
+            max-width: 820px;
+            margin: 2px 0;
+            padding: 0 12px;
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(22px, 3.2vw, 36px);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 8px;
+            line-height: 1.15;
+            overflow-wrap: anywhere;
+            text-wrap: balance;
+            color: var(--text-main);
+            animation: heroFloat 7s ease-in-out infinite;
+        }
+        .hero-subtitle {
+            font-size: clamp(13px, 1.8vw, 16px);
+            color: var(--text-muted);
+            line-height: 1.55;
+            font-weight: 400;
+            overflow-wrap: anywhere;
+            text-wrap: pretty;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .top-shell {
+            position: relative;
+            width: calc(100% + (var(--pad-x) * 2));
+            max-width: none;
+            margin-left: calc(var(--pad-x) * -1);
+            margin-right: calc(var(--pad-x) * -1);
+            margin-top: calc(var(--pad-top) * -1);
+            flex: 1 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(8px, 1.6vh, 18px);
+            padding: calc(var(--pad-top) + 4px) var(--pad-x) clamp(16px, 2.6vh, 28px);
+        }
+        @supports (padding: max(0px)) {
+            .top-shell {
+                width: calc(100% + max(var(--pad-x), env(safe-area-inset-left)) + max(var(--pad-x), env(safe-area-inset-right)));
+                margin-left: calc(-1 * max(var(--pad-x), env(safe-area-inset-left)));
+                margin-right: calc(-1 * max(var(--pad-x), env(safe-area-inset-right)));
+                margin-top: calc(-1 * max(var(--pad-top), env(safe-area-inset-top)));
+                padding-left: max(var(--pad-x), env(safe-area-inset-left));
+                padding-right: max(var(--pad-x), env(safe-area-inset-right));
+            }
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1000px;
+            flex-grow: 1;
+            flex-shrink: 0;
+            gap: clamp(10px, 2vh, 20px);
+            position: relative;
+        }
+
+        .stopwatch-display {
+            position: relative;
+            width: clamp(180px, min(42vh, 84vw), 400px);
+            height: clamp(180px, min(42vh, 84vw), 400px);
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 2vh 0;
+            flex-shrink: 0;
+            container-type: inline-size;
+            animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        .timer-halo {
+            position: absolute;
+            inset: -22px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                var(--glow-accent) 90deg,
+                transparent 180deg,
+                var(--glow-accent) 270deg,
+                transparent 360deg
+            );
+            filter: blur(14px);
+            animation: haloRotate 10s linear infinite;
+            opacity: 0;
+            z-index: -1;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        body[data-stopwatch-state="running"] .stopwatch-display {
+            animation: timerBreath 4s ease-in-out infinite;
+        }
+        body[data-stopwatch-state="running"] .timer-halo { opacity: 0.7; }
+        body[data-stopwatch-state="paused"] .timer-halo { opacity: 0.2; animation-play-state: paused; }
+
+        .ring-svg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            transform: rotate(-90deg);
+            overflow: visible;
+        }
+        .ring-bg { fill: none; stroke: var(--ring-bg); stroke-width: 10; }
+
+        .ring-progress {
+            fill: none;
+            stroke: var(--ring-progress);
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-dasharray: 816.814;
+            stroke-dashoffset: 816.814;
+            transition: none;
+        }
+        body:not([data-stopwatch-state="running"]) .ring-progress {
+            transition: stroke-dashoffset 0.3s ease;
+        }
+
+        .time-text {
+            font-family: var(--font-mono);
+            font-size: clamp(1.1rem, 10vw, 3.4rem);
+            font-size: clamp(1.1rem, 14cqi, 3.4rem);
+            font-weight: 700;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: "tnum" 1, "lnum" 1;
+            z-index: 10;
+            line-height: 1;
+            margin-bottom: 0.4vh;
+            letter-spacing: -0.04em;
+            white-space: nowrap;
+            max-width: 100%;
+            text-align: center;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        .time-text > span {
+            display: block;
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .status-text {
+            font-family: var(--font-display);
+            font-size: clamp(11px, min(1.7vh, 3.2vw), 14px);
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            z-index: 10;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.3;
+            transition: color 0.35s ease;
+        }
+        .status-text.status-pulse { animation: statusPulse 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* ---------- Fullscreen ---------- */
+        .main-content:fullscreen,
+        .main-content:-webkit-full-screen {
+            width: 100vw; height: 100vh;
+            max-width: 100vw; max-height: 100vh;
+            padding: clamp(14px, 2.5vh, 32px) clamp(12px, 3vw, 40px);
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            justify-content: safe center;
+            align-items: center;
+            gap: clamp(10px, 1.8vh, 22px);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .main-content:fullscreen #fsBtn,
+        .main-content:-webkit-full-screen #fsBtn { display: none !important; }
+
+        .main-content:fullscreen .stopwatch-display,
+        .main-content:-webkit-full-screen .stopwatch-display {
+            width: clamp(220px, min(58vh, 84vw), 520px);
+            height: clamp(220px, min(58vh, 84vw), 520px);
+            margin: 0.5vh 0;
+        }
+
+        .main-content:fullscreen .time-text,
+        .main-content:-webkit-full-screen .time-text {
+            font-size: clamp(1.8rem, 10vw, 4.2rem);
+            font-size: clamp(1.8rem, 14cqi, 4.2rem);
+        }
+        .main-content:fullscreen .status-text,
+        .main-content:-webkit-full-screen .status-text {
+            font-size: clamp(12px, min(2.2vh, 3.4vw), 20px);
+            letter-spacing: 0.5vh;
+        }
+        .main-content:fullscreen .controls > :not(.hidden),
+        .main-content:-webkit-full-screen .controls > :not(.hidden) {
+            display: flex !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+        .main-content:fullscreen .controls > #fsBtn,
+        .main-content:-webkit-full-screen .controls > #fsBtn {
+            display: none !important;
+        }
+        .main-content:fullscreen .lap-section,
+        .main-content:-webkit-full-screen .lap-section {
+            margin-top: 0;
+            padding-top: clamp(12px, 1.5vh, 20px);
+            border-top: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 720px;
+            animation: none;
+        }
+        .main-content:fullscreen .lap-section h2,
+        .main-content:-webkit-full-screen .lap-section h2 {
+            font-size: clamp(15px, 2vh, 18px);
+        }
+
+        .fs-exit-btn {
+            display: none;
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top));
+            right: calc(12px + env(safe-area-inset-right));
+            width: 48px; height: 48px;
+            padding: 0; margin: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: none;
+            color: var(--text-main);
+            cursor: pointer;
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.42;
+            -webkit-tap-highlight-color: transparent;
+            transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .main-content:fullscreen .fs-exit-btn,
+        .main-content:-webkit-full-screen .fs-exit-btn { display: flex; }
+        .fs-exit-btn:hover,
+        .fs-exit-btn:focus-visible { opacity: 1; transform: scale(1.12) rotate(90deg); }
+        .fs-exit-btn:active { opacity: 1; transform: scale(0.9) rotate(90deg); }
+        .fs-exit-btn svg { width: 30px; height: 30px; display: block; fill: currentColor; pointer-events: none; }
+
+        .controls-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2vh;
+            width: 100%;
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(8px, 2vw, 16px);
+            flex-wrap: wrap;
+        }
+        .btn {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: clamp(10px, 1.8vh, 15px) clamp(16px, 4vw, 36px);
+            border-radius: 30px;
+            font-size: clamp(14px, min(2.2vh, 4vw), 17px);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+            min-height: 44px;
+            line-height: 1.2;
+            transition: background-color 0.25s ease, color 0.25s ease,
+                        transform 0.2s ease, box-shadow 0.25s ease;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn:active { transform: translateY(0) scale(0.97); box-shadow: var(--shadow-sm); }
+
+        .btn-start { background: var(--btn-bg); color: var(--btn-text); }
+        .btn-start:hover { background: var(--btn-hover); }
+        .btn-start.is-running { background: #6b7280; color: #ffffff; }
+        .btn-start.is-running:hover { background: #4b5563; }
+
+        .btn-reset {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+        }
+        .btn-reset:hover { background-color: var(--active-bg); border-color: var(--border-hover); }
+        .btn-reset:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn-reset:disabled:hover {
+            background-color: transparent;
+            border-color: var(--border-color);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-icon {
+            position: relative;
+            overflow: hidden;
+            width: clamp(44px, min(6.8vh, 10vw), 54px);
+            height: clamp(44px, min(6.8vh, 10vw), 54px);
+            border-radius: 50%;
+            background-color: transparent;
+            color: var(--text-muted);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid var(--border-color);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-icon:hover {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+            background-color: var(--active-bg);
+            transform: translateY(-2px) scale(1.04);
+        }
+        .btn-icon:active { transform: translateY(0) scale(0.94); }
+        .btn-icon:hover svg.icon { animation: iconWiggle 0.45s ease-in-out; }
+
+        .hint {
+            font-size: clamp(11px, min(1.7vh, 3vw), 13px);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            text-align: center;
+            padding: 0 4px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        .hint kbd {
+            background-color: var(--bg);
+            border: 1.5px solid var(--border-color);
+            border-bottom-width: 3px;
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-family: var(--font-mono);
+            font-size: clamp(10px, min(1.5vh, 2.6vw), 12px);
+            font-weight: 600;
+            color: var(--text-main);
+            transition: transform 0.15s ease;
+        }
+        .hint kbd:hover { transform: translateY(-1px); }
+
+        @media (hover: none) and (pointer: coarse) {
+            .hint-desktop { display: none !important; }
+        }
+
+        svg.icon {
+            width: 20px; height: 20px;
+            min-width: 20px; min-height: 20px;
+            display: block;
+            flex-shrink: 0;
+            fill: currentColor;
+        }
+
+        .hidden { display: none !important; opacity: 0; pointer-events: none; }
+
+        /* ---------- Lap History ---------- */
+        .lap-section {
+            width: 100%;
+            max-width: 720px;
+            text-align: left;
+            margin-top: clamp(24px, 4vh, 40px);
+            padding-top: clamp(24px, 3vh, 36px);
+            border-top: 1px solid var(--border-color);
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+        .lap-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: clamp(12px, 2vh, 18px);
+        }
+        .lap-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(17px, 2.2vw, 20px);
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.3;
+        }
+        .lap-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .lap-action-btn {
+            background: transparent;
+            border: 1.5px solid var(--border-color);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-family: var(--font-body);
+            font-size: clamp(11px, 1.5vw, 13px);
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .lap-action-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+            background: var(--active-bg);
+        }
+        .lap-action-btn:active { transform: scale(0.96); }
+        .lap-action-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+        .lap-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .lap-row {
+            display: grid;
+            grid-template-columns: 44px 1fr 1fr;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: clamp(12px, 1.5vw, 14px);
+            transition: border-color 0.2s ease;
+        }
+        .lap-row.fastest { border-color: var(--lap-fastest); }
+        .lap-row.slowest { border-color: var(--lap-slowest); }
+        .lap-number {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(12px, 1.6vw, 14px);
+            color: var(--text-muted);
+        }
+        .lap-time {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: clamp(12px, 1.7vw, 15px);
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums lining-nums;
+        }
+        .lap-total {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: clamp(12px, 1.7vw, 15px);
+            color: var(--text-muted);
+            text-align: right;
+            font-variant-numeric: tabular-nums lining-nums;
+        }
+        .lap-badge {
+            font-family: var(--font-display);
+            font-size: clamp(9px, 1.2vw, 11px);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 6px;
+            display: inline-block;
+        }
+        .lap-badge.fastest { background: var(--lap-fastest); color: #ffffff; }
+        .lap-badge.slowest { background: var(--lap-slowest); color: #ffffff; }
+        .lap-empty {
+            text-align: center;
+            padding: 24px 16px;
+            color: var(--text-muted);
+            font-size: clamp(13px, 1.6vw, 15px);
+            border: 1px dashed var(--border-color);
+            border-radius: 14px;
+        }
+        .lap-empty kbd {
+            background: var(--bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* ---------- How-To ---------- */
+        .how-to-use {
+            width: 100%;
+            max-width: 820px;
+            text-align: left;
+            margin-top: clamp(24px, 4vh, 40px);
+            padding-top: clamp(24px, 3vh, 36px);
+            border-top: 1px solid var(--border-color);
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+        }
+        .how-to-use h2 {
+            font-family: var(--font-display);
+            font-size: clamp(19px, 2.6vw, 24px);
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: var(--text-main);
+            margin: 0 0 8px;
+            line-height: 1.3;
+            text-wrap: balance;
+        }
+        .how-to-intro {
+            font-size: clamp(13px, 1.6vw, 15px);
+            line-height: 1.65;
+            color: var(--text-muted);
+            margin-bottom: clamp(16px, 2.4vh, 22px);
+        }
+        .how-to-steps { list-style: none; display: flex; flex-direction: column; gap: clamp(10px, 1.6vh, 14px); }
+        .step {
+            display: flex;
+            gap: 14px;
+            padding: clamp(14px, 2vh, 18px) clamp(14px, 2vw, 20px);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            align-items: flex-start;
+            transition: border-color 0.25s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+        }
+        .step:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px) rotateX(0.6deg);
+            box-shadow: var(--shadow-md);
+        }
+        .step-num {
+            flex-shrink: 0;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: var(--text-main);
+            color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .step:hover .step-num { transform: scale(1.15) rotate(-10deg); }
+
+        .step-body { min-width: 0; }
+        .step-body h3 {
+            font-family: var(--font-display);
+            font-size: clamp(14px, 1.9vw, 16px);
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0 0 4px;
+            line-height: 1.35;
+        }
+        .step-body p {
+            font-size: clamp(13px, 1.55vw, 14.5px);
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+        .step-body p strong { color: var(--text-main); font-weight: 600; }
+        .step-body kbd {
+            background: var(--bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        /* ---------- FAQ ---------- */
+        .faq-section {
+            width: 100%;
+            max-width: 820px;
+            text-align: left;
+            margin-top: clamp(24px, 4vh, 40px);
+            padding-top: clamp(24px, 3vh, 36px);
+            border-top: 1px solid var(--border-color);
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+        }
+        .faq-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(19px, 2.6vw, 24px);
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: var(--text-main);
+            margin: 0 0 8px;
+            line-height: 1.3;
+            text-wrap: balance;
+        }
+        .faq-intro {
+            font-size: clamp(13px, 1.6vw, 15px);
+            line-height: 1.65;
+            color: var(--text-muted);
+            margin-bottom: clamp(16px, 2.4vh, 22px);
+        }
+        .faq-list { display: flex; flex-direction: column; gap: clamp(8px, 1.4vh, 12px); }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.25s;
+        }
+        .faq-item[open] { border-color: var(--border-hover); }
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            padding: clamp(14px, 2vh, 17px) clamp(14px, 2vw, 18px);
+            font-family: var(--font-display);
+            font-size: clamp(13.5px, 1.8vw, 15px);
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            touch-action: manipulation;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after {
+            content: '';
+            flex-shrink: 0;
+            width: 8px; height: 8px;
+            border-right: 2px solid var(--text-muted);
+            border-bottom: 2px solid var(--text-muted);
+            transform: rotate(45deg);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-top: -3px;
+        }
+        .faq-item[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+        .faq-body {
+            padding: 0 clamp(14px, 2vw, 18px) clamp(14px, 2vh, 17px);
+            font-size: clamp(12.5px, 1.55vw, 14px);
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+        .faq-body strong { color: var(--text-main); font-weight: 600; }
+        .faq-body kbd {
+            background: var(--bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .site-footer {
+            width: 100%;
+            max-width: 1000px;
+            margin-top: clamp(24px, 4vh, 40px);
+            padding-top: clamp(24px, 3vh, 36px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            animation: fadeIn 0.8s ease 0.55s both;
+        }
+        .footer-links { display: flex; gap: 50px; flex-wrap: wrap; justify-content: center; }
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        .footer-links a:hover { color: var(--text-main); }
+
+        .toast {
+            position: fixed;
+            bottom: calc(24px + env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-main);
+            color: var(--bg);
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2200;
+            max-width: calc(100vw - 40px);
+            text-align: center;
+            transition: opacity 0.3s ease;
+        }
+        .toast.show {
+            opacity: 1;
+            animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @media (max-width: 768px) {
+            .main-nav { display: none; }
+            .header-actions { display: none; }
+            .mobile-menu-btn { display: flex; }
+            .site-header { flex-direction: row; justify-content: space-between; padding-bottom: 12px; }
+            .hero-title { font-size: clamp(20px, 4.6vw, 28px); }
+            .hero-subtitle { font-size: clamp(13px, 3.4vw, 15px); }
+            .footer-links { gap: 30px; }
+            .orb { filter: blur(48px); }
+            .lap-row { grid-template-columns: 36px 1fr 1fr; gap: 8px; padding: 8px 10px; }
+        }
+        @media (max-width: 480px) {
+            .container { --pad-x: 16px; --pad-top: 16px; padding-bottom: 16px; }
+            .controls-wrapper { gap: 1.5vh; }
+            .btn { gap: 7px; }
+            .fs-exit-btn {
+                width: 44px; height: 44px;
+                top: calc(8px + env(safe-area-inset-top));
+                right: calc(8px + env(safe-area-inset-right));
+            }
+            .fs-exit-btn svg { width: 26px; height: 26px; }
+            .brand-text { font-size: 18px; }
+            .hero-title { font-size: clamp(19px, 5vw, 24px); }
+            .hero-subtitle { font-size: clamp(12.5px, 3.6vw, 15px); }
+            .step { padding: 13px 14px; gap: 12px; }
+            .step-num { width: 28px; height: 28px; font-size: 13px; }
+            .footer-links { gap: 20px; }
+            .footer-links a { font-size: 12px; }
+            .lap-section-header { flex-direction: column; align-items: flex-start; }
+        }
+        @media (max-width: 380px) {
+            .btn { padding: 10px 14px; font-size: 13.5px; }
+            .btn-icon { width: 42px; height: 42px; }
+            .controls { gap: 7px; }
+            .hero-title { font-size: 18px; }
+            .hero-subtitle { font-size: 12.5px; }
+            .lap-row { grid-template-columns: 32px 1fr 1fr; gap: 6px; padding: 6px 8px; }
+        }
+        @media (max-width: 360px) {
+            .container { --pad-x: 12px; --pad-top: 12px; }
+            .btn { padding: 9px 12px; font-size: 13px; }
+            .btn-icon { width: 40px; height: 40px; }
+            .controls { gap: 6px; }
+            .brand-text { font-size: 16px; }
+            .hero-title { font-size: 17px; }
+        }
+        @media (max-height: 520px) {
+            .container { --pad-top: 10px; gap: 8px; }
+            .top-shell { gap: 6px; padding-bottom: 12px; }
+            .hero-title { font-size: 17px; margin-bottom: 2px; line-height: 1.25; }
+            .hero-subtitle { font-size: 12px; line-height: 1.35; }
+            .main-content:not(:fullscreen) .stopwatch-display {
+                width: clamp(150px, min(48vh, 56vw), 240px);
+                height: clamp(150px, min(48vh, 56vw), 240px);
+                margin: 0.5vh 0;
+            }
+            .main-content { gap: 8px; }
+            .btn { font-size: 14px; padding: 9px 14px; }
+            .hint { font-size: 11px; }
+        }
+        @media (orientation: landscape) and (max-height: 500px) {
+            .container { --pad-top: 8px; gap: 6px; }
+            .top-shell { gap: 4px; padding-bottom: 8px; }
+            .site-header { padding-bottom: 8px; }
+            .hero-title { font-size: 15px; margin-bottom: 2px; }
+            .hero-subtitle { font-size: 11.5px; line-height: 1.3; }
+            .main-content { gap: 6px; }
+            .main-content:not(:fullscreen) .stopwatch-display {
+                width: clamp(120px, min(50vh, 40vw), 200px);
+                height: clamp(120px, min(50vh, 40vw), 200px);
+                margin: 0;
+            }
+            .btn { padding: 8px 12px; font-size: 13px; }
+            .hint { display: none; }
+            .how-to-use, .site-footer, .faq-section, .lap-section { margin-top: 16px; padding-top: 16px; }
+        }
+        @media (max-height: 400px) {
+            .hero-section { margin: 0; }
+            .hero-title { font-size: 14px; }
+            .hero-subtitle { display: none; }
+            .main-content:not(:fullscreen) .stopwatch-display {
+                width: clamp(100px, min(45vh, 35vw), 160px);
+                height: clamp(100px, min(45vh, 35vw), 160px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                transition-delay: 0s !important;
+                scroll-behavior: auto !important;
+            }
+            .orb, .timer-halo { display: none; }
+            .sidebar-item { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body data-stopwatch-state="idle">
+
+    <a href="#mainContent" class="skip-link">跳至主要内容</a>
+
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4L3JFT4"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+    <aside class="sidebar" id="mobileSidebar" aria-label="移动菜单" aria-hidden="true" inert>
+        <nav class="sidebar-nav">
+            <a href="/zh/" class="sidebar-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                在线计时器
+            </a>
+            <a href="/zh/stopwatch" class="sidebar-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+                秒表
+            </a>
+            <a href="/zh/online-alarm-clock" class="sidebar-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+                在线闹钟
+            </a>
+            <a href="/zh/world-clock" class="sidebar-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+                世界时钟
+            </a>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-lang-container">
+                <button type="button" class="sidebar-item" id="sidebarLangBtn" aria-expanded="false" aria-controls="sidebarLangList">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+                    语言
+                    <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </button>
+                <div class="sidebar-lang-list" id="sidebarLangList">
+                    <a href="/stopwatch" hreflang="en" data-lang="en">English</a>
+                    <a href="/hi/stopwatch" hreflang="hi" data-lang="hi">हिंदी</a>
+                    <a href="/es/stopwatch" hreflang="es" data-lang="es">Español</a>
+                    <a href="/fr/stopwatch" hreflang="fr" data-lang="fr">Français</a>
+                    <a href="/de/stopwatch" hreflang="de" data-lang="de">Deutsch</a>
+                    <a href="/pt/stopwatch" hreflang="pt" data-lang="pt">Português</a>
+                    <a href="/ru/stopwatch" hreflang="ru" data-lang="ru">Русский</a>
+                    <a href="/ja/stopwatch" hreflang="ja" data-lang="ja">日本語</a>
+                    <a href="/zh/stopwatch" hreflang="zh-Hans" data-lang="zh">中文</a>
+                    <a href="/ar/stopwatch" hreflang="ar" data-lang="ar">العربية</a>
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="container" id="pageContainer">
+        <div class="top-shell">
+            <header class="site-header">
+                <div class="header-left">
+                    <a href="/zh/" class="brand" aria-label="timerclock.app — 首页">
+                        <img
+                            src="/favicon.ico"
+                            alt="Timer Clock 标志"
+                            class="brand-logo"
+                            width="32"
+                            height="32"
+                            loading="eager"
+                            decoding="async"
+                            id="brandLogo"
+                        >
+                        <span class="brand-text">timerclock.app</span>
+                    </a>
+                    <nav class="main-nav" aria-label="主导航">
+                        <a href="/zh/" class="nav-item">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                            在线计时器
+                        </a>
+                        <a href="/zh/stopwatch" class="nav-item">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+                            秒表
+                        </a>
+                        <a href="/zh/online-alarm-clock" class="nav-item">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+                            在线闹钟
+                        </a>
+                        <a href="/zh/world-clock" class="nav-item">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+                            世界时钟
+                        </a>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <div class="lang-dropdown">
+                        <button type="button" class="lang-btn" id="langBtn" aria-label="选择语言" aria-expanded="false" aria-controls="langDropdown">
+                            <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+                            <span id="langBtnLabel">中文</span>
+                            <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                        </button>
+                        <div class="dropdown-content" id="langDropdown">
+                            <a href="/stopwatch" hreflang="en" data-lang="en">English</a>
+                            <a href="/hi/stopwatch" hreflang="hi" data-lang="hi">हिंदी</a>
+                            <a href="/es/stopwatch" hreflang="es" data-lang="es">Español</a>
+                            <a href="/fr/stopwatch" hreflang="fr" data-lang="fr">Français</a>
+                            <a href="/de/stopwatch" hreflang="de" data-lang="de">Deutsch</a>
+                            <a href="/pt/stopwatch" hreflang="pt" data-lang="pt">Português</a>
+                            <a href="/ru/stopwatch" hreflang="ru" data-lang="ru">Русский</a>
+                            <a href="/ja/stopwatch" hreflang="ja" data-lang="ja">日本語</a>
+                            <a href="/zh/stopwatch" hreflang="zh-Hans" data-lang="zh">中文</a>
+                            <a href="/ar/stopwatch" hreflang="ar" data-lang="ar">العربية</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileSidebar">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4 9H20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M4 15H14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </header>
+
+            <div class="hero-section">
+                <h1 class="hero-title">在线秒表 — 测量已用时间</h1>
+                <p class="hero-subtitle">准确测量运动、学习和日常活动的已用时间。</p>
+            </div>
+
+            <main class="main-content" id="mainContent" tabindex="-1">
+                <div class="stopwatch-display" id="stopwatchDisplay">
+                    <div class="timer-halo" aria-hidden="true"></div>
+                    <svg class="ring-svg" viewBox="0 0 280 280" aria-hidden="true">
+                        <circle class="ring-bg" cx="140" cy="140" r="130"></circle>
+                        <circle class="ring-progress" id="progressRing" cx="140" cy="140" r="130"></circle>
+                    </svg>
+                    <div class="time-text" id="timeDisplay" aria-live="off" aria-atomic="true" aria-label="秒表显示">
+                        <span id="mainTime">00:00:00.00</span>
+                    </div>
+                    <div class="status-text" id="statusText" aria-live="polite" aria-atomic="true">就绪</div>
+                </div>
+
+                <button type="button" class="fs-exit-btn" id="fsExitBtn" aria-label="退出全屏" title="退出全屏 (Esc)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4z"/>
+                    </svg>
+                </button>
+
+                <div class="controls-wrapper">
+                    <div class="controls">
+                        <button type="button" class="btn btn-start" id="startBtn" aria-label="启动秒表" aria-keyshortcuts="Space">
+                            <svg class="icon" id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                            <svg class="icon" id="pauseIcon" style="display:none;" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            <span id="startBtnText">开始</span>
+                        </button>
+                        <button type="button" class="btn btn-reset" id="lapBtn" aria-label="记录计圈" aria-keyshortcuts="L" disabled>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                            <span>计圈</span>
+                        </button>
+                        <button type="button" class="btn-icon" id="resetBtn" title="重置秒表" aria-label="重置秒表" aria-keyshortcuts="R">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                        </button>
+                        <button type="button" class="btn-icon" id="fsBtn" title="全屏秒表" aria-label="进入全屏秒表" aria-keyshortcuts="F">
+                            <svg class="icon" id="fsEnterIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+                        </button>
+                    </div>
+                    <div class="hint">
+                        <span class="hint-desktop" style="display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <kbd>Space</kbd> 开始/暂停 &nbsp;·&nbsp; <kbd>L</kbd> 计圈 &nbsp;·&nbsp; <kbd>R</kbd> 重置
+                        </span>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <section class="lap-section" id="lapSection" aria-labelledby="lapTitle" hidden>
+            <div class="lap-section-header">
+                <h2 id="lapTitle">计圈记录</h2>
+                <div class="lap-actions">
+                    <button type="button" class="lap-action-btn" id="copyLapsBtn" aria-label="复制计圈结果">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        复制
+                    </button>
+                    <button type="button" class="lap-action-btn" id="clearLapsBtn" aria-label="清除所有计圈">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        清除
+                    </button>
+                </div>
+            </div>
+            <div class="lap-list" id="lapList" role="list" aria-label="已记录的计圈">
+                <div class="lap-empty">尚未记录任何计圈。秒表运行时，按下“计圈”或 <kbd>L</kbd> 键。</div>
+            </div>
+        </section>
+
+        <section class="how-to-use" aria-labelledby="howToTitle">
+            <h2 id="howToTitle">如何使用在线秒表</h2>
+            <p class="how-to-intro">
+                以毫秒级精度测量已用时间，记录无限次计圈，并追踪每一分段。免费、简单，随时可用。
+            </p>
+            <ol class="how-to-steps">
+                <li class="step">
+                    <div class="step-num" aria-hidden="true">1</div>
+                    <div class="step-body">
+                        <h3>启动秒表</h3>
+                        <p>点击<strong>开始</strong>或按 <kbd>Space</kbd>。大号数字以 <strong>HH:MM:SS.CC</strong> 格式显示已用时间。圆形进度环会随时间推进而填充。</p>
+                    </div>
+                </li>
+                <li class="step">
+                    <div class="step-num" aria-hidden="true">2</div>
+                    <div class="step-body">
+                        <h3>暂停与继续</h3>
+                        <p>按 <kbd>Space</kbd> 或点击<strong>暂停</strong>冻结秒表。点击<strong>继续</strong>，从停止处精确恢复 — 不会丢失任何时间。</p>
+                    </div>
+                </li>
+                <li class="step">
+                    <div class="step-num" aria-hidden="true">3</div>
+                    <div class="step-body">
+                        <h3>记录计圈</h3>
+                        <p>秒表运行时，按 <kbd>L</kbd> 或点击<strong>计圈</strong>保存一圈。最新的计圈显示在最上方。最快和最慢的计圈会自动高亮。</p>
+                    </div>
+                </li>
+                <li class="step">
+                    <div class="step-num" aria-hidden="true">4</div>
+                    <div class="step-body">
+                        <h3>复制或清除计圈结果</h3>
+                        <p>使用“计圈记录”区域中的<strong>复制</strong>按钮，将所有计圈时间复制到剪贴板。<strong>清除</strong>会移除计圈，但不会重置秒表。</p>
+                    </div>
+                </li>
+                <li class="step">
+                    <div class="step-num" aria-hidden="true">5</div>
+                    <div class="step-body">
+                        <h3>重置秒表</h3>
+                        <p>按 <kbd>R</kbd> 或点击<strong>重置</strong>按钮，将秒表归零并清除所有计圈。重置前，秒表必须处于暂停或停止状态。</p>
+                    </div>
+                </li>
+                <li class="step">
+                    <div class="step-num" aria-hidden="true">6</div>
+                    <div class="step-body">
+                        <h3>进入全屏</h3>
+                        <p>点击<strong>全屏</strong>图标或按 <kbd>F</kbd> 放大秒表。所有控件（开始/暂停、计圈、重置）和计圈记录保持可见。右上角会出现一个简洁的 <strong>×</strong> — 点击它或按 <kbd>Esc</kbd> 退出。</p>
+                    </div>
+                </li>
+                <li class="step">
+                    <div class="step-num" aria-hidden="true">7</div>
+                    <div class="step-body">
+                        <h3>状态自动保存</h3>
+                        <p>如果刷新页面，秒表会恢复之前的状态，包括已用时间、运行状态和所有已记录的计圈 — 这得益于 <strong>localStorage</strong>。</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="faq-section" aria-labelledby="faqTitle">
+            <h2 id="faqTitle">常见问题</h2>
+            <p class="faq-intro">关于在线秒表最常见问题的快速解答。</p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>这个在线秒表免费吗？</summary>
+                    <div class="faq-body">是的。Timer Clock 完全免费，无需注册、无需下载，也没有广告干扰秒表。</div>
+                </details>
+                <details class="faq-item">
+                    <summary>秒表有多精确？</summary>
+                    <div class="faq-body">秒表使用 <strong>performance.now()</strong> 进行高精度计时，显示到百分之一秒（厘秒）。即使切换标签页或应用，它也能保持准确。</div>
+                </details>
+                <details class="faq-item">
+                    <summary>我可以记录多个计圈吗？</summary>
+                    <div class="faq-body">可以。您可以记录无限次计圈。每圈显示圈数、单圈用时和累计已用时间。最快和最慢的计圈会自动高亮。</div>
+                </details>
+                <details class="faq-item">
+                    <summary>有哪些键盘快捷键？</summary>
+                    <div class="faq-body"><kbd>Space</kbd> 启动、暂停或继续秒表。<kbd>L</kbd> 记录一圈。<kbd>R</kbd> 重置秒表。<kbd>F</kbd> 切换全屏模式。</div>
+                </details>
+                <details class="faq-item">
+                    <summary>秒表在后台会继续运行吗？</summary>
+                    <div class="faq-body">是的。即使切换标签页或最小化浏览器，秒表也会继续运行，已用时间保持准确。</div>
+                </details>
+                <details class="faq-item">
+                    <summary>刷新页面后，秒表状态会保存吗？</summary>
+                    <div class="faq-body">是的。秒表会自动将状态保存到 <strong>localStorage</strong>，并在您返回时恢复 — 包括已用时间、运行状态和所有已记录的计圈。</div>
+                </details>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <nav class="footer-links" aria-label="页脚">
+                <a href="/contact">联系我们</a>
+                <a href="/privacy">隐私政策</a>
+                <a href="/terms">使用条款</a>
+            </nav>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const body = document.body;
+            const timeDisplay = document.getElementById('mainTime');
+            const statusText = document.getElementById('statusText');
+            const startBtn = document.getElementById('startBtn');
+            const startBtnText = document.getElementById('startBtnText');
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const lapBtn = document.getElementById('lapBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const fsBtn = document.getElementById('fsBtn');
+            const fsExitBtn = document.getElementById('fsExitBtn');
+            const progressRing = document.getElementById('progressRing');
+            const lapSection = document.getElementById('lapSection');
+            const lapList = document.getElementById('lapList');
+            const copyLapsBtn = document.getElementById('copyLapsBtn');
+            const clearLapsBtn = document.getElementById('clearLapsBtn');
+            const toast = document.getElementById('toast');
+            const mainContent = document.getElementById('mainContent');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const mobileSidebar = document.getElementById('mobileSidebar');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const langBtn = document.getElementById('langBtn');
+            const langDropdown = document.getElementById('langDropdown');
+            const langBtnLabel = document.getElementById('langBtnLabel');
+            const sidebarLangBtn = document.getElementById('sidebarLangBtn');
+            const sidebarLangList = document.getElementById('sidebarLangList');
+            const brandLogo = document.getElementById('brandLogo');
+
+            const lapSectionHome = { placeholder: null };
+
+            const RING_CIRCUMFERENCE = 2 * Math.PI * 130;
+            const STORAGE_KEY = 'timerclock_stopwatch_state_v3';
+            const TOAST_DURATION = 2400;
+            const MAX_BG_DELTA = 24 * 60 * 60 * 1000;
+
+            let state = {
+                status: 'idle',
+                elapsed: 0,
+                startTime: null,
+                laps: []
+            };
+
+            let animationFrameId = null;
+            let toastTimeout = null;
+            let lastRenderedCentis = -1;
+
+            function formatTime(ms) {
+                if (!Number.isFinite(ms) || ms < 0) ms = 0;
+                const totalCentis = Math.floor(ms / 10);
+                const centis = totalCentis % 100;
+                const totalSeconds = Math.floor(totalCentis / 100);
+                const seconds = totalSeconds % 60;
+                const totalMinutes = Math.floor(totalSeconds / 60);
+                const minutes = totalMinutes % 60;
+                const hours = Math.floor(totalMinutes / 60);
+                return (
+                    String(hours).padStart(2, '0') + ':' +
+                    String(minutes).padStart(2, '0') + ':' +
+                    String(seconds).padStart(2, '0') + '.' +
+                    String(centis).padStart(2, '0')
+                );
+            }
+
+            function showToast(message) {
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toast.textContent = message;
+                toast.classList.remove('show');
+                void toast.offsetWidth;
+                toast.classList.add('show');
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, TOAST_DURATION);
+            }
+
+            function pulseStatus() {
+                statusText.classList.remove('status-pulse');
+                void statusText.offsetWidth;
+                statusText.classList.add('status-pulse');
+            }
+
+            function getElapsedNow() {
+                if (state.status === 'running' && state.startTime !== null) {
+                    return state.elapsed + (performance.now() - state.startTime);
+                }
+                return state.elapsed;
+            }
+
+            function saveState() {
+                try {
+                    const toSave = {
+                        status: state.status,
+                        elapsed: getElapsedNow(),
+                        laps: state.laps,
+                        savedAt: Date.now()
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+                } catch (e) {}
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return false;
+                    const saved = JSON.parse(raw);
+                    if (!saved || typeof saved !== 'object') return false;
+
+                    state.laps = Array.isArray(saved.laps) ? saved.laps.map((l, i) => ({
+                        number: (typeof l.number === 'number' && l.number > 0) ? l.number : i + 1,
+                        lapTime: Number.isFinite(l.lapTime) ? Math.max(0, l.lapTime) : 0,
+                        totalTime: Number.isFinite(l.totalTime) ? Math.max(0, l.totalTime) : 0
+                    })) : [];
+
+                    const savedElapsed = Number.isFinite(saved.elapsed) ? Math.max(0, saved.elapsed) : 0;
+
+                    if (saved.status === 'running') {
+                        const now = Date.now();
+                        const savedAt = Number.isFinite(saved.savedAt) ? saved.savedAt : now;
+                        let delta = now - savedAt;
+                        if (!Number.isFinite(delta) || delta < 0) delta = 0;
+                        if (delta > MAX_BG_DELTA) delta = MAX_BG_DELTA;
+
+                        state.elapsed = savedElapsed + delta;
+                        state.startTime = performance.now();
+                        state.status = 'running';
+                    } else if (saved.status === 'paused') {
+                        state.status = 'paused';
+                        state.elapsed = savedElapsed;
+                        state.startTime = null;
+                    } else {
+                        state.status = 'idle';
+                        state.elapsed = savedElapsed;
+                        state.startTime = null;
+                    }
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function updateTimeDisplay(ms) {
+                const centis = Math.floor(ms / 10);
+                if (centis === lastRenderedCentis) return;
+                lastRenderedCentis = centis;
+                timeDisplay.textContent = formatTime(ms);
+            }
+
+            function updateRing(ms) {
+                const progress = (ms % 60000) / 60000;
+                const offset = RING_CIRCUMFERENCE * (1 - progress);
+                progressRing.style.strokeDasharray = RING_CIRCUMFERENCE;
+                progressRing.style.strokeDashoffset = offset;
+            }
+
+            function updateStatusUI() {
+                const st = state.status;
+                body.setAttribute('data-stopwatch-state', st);
+
+                if (st === 'running') {
+                    statusText.textContent = '运行中';
+                    statusText.style.color = 'var(--text-main)';
+                    startBtnText.textContent = '暂停';
+                    playIcon.style.display = 'none';
+                    pauseIcon.style.display = 'block';
+                    startBtn.classList.add('is-running');
+                    startBtn.setAttribute('aria-label', '暂停秒表');
+                    lapBtn.disabled = false;
+                } else if (st === 'paused') {
+                    statusText.textContent = '已暂停';
+                    statusText.style.color = 'var(--text-muted)';
+                    startBtnText.textContent = '继续';
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    startBtn.classList.remove('is-running');
+                    startBtn.setAttribute('aria-label', '继续秒表');
+                    lapBtn.disabled = true;
+                } else {
+                    statusText.textContent = '就绪';
+                    statusText.style.color = 'var(--text-muted)';
+                    startBtnText.textContent = '开始';
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    startBtn.classList.remove('is-running');
+                    startBtn.setAttribute('aria-label', '启动秒表');
+                    lapBtn.disabled = true;
+                }
+            }
+
+            function renderLaps() {
+                if (state.laps.length === 0) {
+                    lapSection.hidden = true;
+                    lapList.innerHTML = '<div class="lap-empty">尚未记录任何计圈。秒表运行时，按下“计圈”或 <kbd>L</kbd> 键。</div>';
+                    copyLapsBtn.disabled = true;
+                    clearLapsBtn.disabled = true;
+                    return;
+                }
+                lapSection.hidden = false;
+                copyLapsBtn.disabled = false;
+                clearLapsBtn.disabled = false;
+
+                const fastestIdx = new Set();
+                const slowestIdx = new Set();
+                if (state.laps.length >= 2) {
+                    let minT = Infinity, maxT = -Infinity;
+                    for (const lap of state.laps) {
+                        if (lap.lapTime < minT) minT = lap.lapTime;
+                        if (lap.lapTime > maxT) maxT = lap.lapTime;
+                    }
+                    if (minT !== maxT) {
+                        state.laps.forEach((lap, i) => {
+                            if (lap.lapTime === minT) fastestIdx.add(i);
+                            if (lap.lapTime === maxT) slowestIdx.add(i);
+                        });
+                    }
+                }
+
+                const frag = document.createDocumentFragment();
+                for (let i = state.laps.length - 1; i >= 0; i--) {
+                    const lap = state.laps[i];
+                    const row = document.createElement('div');
+                    row.className = 'lap-row';
+                    row.setAttribute('role', 'listitem');
+
+                    const numSpan = document.createElement('span');
+                    numSpan.className = 'lap-number';
+                    numSpan.textContent = '#' + lap.number;
+
+                    const timeSpan = document.createElement('span');
+                    timeSpan.className = 'lap-time';
+                    timeSpan.textContent = formatTime(lap.lapTime);
+
+                    if (fastestIdx.has(i)) {
+                        row.classList.add('fastest');
+                        const badge = document.createElement('span');
+                        badge.className = 'lap-badge fastest';
+                        badge.textContent = '最快';
+                        timeSpan.appendChild(badge);
+                    } else if (slowestIdx.has(i)) {
+                        row.classList.add('slowest');
+                        const badge = document.createElement('span');
+                        badge.className = 'lap-badge slowest';
+                        badge.textContent = '最慢';
+                        timeSpan.appendChild(badge);
+                    }
+
+                    const totalSpan = document.createElement('span');
+                    totalSpan.className = 'lap-total';
+                    totalSpan.textContent = formatTime(lap.totalTime);
+
+                    row.appendChild(numSpan);
+                    row.appendChild(timeSpan);
+                    row.appendChild(totalSpan);
+                    frag.appendChild(row);
+                }
+                lapList.innerHTML = '';
+                lapList.appendChild(frag);
+            }
+
+            function loop() {
+                if (state.status !== 'running') {
+                    animationFrameId = null;
+                    return;
+                }
+                const ms = getElapsedNow();
+                updateTimeDisplay(ms);
+                updateRing(ms);
+                animationFrameId = requestAnimationFrame(loop);
+            }
+
+            function startLoop() {
+                if (animationFrameId === null) {
+                    lastRenderedCentis = -1;
+                    animationFrameId = requestAnimationFrame(loop);
+                }
+            }
+
+            function stopLoop() {
+                if (animationFrameId !== null) {
+                    cancelAnimationFrame(animationFrameId);
+                    animationFrameId = null;
+                }
+            }
+
+            function startStopwatch() {
+                if (state.status === 'running') return;
+                if (state.status === 'paused') {
+                    state.startTime = performance.now();
+                    state.status = 'running';
+                } else {
+                    state.elapsed = 0;
+                    state.startTime = performance.now();
+                    state.status = 'running';
+                }
+                updateStatusUI();
+                startLoop();
+                saveState();
+                pulseStatus();
+            }
+
+            function pauseStopwatch() {
+                if (state.status !== 'running') return;
+                state.elapsed = getElapsedNow();
+                state.startTime = null;
+                state.status = 'paused';
+                stopLoop();
+                lastRenderedCentis = -1;
+                updateStatusUI();
+                updateTimeDisplay(state.elapsed);
+                updateRing(state.elapsed);
+                saveState();
+                pulseStatus();
+            }
+
+            function toggleStartPause() {
+                if (state.status === 'running') pauseStopwatch();
+                else startStopwatch();
+            }
+
+            function resetStopwatch() {
+                if (state.status === 'running') {
+                    showToast('请先暂停秒表，再重置。');
+                    return;
+                }
+                state.status = 'idle';
+                state.elapsed = 0;
+                state.startTime = null;
+                state.laps = [];
+                stopLoop();
+                lastRenderedCentis = -1;
+                updateStatusUI();
+                updateTimeDisplay(0);
+                updateRing(0);
+                renderLaps();
+                saveState();
+                pulseStatus();
+            }
+
+            function recordLap() {
+                if (state.status !== 'running') return;
+                const total = getElapsedNow();
+                const lastTotal = state.laps.length > 0
+                    ? state.laps[state.laps.length - 1].totalTime
+                    : 0;
+                const lapTime = total - lastTotal;
+                state.laps.push({
+                    number: state.laps.length + 1,
+                    lapTime: lapTime,
+                    totalTime: total
+                });
+                renderLaps();
+                saveState();
+                pulseStatus();
+            }
+
+            function clearLaps() {
+                if (state.laps.length === 0) return;
+                state.laps = [];
+                renderLaps();
+                saveState();
+                showToast('所有计圈已清除');
+            }
+
+            async function copyLaps() {
+                if (state.laps.length === 0) {
+                    showToast('没有可复制的计圈');
+                    return;
+                }
+                const lines = state.laps.map(l =>
+                    '第 ' + l.number + ' 圈: ' + formatTime(l.lapTime) +
+                    ' (累计: ' + formatTime(l.totalTime) + ')'
+                );
+                const text = lines.join('\n');
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                    } else {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.setAttribute('readonly', '');
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        const ok = document.execCommand('copy');
+                        ta.remove();
+                        if (!ok) throw new Error('execCommand failed');
+                    }
+                    showToast('计圈时间已复制到剪贴板');
+                } catch (e) {
+                    showToast('复制失败');
+                }
+            }
+
+            function getFullscreenElement() {
+                return document.fullscreenElement ||
+                    document.webkitFullscreenElement ||
+                    document.msFullscreenElement ||
+                    null;
+            }
+
+            function restoreLapSection() {
+                if (lapSectionHome.placeholder && lapSectionHome.placeholder.parentNode) {
+                    lapSectionHome.placeholder.parentNode.insertBefore(
+                        lapSection,
+                        lapSectionHome.placeholder
+                    );
+                    lapSectionHome.placeholder.remove();
+                    lapSectionHome.placeholder = null;
+                }
+            }
+
+            async function enterFullscreen() {
+                const target = mainContent;
+                const req = target.requestFullscreen ||
+                    target.webkitRequestFullscreen ||
+                    target.msRequestFullscreen;
+                if (!req) {
+                    showToast('此设备不支持全屏');
+                    return;
+                }
+                try {
+                    if (!lapSectionHome.placeholder) {
+                        lapSectionHome.placeholder = document.createComment('lap-section-home');
+                        lapSection.parentNode.insertBefore(
+                            lapSectionHome.placeholder,
+                            lapSection
+                        );
+                    }
+                    mainContent.appendChild(lapSection);
+                    await req.call(target);
+                } catch (e) {
+                    restoreLapSection();
+                    showToast('全屏不可用');
+                }
+            }
+
+            function exitFullscreen() {
+                const exit = document.exitFullscreen ||
+                    document.webkitExitFullscreen ||
+                    document.msExitFullscreen;
+                if (exit) {
+                    try {
+                        const p = exit.call(document);
+                        if (p && p.catch) p.catch(() => {});
+                    } catch (e) {}
+                }
+            }
+
+            function toggleFullscreen() {
+                if (getFullscreenElement()) exitFullscreen();
+                else enterFullscreen();
+            }
+
+            function handleFullscreenChange() {
+                const isFs = !!getFullscreenElement();
+                if (!isFs) {
+                    restoreLapSection();
+                }
+                setTimeout(() => {
+                    if (isFs) {
+                        if (fsExitBtn) fsExitBtn.focus();
+                    } else {
+                        if (fsBtn) fsBtn.focus();
+                    }
+                }, 50);
+            }
+
+            function openSidebar() {
+                mobileSidebar.classList.add('open');
+                mobileSidebar.removeAttribute('inert');
+                mobileSidebar.removeAttribute('aria-hidden');
+                sidebarOverlay.classList.add('active');
+                sidebarOverlay.removeAttribute('aria-hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                body.classList.add('no-scroll');
+                setTimeout(() => {
+                    const first = mobileSidebar.querySelector('.sidebar-item');
+                    if (first) first.focus();
+                }, 80);
+            }
+
+            function closeSidebar() {
+                const wasOpen = mobileSidebar.classList.contains('open');
+                mobileSidebar.classList.remove('open');
+                mobileSidebar.setAttribute('inert', '');
+                mobileSidebar.setAttribute('aria-hidden', 'true');
+                sidebarOverlay.classList.remove('active');
+                sidebarOverlay.setAttribute('aria-hidden', 'true');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                body.classList.remove('no-scroll');
+                if (wasOpen) mobileMenuBtn.focus();
+            }
+
+            function openLangDropdown() {
+                langDropdown.classList.add('show');
+                langBtn.setAttribute('aria-expanded', 'true');
+            }
+            function closeLangDropdown() {
+                langDropdown.classList.remove('show');
+                langBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            function updateLanguageLinks() {
+                const path = location.pathname || '/';
+                let suffix = '';
+                if (path.includes('stopwatch')) suffix = 'stopwatch';
+                else if (path.includes('alarm')) suffix = 'online-alarm-clock';
+                else if (path.includes('world-clock')) suffix = 'world-clock';
+
+                document.querySelectorAll('[data-lang]').forEach(a => {
+                    const lang = a.getAttribute('data-lang');
+                    const prefix = lang === 'en' ? '/' : '/' + lang + '/';
+                    a.setAttribute('href', prefix + suffix);
+                });
+            }
+
+            function markActiveLanguage() {
+                const path = location.pathname || '/';
+                let currentLang = 'en';
+                const m = path.match(/^\/(hi|es|fr|de|pt|ru|ja|zh|ar)(?:\/|$)/);
+                if (m) currentLang = m[1];
+
+                const labelMap = {
+                    en: 'English', hi: 'हिंदी', es: 'Español', fr: 'Français',
+                    de: 'Deutsch', pt: 'Português', ru: 'Русский', ja: '日本語',
+                    zh: '中文', ar: 'العربية'
+                };
+                if (langBtnLabel) langBtnLabel.textContent = labelMap[currentLang] || 'English';
+
+                document.querySelectorAll('.dropdown-content a, .sidebar-lang-list a').forEach(a => {
+                    if (a.getAttribute('data-lang') === currentLang) {
+                        a.classList.add('active');
+                    } else {
+                        a.classList.remove('active');
+                    }
+                });
+            }
+
+            function handleKeydown(e) {
+                if (e.repeat) return;
+                const t = e.target;
+
+                if (t && (
+                    t.tagName === 'INPUT' ||
+                    t.tagName === 'TEXTAREA' ||
+                    (t.isContentEditable === true)
+                )) return;
+
+                if (e.code === 'Space') {
+                    if (t && t.closest && t.closest('button, a')) {
+                        return;
+                    }
+                    e.preventDefault();
+                    toggleStartPause();
+                    return;
+                }
+
+                const key = e.key;
+                if (key === 'l' || key === 'L') {
+                    e.preventDefault();
+                    if (state.status === 'running') recordLap();
+                    else showToast('启动秒表以记录计圈。');
+                } else if (key === 'r' || key === 'R') {
+                    e.preventDefault();
+                    resetStopwatch();
+                } else if (key === 'f' || key === 'F') {
+                    e.preventDefault();
+                    toggleFullscreen();
+                } else if (key === 'Escape') {
+                    if (mobileSidebar.classList.contains('open')) {
+                        closeSidebar();
+                    } else if (langDropdown.classList.contains('show')) {
+                        closeLangDropdown();
+                    }
+                }
+            }
+
+            function handleSidebarTrap(e) {
+                if (e.key !== 'Tab') return;
+                if (!mobileSidebar.classList.contains('open')) return;
+                const focusables = mobileSidebar.querySelectorAll(
+                    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                );
+                if (focusables.length === 0) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+
+            startBtn.addEventListener('click', toggleStartPause);
+            lapBtn.addEventListener('click', recordLap);
+            resetBtn.addEventListener('click', resetStopwatch);
+            fsBtn.addEventListener('click', enterFullscreen);
+            fsExitBtn.addEventListener('click', exitFullscreen);
+            copyLapsBtn.addEventListener('click', copyLaps);
+            clearLapsBtn.addEventListener('click', clearLaps);
+
+            mobileMenuBtn.addEventListener('click', () => {
+                if (mobileSidebar.classList.contains('open')) closeSidebar();
+                else openSidebar();
+            });
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            sidebarLangBtn.addEventListener('click', () => {
+                const expanded = sidebarLangBtn.getAttribute('aria-expanded') === 'true';
+                sidebarLangBtn.setAttribute('aria-expanded', String(!expanded));
+                sidebarLangList.classList.toggle('show', !expanded);
+            });
+
+            langBtn.addEventListener('click', () => {
+                const expanded = langBtn.getAttribute('aria-expanded') === 'true';
+                if (expanded) closeLangDropdown();
+                else openLangDropdown();
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!langDropdown.classList.contains('show')) return;
+                if (langBtn.contains(e.target) || langDropdown.contains(e.target)) return;
+                closeLangDropdown();
+            });
+
+            document.addEventListener('keydown', handleKeydown);
+            document.addEventListener('keydown', handleSidebarTrap);
+
+            document.addEventListener('fullscreenchange', handleFullscreenChange);
+            document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+            document.addEventListener('MSFullscreenChange', handleFullscreenChange);
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && state.status === 'running') {
+                    saveState();
+                }
+            });
+            window.addEventListener('pagehide', () => {
+                if (state.status === 'running') saveState();
+            });
+
+            if (brandLogo) {
+                brandLogo.addEventListener('error', () => {
+                    brandLogo.style.visibility = 'hidden';
+                });
+            }
+
+            function init() {
+                updateLanguageLinks();
+                markActiveLanguage();
+
+                const loaded = loadState();
+                if (!loaded) {
+                    state = { status: 'idle', elapsed: 0, startTime: null, laps: [] };
+                }
+
+                updateStatusUI();
+                updateTimeDisplay(state.elapsed);
+                updateRing(state.elapsed);
+                renderLaps();
+
+                if (state.status === 'running') {
+                    startLoop();
+                }
+            }
+
+            init();
+
+        })();
+    </script>
+</body>
+</html>

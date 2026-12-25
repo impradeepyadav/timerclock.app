@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Online Stopwatch – Timer Clock</title>
-    <meta name="description" content="Free online stopwatch with lap timing and millisecond precision. Perfect for workouts, cooking, and timing any activity.">
+    <meta name="description" content="Looking for a fast and accurate stopwatch? Use our free online tool to measure time, record laps and track milliseconds from your browser.">
     <meta name="author" content="Timer Clock">
     <meta name="application-name" content="Timer Clock">
     <meta name="generator" content="Timer Clock">
@@ -285,6 +285,9 @@
             --sidebar-hover: rgba(0, 0, 0, 0.06);
             --sidebar-active: rgba(0, 0, 0, 0.10);
             --sidebar-overlay-bg: rgba(0, 0, 0, 0.35);
+
+            /* Laps list shows exactly 4 rows, then scrolls */
+            --lap-row-h: 34px;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -420,6 +423,7 @@
         }
         @keyframes sidebarItemIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
         @keyframes lapIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 14px) scale(0.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
 
         .bg-orbs {
             position: fixed;
@@ -642,7 +646,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 0 16px;
+            padding: 0 0 12px;
             border-bottom: 1px solid var(--border-color);
             flex-shrink: 0;
             min-width: 0;
@@ -781,16 +785,16 @@
             text-align: center;
             width: 100%;
             max-width: 820px;
-            margin: 2px 0;
+            margin: 0;
             padding: 0 12px;
             animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
         }
         .hero-title {
             font-family: var(--font-display);
-            font-size: clamp(22px, 3.2vw, 36px);
+            font-size: clamp(19px, 2.8vw, 30px);
             font-weight: 800;
             letter-spacing: -0.04em;
-            margin-bottom: 8px;
+            margin-bottom: 5px;
             line-height: 1.15;
             overflow-wrap: anywhere;
             text-wrap: balance;
@@ -798,9 +802,9 @@
             animation: heroFloat 7s ease-in-out infinite;
         }
         .hero-subtitle {
-            font-size: clamp(13px, 1.8vw, 16px);
+            font-size: clamp(12px, 1.6vw, 14.5px);
             color: var(--text-muted);
-            line-height: 1.55;
+            line-height: 1.45;
             font-weight: 400;
             overflow-wrap: anywhere;
             text-wrap: pretty;
@@ -819,8 +823,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: clamp(8px, 1.6vh, 18px);
-            padding: calc(var(--inset-top) + 4px) var(--inset-right) clamp(16px, 2.6vh, 28px) var(--inset-left);
+            gap: clamp(8px, 1.3vh, 12px);
+            padding: calc(var(--inset-top) + 4px) var(--inset-right) clamp(10px, 1.8vh, 18px) var(--inset-left);
         }
 
         .main-content {
@@ -832,26 +836,23 @@
             max-width: 1100px;
             flex-grow: 1;
             flex-shrink: 0;
-            gap: clamp(10px, 2vh, 20px);
+            gap: clamp(6px, 1.2vh, 12px);
             position: relative;
         }
         #mainContent:focus { outline: none; }
 
+        /* ============================================================
+           LAYOUT — ONE COLUMN (big ring on top, laps below)
+           ============================================================ */
         .stopwatch-layout {
             display: grid;
             grid-template-columns: 1fr;
-            gap: clamp(12px, 2vh, 20px);
+            gap: clamp(10px, 1.6vh, 16px);
             width: 100%;
+            max-width: 760px;
+            margin-inline: auto;
             align-items: center;
             justify-items: center;
-        }
-
-        @media (min-width: 900px) {
-            .stopwatch-layout {
-                grid-template-columns: minmax(0, 1fr) 340px;
-                align-items: center;
-                justify-items: stretch;
-            }
         }
 
         .stopwatch-main {
@@ -859,21 +860,22 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: clamp(8px, 1.6vh, 16px);
+            gap: clamp(6px, 1.2vh, 12px);
             width: 100%;
             min-width: 0;
         }
 
+        /* BIGGER ring — visually dominant */
         .timer-display {
             position: relative;
-            width: clamp(180px, min(36vh, 74vw), 350px);
-            height: clamp(180px, min(36vh, 74vw), 350px);
+            width: clamp(190px, min(44vh, 80vw), 380px);
+            height: clamp(190px, min(44vh, 80vw), 380px);
             max-width: 100%;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            margin: 2vh 0;
+            margin: 0.4vh 0;
             flex-shrink: 0;
             container-type: inline-size;
             animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
@@ -935,7 +937,7 @@
 
         .time-text {
             font-family: var(--font-mono);
-            font-size: clamp(1.1rem, 14cqi, 3.4rem);
+            font-size: clamp(1.1rem, 15cqi, 3.6rem);
             font-weight: 700;
             color: var(--text-main);
             font-variant-numeric: tabular-nums lining-nums;
@@ -978,7 +980,8 @@
         body[data-timer-state="running"] .status-text { color: var(--text-main); }
 
         /* ============================================================
-           FULLSCREEN — same big centered ring as the timer page
+           FULLSCREEN — big centered ring, all controls visible,
+           laps list shows 4 rows then scrolls
            ============================================================ */
         .main-content:fullscreen,
         .main-content:-webkit-full-screen {
@@ -986,106 +989,77 @@
             height: 100vh;
             max-width: 100vw;
             max-height: 100vh;
-            padding: clamp(10px, 2vh, 24px) clamp(12px, 3vw, 40px);
+            padding: clamp(10px, 2vh, 22px) clamp(12px, 3vw, 36px);
             background: var(--bg);
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
-            gap: clamp(8px, 1.6vh, 20px);
+            gap: clamp(8px, 1.4vh, 16px);
             overflow-y: auto;
             overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
         }
 
         .main-content:fullscreen .stopwatch-layout,
         .main-content:-webkit-full-screen .stopwatch-layout {
             grid-template-columns: 1fr;
             width: 100%;
-            max-width: 1100px;
+            max-width: 900px;
             margin-block: auto;
             align-items: center;
             justify-items: center;
-            gap: clamp(8px, 1.6vh, 18px);
+            gap: clamp(8px, 1.5vh, 16px);
         }
 
-        /* Desktop fullscreen: side by side with adaptive laps column */
-        @media (min-width: 720px) {
-            .main-content:fullscreen .stopwatch-layout,
-            .main-content:-webkit-full-screen .stopwatch-layout {
-                grid-template-columns: minmax(0, 1fr) clamp(200px, 32vw, 320px);
-                justify-items: stretch;
-            }
-        }
-
-        /* Landscape phones: side by side, compact laps column */
-        @media (orientation: landscape) and (max-height: 500px) {
-            .main-content:fullscreen .stopwatch-layout,
-            .main-content:-webkit-full-screen .stopwatch-layout {
-                grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
-                justify-items: stretch;
-            }
-        }
-
-        /* Ring size — matches timer page fullscreen */
+        /* BIG ring in fullscreen */
         .main-content:fullscreen .timer-display,
         .main-content:-webkit-full-screen .timer-display {
-            width: clamp(200px, min(50vh, 58vw), 480px);
-            height: clamp(200px, min(50vh, 58vw), 480px);
-            margin: 0.5vh auto;
+            width: clamp(230px, min(50vh, 62vw), 520px);
+            height: clamp(230px, min(50vh, 62vw), 520px);
+            margin: 0.4vh auto;
         }
 
         .main-content:fullscreen .time-text,
         .main-content:-webkit-full-screen .time-text {
-            font-size: clamp(1.8rem, 14cqi, 4.2rem);
+            font-size: clamp(2rem, 15cqi, 4.8rem);
         }
 
         .main-content:fullscreen .status-text,
         .main-content:-webkit-full-screen .status-text {
-            font-size: clamp(12px, min(2.2vh, 3.4vw), 20px);
+            font-size: clamp(12px, min(2.2vh, 3.4vw), 18px);
             letter-spacing: 0.5vh;
         }
 
-        .main-content:fullscreen .hint,
-        .main-content:-webkit-full-screen .hint { display: none !important; }
-
+        /* Fullscreen hides the "enter" fullscreen button (exit button takes over) */
         .main-content:fullscreen #fsBtn,
         .main-content:-webkit-full-screen #fsBtn { display: none !important; }
 
-        .main-content:fullscreen .laps-list,
-        .main-content:-webkit-full-screen .laps-list {
-            max-height: clamp(140px, 34vh, 400px);
-        }
-
-        /* Mobile fullscreen: smaller ring so laps + controls fit */
+        /* Mobile fullscreen: ring smaller so controls + laps fit */
         @media (max-width: 899px) {
             .main-content:fullscreen .timer-display,
             .main-content:-webkit-full-screen .timer-display {
-                width: clamp(150px, min(42vh, 56vw), 320px);
-                height: clamp(150px, min(42vh, 56vw), 320px);
+                width: clamp(160px, min(42vh, 76vw), 400px);
+                height: clamp(160px, min(42vh, 76vw), 400px);
             }
 
             .main-content:fullscreen .time-text,
             .main-content:-webkit-full-screen .time-text {
-                font-size: clamp(1.4rem, 14cqi, 2.8rem);
+                font-size: clamp(1.4rem, 15cqi, 3.1rem);
             }
         }
 
-        /* Landscape phone fullscreen: compact everything */
+        /* Landscape phone fullscreen: compact */
         @media (orientation: landscape) and (max-height: 500px) {
             .main-content:fullscreen .timer-display,
             .main-content:-webkit-full-screen .timer-display {
-                width: clamp(110px, min(65vh, 42vw), 220px);
-                height: clamp(110px, min(65vh, 42vw), 220px);
+                width: clamp(110px, min(56vh, 36vw), 230px);
+                height: clamp(110px, min(56vh, 36vw), 230px);
             }
 
             .main-content:fullscreen .time-text,
             .main-content:-webkit-full-screen .time-text {
-                font-size: clamp(1.2rem, 14cqi, 2.2rem);
-            }
-
-            .main-content:fullscreen .laps-list,
-            .main-content:-webkit-full-screen .laps-list {
-                max-height: 55vh;
+                font-size: clamp(1.2rem, 15cqi, 2.2rem);
             }
 
             .main-content:fullscreen .btn,
@@ -1094,6 +1068,9 @@
                 font-size: 13px;
                 min-height: 38px;
             }
+
+            .main-content:fullscreen .hint,
+            .main-content:-webkit-full-screen .hint { display: none !important; }
         }
 
         .fs-exit-btn {
@@ -1129,7 +1106,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2vh;
+            gap: 1.2vh;
             width: 100%;
             animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
         }
@@ -1150,9 +1127,9 @@
             align-items: center;
             justify-content: center;
             gap: 9px;
-            padding: clamp(10px, 1.8vh, 15px) clamp(16px, 4vw, 36px);
+            padding: clamp(8px, 1.5vh, 13px) clamp(16px, 4vw, 32px);
             border-radius: 30px;
-            font-size: clamp(14px, min(2.2vh, 4vw), 17px);
+            font-size: clamp(14px, min(2.1vh, 4vw), 16px);
             font-weight: 600;
             cursor: pointer;
             border: none;
@@ -1198,8 +1175,8 @@
         .btn-icon {
             position: relative;
             overflow: hidden;
-            width: clamp(44px, min(6.8vh, 10vw), 54px);
-            height: clamp(44px, min(6.8vh, 10vw), 54px);
+            width: clamp(44px, min(6.2vh, 10vw), 52px);
+            height: clamp(44px, min(6.2vh, 10vw), 52px);
             border-radius: 50%;
             background-color: transparent;
             color: var(--text-muted);
@@ -1232,7 +1209,7 @@
         }
 
         .hint {
-            font-size: clamp(11px, min(1.7vh, 3vw), 13px);
+            font-size: clamp(11px, min(1.6vh, 3vw), 13px);
             color: var(--text-muted);
             display: flex;
             align-items: center;
@@ -1262,18 +1239,19 @@
             .hint-desktop { display: none !important; }
         }
 
-        /* ---------- Laps ---------- */
+        /* ---------- Laps (below the ring) ---------- */
         .laps-section {
             width: 100%;
-            padding: clamp(14px, 2vh, 18px);
+            padding: 11px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 18px;
+            border-radius: 16px;
             text-align: left;
             animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
             display: flex;
             flex-direction: column;
             min-height: 0;
+            justify-self: stretch;
         }
         body.entrance-done .laps-section { animation: none; }
 
@@ -1282,12 +1260,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             flex-shrink: 0;
         }
         .laps-header h2 {
             font-family: var(--font-display);
-            font-size: clamp(15px, 2vw, 17px);
+            font-size: clamp(14px, 1.9vw, 16.5px);
             font-weight: 800;
             letter-spacing: -0.3px;
             color: var(--text-main);
@@ -1297,11 +1275,11 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 4px 11px;
+            padding: 3px 10px;
             border-radius: 999px;
             background: var(--active-bg);
             color: var(--text-muted);
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 600;
             white-space: nowrap;
         }
@@ -1309,15 +1287,15 @@
         .laps-columns,
         .lap-row {
             display: grid;
-            grid-template-columns: 44px 1fr 1fr;
+            grid-template-columns: 42px 1fr 1fr;
             align-items: center;
             gap: 8px;
         }
         .laps-columns {
-            padding: 0 10px 7px;
+            padding: 0 10px 5px;
             border-bottom: 1px solid var(--border-color);
             color: var(--text-light);
-            font-size: 9.5px;
+            font-size: 9px;
             font-weight: 700;
             letter-spacing: 1.2px;
             text-transform: uppercase;
@@ -1328,11 +1306,13 @@
         .lap-split,
         .lap-total { text-align: right; }
 
+        /* Exactly 4 rows visible, then scroll */
         .laps-list {
             list-style: none;
             overflow-y: auto;
+            overflow-x: hidden;
             overscroll-behavior: contain;
-            max-height: clamp(160px, 28vh, 340px);
+            max-height: calc(var(--lap-row-h) * 4);
             scrollbar-width: thin;
             scrollbar-color: var(--border-hover) transparent;
             margin: 0 -4px;
@@ -1344,11 +1324,13 @@
         .laps-list::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
 
         .lap-row {
-            padding: 9px 10px;
+            height: var(--lap-row-h);
+            padding: 0 10px;
             border-bottom: 1px solid var(--border-color);
             border-radius: 8px;
-            animation: lapIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+            box-sizing: border-box;
         }
+        .lap-row.is-new { animation: lapIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
         .lap-row:last-child { border-bottom: none; }
         .lap-row.fastest { background: rgba(22, 163, 74, 0.08); }
         .lap-row.slowest { background: rgba(225, 29, 72, 0.08); }
@@ -1360,13 +1342,13 @@
         .lap-num {
             color: var(--text-muted);
             font-family: var(--font-mono);
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
         }
         .lap-split,
         .lap-total {
             font-family: var(--font-mono);
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
             color: var(--text-main);
             font-variant-numeric: tabular-nums;
@@ -1375,10 +1357,10 @@
         .lap-total { color: var(--text-muted); }
 
         .laps-empty {
-            padding: 14px 8px 6px;
+            padding: 10px 8px 4px;
             text-align: center;
             color: var(--text-muted);
-            font-size: 12.5px;
+            font-size: 12px;
             line-height: 1.55;
         }
         .laps-empty kbd {
@@ -1392,68 +1374,68 @@
             color: var(--text-main);
         }
 
-        /* ---------- Shared content sections ---------- */
+        /* ---------- Shared content sections (compact) ---------- */
         .how-to-use,
         .use-cases,
         .faq-section {
             width: 100%;
             max-width: 820px;
             text-align: left;
-            margin-top: clamp(24px, 4vh, 40px);
-            padding-top: clamp(24px, 3vh, 36px);
+            margin-top: clamp(12px, 2vh, 22px);
+            padding-top: clamp(10px, 1.6vh, 16px);
             border-top: 1px solid var(--border-color);
             content-visibility: auto;
         }
-        .how-to-use { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; contain-intrinsic-size: 620px; }
-        .use-cases { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both; contain-intrinsic-size: 520px; }
-        .faq-section { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both; contain-intrinsic-size: 520px; }
+        .how-to-use { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; contain-intrinsic-size: 460px; }
+        .use-cases { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both; contain-intrinsic-size: 380px; }
+        .faq-section { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both; contain-intrinsic-size: 380px; }
 
         .how-to-use h2,
         .use-cases h2,
         .faq-section h2 {
             font-family: var(--font-display);
-            font-size: clamp(19px, 2.6vw, 24px);
+            font-size: clamp(17px, 2.3vw, 21px);
             font-weight: 800;
             letter-spacing: -0.4px;
             color: var(--text-main);
-            margin: 0 0 8px;
+            margin: 0 0 5px;
             line-height: 1.3;
             text-wrap: balance;
         }
         .how-to-intro,
         .section-intro,
         .faq-intro {
-            font-size: clamp(13px, 1.6vw, 15px);
-            line-height: 1.65;
+            font-size: clamp(12px, 1.45vw, 14px);
+            line-height: 1.55;
             color: var(--text-muted);
-            margin-bottom: clamp(16px, 2.4vh, 22px);
+            margin-bottom: clamp(8px, 1.4vh, 14px);
         }
 
         .how-to-steps {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: clamp(10px, 1.6vh, 14px);
+            gap: clamp(7px, 1.1vh, 10px);
         }
         .step {
             display: flex;
-            gap: 14px;
-            padding: clamp(14px, 2vh, 18px) clamp(14px, 2vw, 20px);
+            gap: 12px;
+            padding: clamp(9px, 1.4vh, 12px) clamp(11px, 1.5vw, 15px);
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
+            border-radius: 14px;
             align-items: flex-start;
             transition: border-color 0.25s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
         }
         .step:hover {
             border-color: var(--border-hover);
-            transform: translateY(-4px) rotateX(0.6deg);
+            transform: translateY(-3px);
             box-shadow: var(--shadow-md);
         }
         .step-num {
             flex-shrink: 0;
-            width: 32px;
-            height: 32px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             background: var(--text-main);
             color: var(--bg);
@@ -1462,24 +1444,24 @@
             justify-content: center;
             font-family: var(--font-display);
             font-weight: 700;
-            font-size: 15px;
+            font-size: 13px;
             line-height: 1;
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .step:hover .step-num { transform: scale(1.15) rotate(-10deg); }
+        .step:hover .step-num { transform: scale(1.12) rotate(-10deg); }
 
         .step-body { min-width: 0; }
         .step-body h3 {
             font-family: var(--font-display);
-            font-size: clamp(14px, 1.9vw, 16px);
+            font-size: clamp(13px, 1.75vw, 15px);
             font-weight: 700;
             color: var(--text-main);
-            margin: 0 0 4px;
+            margin: 0 0 3px;
             line-height: 1.35;
         }
         .step-body p {
-            font-size: clamp(13px, 1.55vw, 14.5px);
-            line-height: 1.7;
+            font-size: clamp(12px, 1.4vw, 13.5px);
+            line-height: 1.6;
             color: var(--text-muted);
             margin: 0;
             overflow-wrap: anywhere;
@@ -1500,42 +1482,42 @@
 
         .use-case-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 9px;
         }
         .use-case-card {
-            padding: clamp(16px, 2.2vh, 20px);
+            padding: clamp(11px, 1.6vh, 15px);
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
+            border-radius: 14px;
             transition: border-color 0.25s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
         }
         .use-case-card:hover {
             border-color: var(--border-hover);
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             box-shadow: var(--shadow-md);
         }
         .use-case-card h3 {
             font-family: var(--font-display);
-            font-size: clamp(14px, 1.8vw, 15.5px);
+            font-size: clamp(13px, 1.7vw, 14.5px);
             font-weight: 700;
             color: var(--text-main);
-            margin: 0 0 6px;
+            margin: 0 0 4px;
             line-height: 1.35;
         }
         .use-case-card p {
-            font-size: clamp(13px, 1.5vw, 14px);
-            line-height: 1.7;
+            font-size: clamp(12px, 1.4vw, 13px);
+            line-height: 1.6;
             color: var(--text-muted);
             margin: 0;
             overflow-wrap: anywhere;
         }
 
-        .faq-list { display: flex; flex-direction: column; gap: clamp(8px, 1.4vh, 12px); }
+        .faq-list { display: flex; flex-direction: column; gap: clamp(6px, 1vh, 9px); }
         .faq-item {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
+            border-radius: 13px;
             overflow: hidden;
             transition: border-color 0.25s;
         }
@@ -1543,9 +1525,9 @@
         .faq-item summary {
             list-style: none;
             cursor: pointer;
-            padding: clamp(14px, 2vh, 17px) clamp(14px, 2vw, 18px);
+            padding: clamp(10px, 1.5vh, 13px) clamp(11px, 1.5vw, 15px);
             font-family: var(--font-display);
-            font-size: clamp(13.5px, 1.8vw, 15px);
+            font-size: clamp(12.5px, 1.65vw, 14px);
             font-weight: 700;
             color: var(--text-main);
             line-height: 1.4;
@@ -1569,9 +1551,9 @@
         }
         .faq-item[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
         .faq-body {
-            padding: 0 clamp(14px, 2vw, 18px) clamp(14px, 2vh, 17px);
-            font-size: clamp(12.5px, 1.55vw, 14px);
-            line-height: 1.7;
+            padding: 0 clamp(11px, 1.5vw, 15px) clamp(10px, 1.5vh, 13px);
+            font-size: clamp(11.5px, 1.4vw, 13px);
+            line-height: 1.6;
             color: var(--text-muted);
         }
         .faq-body strong { color: var(--text-main); font-weight: 600; }
@@ -1579,8 +1561,8 @@
         .site-footer {
             width: 100%;
             max-width: 1000px;
-            margin-top: clamp(24px, 4vh, 40px);
-            padding-top: clamp(24px, 3vh, 36px);
+            margin-top: clamp(14px, 2.2vh, 26px);
+            padding-top: clamp(12px, 1.8vh, 20px);
             border-top: 1px solid var(--border-color);
             display: flex;
             justify-content: center;
@@ -1621,76 +1603,107 @@
             animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
+        /* ------------------------------------------------------------
+           MOBILE — compact, all buttons fit, 4 laps then scroll
+           ------------------------------------------------------------ */
         @media (max-width: 768px) {
+            :root { --lap-row-h: 32px; }
+
             .main-nav { display: none; }
             .header-actions { display: none; }
             .mobile-menu-btn { display: flex; }
-            .site-header { flex-direction: row; justify-content: space-between; padding-bottom: 12px; }
-            .hero-title { font-size: clamp(20px, 4.6vw, 28px); }
-            .hero-subtitle { font-size: clamp(13px, 3.4vw, 15px); }
-            .footer-links { gap: 30px; }
+            .site-header { flex-direction: row; justify-content: space-between; padding-bottom: 9px; }
+            .hero-title { font-size: clamp(17px, 4.3vw, 24px); margin-bottom: 3px; }
+            .hero-subtitle { font-size: clamp(11.5px, 3vw, 14px); line-height: 1.4; }
+            .footer-links { gap: 24px; }
             .orb { filter: blur(48px); }
             .use-case-grid { grid-template-columns: 1fr; }
+
+            /* Controls — compact, all fit */
+            .controls { gap: 6px; }
+            .btn {
+                padding: 8px 14px;
+                font-size: 14px;
+                gap: 6px;
+                min-height: 40px;
+            }
+            .btn svg.icon { width: 16px; height: 16px; }
+            .btn-icon { width: 40px; height: 40px; }
+            .controls-wrapper { gap: 0.9vh; }
+
+            .laps-section { padding: 10px; }
+
+            /* Compact page height */
+            .main-content { gap: clamp(5px, 1vh, 10px); }
+            .top-shell { gap: clamp(5px, 1vh, 10px); }
+            .hero-section { margin: 0; padding: 0 8px; }
+            .timer-display { margin: 0.3vh 0; }
+            .how-to-use,
+            .use-cases,
+            .faq-section { margin-top: 14px; padding-top: 11px; }
+            .site-footer { margin-top: 14px; padding-top: 11px; }
         }
 
         @media (max-width: 480px) {
-            .container { --pad-x: 16px; --pad-top: 16px; padding-bottom: 16px; }
-            .controls-wrapper { gap: 1.5vh; }
-            .btn { gap: 7px; }
-            .colon { margin-bottom: 1.6vh; }
-            .fs-exit-btn {
-                width: 44px; height: 44px;
-                top: calc(8px + env(safe-area-inset-top));
-                right: calc(8px + env(safe-area-inset-right));
-            }
-            .fs-exit-btn svg { width: 26px; height: 26px; }
-            .brand-text { font-size: 18px; }
-            .hero-title { font-size: clamp(19px, 5vw, 24px); }
-            .hero-subtitle { font-size: clamp(12.5px, 3.6vw, 15px); }
-            .step { padding: 13px 14px; gap: 12px; }
-            .step-num { width: 28px; height: 28px; font-size: 13px; }
-            .footer-links { gap: 20px; }
-            .footer-links a { font-size: 12px; }
-            .laps-columns,
-            .lap-row { grid-template-columns: 40px 1fr 1fr; gap: 6px; }
-            .lap-split,
-            .lap-total { font-size: 12px; }
-            .laps-section { padding: 12px; }
-        }
+            :root { --lap-row-h: 30px; }
 
-        @media (max-width: 380px) {
-            .btn { padding: 10px 14px; font-size: 13.5px; }
-            .btn-icon { width: 42px; height: 42px; }
-            .controls { gap: 7px; }
-            .hero-title { font-size: 18px; }
-            .hero-subtitle { font-size: 12.5px; }
-        }
-
-        @media (max-width: 360px) {
-            .container { --pad-x: 12px; --pad-top: 12px; }
-            .btn { padding: 9px 12px; font-size: 13px; }
-            .btn-icon { width: 40px; height: 40px; }
-            .controls { gap: 6px; }
-            .brand-text { font-size: 16px; }
-            .hero-title { font-size: 17px; }
+            .container { --pad-x: 12px; --pad-top: 12px; padding-bottom: 12px; }
+            .btn { padding: 8px 10px; font-size: 13px; gap: 4px; }
+            .btn svg.icon { width: 14px; height: 14px; }
+            .btn-icon { width: 36px; height: 36px; }
+            .controls { gap: 5px; }
+            .laps-section { padding: 9px; }
+            .hero-title { font-size: 16px; }
+            .hero-subtitle { font-size: 11.5px; }
+            .step { padding: 8px 10px; gap: 9px; }
+            .step-num { width: 23px; height: 23px; font-size: 12px; }
+            .footer-links { gap: 16px; }
+            .footer-links a { font-size: 11px; }
             .laps-columns,
-            .lap-row { grid-template-columns: 36px 1fr 1fr; gap: 4px; }
+            .lap-row { grid-template-columns: 32px 1fr 1fr; gap: 4px; }
             .lap-split,
             .lap-total { font-size: 11px; }
             .lap-num { font-size: 10px; }
         }
 
+        @media (max-width: 380px) {
+            :root { --lap-row-h: 28px; }
+
+            .btn { padding: 7px 8px; font-size: 12px; }
+            .btn-icon { width: 34px; height: 34px; }
+            .controls { gap: 4px; }
+            .brand-text { font-size: 15px; }
+            .hero-title { font-size: 15px; }
+        }
+
+        @media (max-width: 360px) {
+            :root { --lap-row-h: 27px; }
+
+            .container { --pad-x: 8px; --pad-top: 8px; }
+            .btn { padding: 6px 8px; font-size: 11.5px; }
+            .btn-icon { width: 32px; height: 32px; }
+            .controls { gap: 3px; }
+            .laps-columns,
+            .lap-row { grid-template-columns: 28px 1fr 1fr; gap: 3px; }
+            .lap-split,
+            .lap-total { font-size: 10.5px; }
+            .lap-num { font-size: 9.5px; }
+            .brand-text { font-size: 14px; }
+            .hero-title { font-size: 14px; }
+            .hero-subtitle { font-size: 10.5px; }
+        }
+
         @media (max-height: 520px) {
             .container { --pad-top: 10px; gap: 8px; }
-            .top-shell { gap: 6px; padding-bottom: 12px; }
-            .hero-title { font-size: 17px; margin-bottom: 2px; line-height: 1.25; }
-            .hero-subtitle { font-size: 12px; line-height: 1.35; }
+            .top-shell { gap: 6px; padding-bottom: 9px; }
+            .hero-title { font-size: 16px; margin-bottom: 2px; line-height: 1.25; }
+            .hero-subtitle { font-size: 11.5px; line-height: 1.35; }
             .main-content:not(:fullscreen):not(:-webkit-full-screen) .timer-display {
-                width: clamp(150px, min(48vh, 56vw), 240px);
-                height: clamp(150px, min(48vh, 56vw), 240px);
-                margin: 0.5vh 0;
+                width: clamp(140px, min(44vh, 52vw), 230px);
+                height: clamp(140px, min(44vh, 52vw), 230px);
+                margin: 0.3vh 0;
             }
-            .main-content { gap: 8px; }
+            .main-content { gap: 7px; }
             .btn { font-size: 14px; padding: 9px 14px; }
             .hint { font-size: 11px; }
         }
@@ -1699,12 +1712,12 @@
             .container { --pad-top: 8px; gap: 6px; }
             .top-shell { gap: 4px; padding-bottom: 8px; }
             .site-header { padding-bottom: 8px; }
-            .hero-title { font-size: 15px; margin-bottom: 2px; }
-            .hero-subtitle { font-size: 11.5px; line-height: 1.3; }
+            .hero-title { font-size: 14px; margin-bottom: 2px; }
+            .hero-subtitle { font-size: 11px; line-height: 1.3; }
             .main-content { gap: 6px; }
             .main-content:not(:fullscreen):not(:-webkit-full-screen) .timer-display {
-                width: clamp(120px, min(50vh, 40vw), 200px);
-                height: clamp(120px, min(50vh, 40vw), 200px);
+                width: clamp(110px, min(46vh, 36vw), 190px);
+                height: clamp(110px, min(46vh, 36vw), 190px);
                 margin: 0;
             }
             .btn { padding: 8px 12px; font-size: 13px; }
@@ -1712,16 +1725,16 @@
             .how-to-use,
             .use-cases,
             .faq-section,
-            .site-footer { margin-top: 16px; padding-top: 16px; }
+            .site-footer { margin-top: 12px; padding-top: 10px; }
         }
 
         @media (max-height: 400px) {
             .hero-section { margin: 0; }
-            .hero-title { font-size: 14px; }
+            .hero-title { font-size: 13px; }
             .hero-subtitle { display: none; }
             .main-content:not(:fullscreen):not(:-webkit-full-screen) .timer-display {
-                width: clamp(100px, min(45vh, 35vw), 160px);
-                height: clamp(100px, min(45vh, 35vw), 160px);
+                width: clamp(96px, min(42vh, 32vw), 150px);
+                height: clamp(96px, min(42vh, 32vw), 150px);
             }
         }
 
@@ -1858,7 +1871,7 @@
 
             <div class="hero-section">
                 <h1 class="hero-title">Online Stopwatch — Measure Elapsed Time</h1>
-                <p class="hero-subtitle">Free stopwatch with lap timing and millisecond precision. Perfect for workouts, cooking, and timing any activity.</p>
+                <p class="hero-subtitle">Measure elapsed time accurately for sports, study and everyday activities.</p>
             </div>
 
             <main class="main-content" id="mainContent" tabindex="-1">
@@ -2043,37 +2056,44 @@
 
     (function () {
 
+        /* ------------------------------------------------------------
+           ELEMENT REFS
+           ------------------------------------------------------------ */
         const $ = (id) => document.getElementById(id);
 
-        const mainTime = $('mainTime');
-        const progressRing = $('progressRing');
-        const statusText = $('statusText');
-        const startBtn = $('startBtn');
-        const startBtnText = $('startBtnText');
-        const playIcon = $('playIcon');
-        const pauseIcon = $('pauseIcon');
-        const lapBtn = $('lapBtn');
-        const resetBtn = $('resetBtn');
-        const fsBtn = $('fsBtn');
-        const fsExitBtn = $('fsExitBtn');
-        const mainContent = $('mainContent');
+        const mainTime      = $('mainTime');
+        const progressRing  = $('progressRing');
+        const statusText    = $('statusText');
+        const startBtn      = $('startBtn');
+        const startBtnText  = $('startBtnText');
+        const playIcon      = $('playIcon');
+        const pauseIcon     = $('pauseIcon');
+        const lapBtn        = $('lapBtn');
+        const resetBtn      = $('resetBtn');
+        const fsBtn         = $('fsBtn');
+        const fsExitBtn     = $('fsExitBtn');
+        const mainContent   = $('mainContent');
 
-        const lapsList = $('lapsList');
+        const lapsList  = $('lapsList');
         const lapsEmpty = $('lapsEmpty');
-        const lapCount = $('lapCount');
+        const lapCount  = $('lapCount');
 
-        const sidebar = $('mobileSidebar');
+        const sidebar        = $('mobileSidebar');
         const sidebarOverlay = $('sidebarOverlay');
-        const mobileMenuBtn = $('mobileMenuBtn');
+        const mobileMenuBtn  = $('mobileMenuBtn');
         const sidebarLangBtn = $('sidebarLangBtn');
-        const sidebarLangList = $('sidebarLangList');
+        const sidebarLangList= $('sidebarLangList');
 
-        const langBtn = $('langBtn');
+        const langBtn      = $('langBtn');
         const langDropdown = $('langDropdown');
+        const toast        = $('toast');
 
-        const CIRC = 2 * Math.PI * 130;
+        const CIRC = 2 * Math.PI * 130;          /* r = 130 */
         const BASE_TITLE = 'Online Stopwatch – Timer Clock';
 
+        /* ------------------------------------------------------------
+           STATE
+           ------------------------------------------------------------ */
         const state = {
             running: false,
             elapsed: 0,
@@ -2083,6 +2103,11 @@
             lastTitleKey: -1
         };
 
+        let sidebarOpen = false;
+
+        /* ------------------------------------------------------------
+           HELPERS
+           ------------------------------------------------------------ */
         const pad2 = (n) => String(n).padStart(2, '0');
         const pad3 = (n) => String(n).padStart(3, '0');
 
@@ -2103,7 +2128,7 @@
             if (statusText.textContent === text) return;
             statusText.textContent = text;
             statusText.classList.remove('status-pulse');
-            void statusText.offsetWidth;
+            void statusText.offsetWidth;         /* restart animation */
             statusText.classList.add('status-pulse');
         }
 
@@ -2121,12 +2146,26 @@
             }
         }
 
+        let toastTimer = 0;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toast.classList.remove('show');
+            }, 1600);
+        }
+
+        /* ------------------------------------------------------------
+           TIMER ENGINE
+           ------------------------------------------------------------ */
         function tick() {
             if (!state.running) return;
 
             const ms = performance.now() - state.startTs;
             renderTime(ms);
 
+            /* document.title sirf 100ms me ek baar update — perf friendly */
             const titleKey = Math.floor(ms / 100);
             if (titleKey !== state.lastTitleKey) {
                 state.lastTitleKey = titleKey;
@@ -2166,6 +2205,7 @@
             state.elapsed = performance.now() - state.startTs;
             state.running = false;
             cancelAnimationFrame(state.rafId);
+            state.rafId = 0;
 
             document.body.dataset.timerState = 'paused';
             startBtn.classList.remove('is-running');
@@ -2194,6 +2234,7 @@
             state.laps = [];
             state.lastTitleKey = -1;
             cancelAnimationFrame(state.rafId);
+            state.rafId = 0;
 
             document.body.dataset.timerState = 'idle';
 
@@ -2209,259 +2250,316 @@
 
             renderTime(0);
             updateTitle(0);
-            renderLaps();
+            renderLaps(-1);
         }
 
-        function recordLap() {
+        /* ------------------------------------------------------------
+           LAPS
+           ------------------------------------------------------------ */
+        function addLap() {
             if (!state.running) return;
 
             const total = performance.now() - state.startTs;
-            const previousTotal = state.laps.length
+            const prevTotal = state.laps.length
                 ? state.laps[state.laps.length - 1].total
                 : 0;
-
-            const split = Math.max(0, total - previousTotal);
+            const split = total - prevTotal;
 
             state.laps.push({
-                number: state.laps.length + 1,
+                n: state.laps.length + 1,
                 split: split,
                 total: total
             });
 
-            renderLaps();
+            renderLaps(state.laps.length - 1);
         }
 
-        function renderLaps() {
-            const count = state.laps.length;
-            lapCount.textContent = count + (count === 1 ? ' lap' : ' laps');
+        function renderLaps(newIndex) {
+            const laps = state.laps;
 
-            if (count === 0) {
-                lapsEmpty.style.display = 'block';
+            lapCount.textContent = laps.length + (laps.length === 1 ? ' lap' : ' laps');
+
+            if (laps.length === 0) {
+                lapsEmpty.hidden = false;
                 lapsList.hidden = true;
-                lapsList.replaceChildren();
+                lapsList.innerHTML = '';
                 return;
             }
 
-            lapsEmpty.style.display = 'none';
+            lapsEmpty.hidden = true;
             lapsList.hidden = false;
 
-            let min = Infinity;
-            let max = -Infinity;
-            for (let i = 0; i < count; i++) {
-                const s = state.laps[i].split;
-                if (s < min) min = s;
-                if (s > max) max = s;
+            /* Determine fastest / slowest only when there are 2+ laps with
+               at least two different split values. */
+            let minSplit = Infinity;
+            let maxSplit = -Infinity;
+            if (laps.length >= 2) {
+                for (let i = 0; i < laps.length; i++) {
+                    if (laps[i].split < minSplit) minSplit = laps[i].split;
+                    if (laps[i].split > maxSplit) maxSplit = laps[i].split;
+                }
             }
-            const hasRange = count > 1 && min !== max;
+            const distinct = laps.length >= 2 && maxSplit > minSplit;
 
-            const fragment = document.createDocumentFragment();
+            let fastestMarked = false;
+            let slowestMarked = false;
 
-            state.laps.forEach(function (lap) {
-                const row = document.createElement('li');
-                row.className = 'lap-row';
+            const frag = document.createDocumentFragment();
 
-                if (hasRange && lap.split === min) row.classList.add('fastest');
-                if (hasRange && lap.split === max) row.classList.add('slowest');
+            for (let i = 0; i < laps.length; i++) {
+                const l = laps[i];
+                const li = document.createElement('li');
+                li.className = 'lap-row';
 
-                const number = document.createElement('span');
-                number.className = 'lap-num';
-                number.textContent = '#' + lap.number;
+                if (i === newIndex) li.classList.add('is-new');
+
+                if (distinct) {
+                    if (!fastestMarked && l.split === minSplit) {
+                        li.classList.add('fastest');
+                        fastestMarked = true;
+                    } else if (!slowestMarked && l.split === maxSplit) {
+                        li.classList.add('slowest');
+                        slowestMarked = true;
+                    }
+                }
+
+                const num = document.createElement('span');
+                num.className = 'lap-num';
+                num.textContent = '#' + l.n;
 
                 const split = document.createElement('span');
                 split.className = 'lap-split';
-                split.textContent = formatTime(lap.split);
+                split.textContent = formatTime(l.split);
 
-                const total = document.createElement('span');
-                total.className = 'lap-total';
-                total.textContent = formatTime(lap.total);
+                const totalEl = document.createElement('span');
+                totalEl.className = 'lap-total';
+                totalEl.textContent = formatTime(l.total);
 
-                row.appendChild(number);
-                row.appendChild(split);
-                row.appendChild(total);
-                fragment.appendChild(row);
-            });
-
-            lapsList.replaceChildren(fragment);
-            lapsList.scrollTop = lapsList.scrollHeight;
-        }
-
-        /* ---------- Fullscreen ---------- */
-        function getFullscreenElement() {
-            return document.fullscreenElement || document.webkitFullscreenElement || null;
-        }
-
-        function updateFullscreenUi() {
-            const active = !!getFullscreenElement();
-            fsBtn.setAttribute('aria-label', active ? 'Exit fullscreen stopwatch' : 'Enter fullscreen stopwatch');
-        }
-
-        function toggleFullscreen() {
-            if (getFullscreenElement()) {
-                const exit = document.exitFullscreen || document.webkitExitFullscreen;
-                if (exit) {
-                    const p = exit.call(document);
-                    if (p && p.catch) p.catch(function () {});
-                }
-                return;
+                li.appendChild(num);
+                li.appendChild(split);
+                li.appendChild(totalEl);
+                frag.appendChild(li);
             }
 
-            const request = mainContent.requestFullscreen || mainContent.webkitRequestFullscreen;
-            if (request) {
-                const p = request.call(mainContent);
-                if (p && p.catch) p.catch(function () {});
+            lapsList.innerHTML = '';
+            lapsList.appendChild(frag);
+
+            /* Show newest lap: scroll list to bottom */
+            if (newIndex >= 0) {
+                lapsList.scrollTop = lapsList.scrollHeight;
+            }
+        }
+
+        /* ------------------------------------------------------------
+           FULLSCREEN
+           ------------------------------------------------------------ */
+        function isFullscreen() {
+            return !!(document.fullscreenElement || document.webkitFullscreenElement);
+        }
+
+        function enterFullscreen() {
+            const el = mainContent;
+            try {
+                if (el.requestFullscreen) {
+                    const p = el.requestFullscreen();
+                    if (p && p.catch) p.catch(function () {});
+                } else if (el.webkitRequestFullscreen) {
+                    el.webkitRequestFullscreen();
+                } else {
+                    showToast('Fullscreen is not supported in this browser');
+                }
+            } catch (err) {
+                showToast('Fullscreen is not supported in this browser');
             }
         }
 
         function exitFullscreen() {
-            if (!getFullscreenElement()) return;
-            const exit = document.exitFullscreen || document.webkitExitFullscreen;
-            if (exit) {
-                const p = exit.call(document);
-                if (p && p.catch) p.catch(function () {});
-            }
+            try {
+                if (document.exitFullscreen) {
+                    const p = document.exitFullscreen();
+                    if (p && p.catch) p.catch(function () {});
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+            } catch (err) { /* ignore */ }
         }
 
-        /* ---------- Sidebar ---------- */
+        ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (evt) {
+            document.addEventListener(evt, function () {
+                const fs = isFullscreen();
+                fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen' : 'Enter fullscreen stopwatch');
+            });
+        });
+
+        /* ------------------------------------------------------------
+           SIDEBAR
+           ------------------------------------------------------------ */
         function openSidebar() {
+            if (sidebarOpen) return;
+            sidebarOpen = true;
             sidebar.classList.add('open');
             sidebarOverlay.classList.add('active');
-
-            sidebar.inert = false;
             sidebar.removeAttribute('inert');
             sidebar.setAttribute('aria-hidden', 'false');
-
+            sidebarOverlay.setAttribute('aria-hidden', 'false');
             mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            mobileMenuBtn.setAttribute('aria-label', 'Close menu');
             document.body.classList.add('no-scroll');
-
-            window.setTimeout(function () {
-                const first = sidebar.querySelector('a, button');
-                if (first) first.focus({ preventScroll: true });
-            }, 120);
         }
 
-        function closeSidebar(returnFocus) {
+        function closeSidebar() {
+            if (!sidebarOpen) return;
+            sidebarOpen = false;
             sidebar.classList.remove('open');
             sidebarOverlay.classList.remove('active');
-
-            sidebar.inert = true;
             sidebar.setAttribute('inert', '');
             sidebar.setAttribute('aria-hidden', 'true');
-
+            sidebarOverlay.setAttribute('aria-hidden', 'true');
             mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuBtn.setAttribute('aria-label', 'Open menu');
             document.body.classList.remove('no-scroll');
-
-            if (returnFocus !== false) {
-                mobileMenuBtn.focus({ preventScroll: true });
-            }
+            closeSidebarLang();
         }
 
-        /* ---------- Language dropdown ---------- */
-        function closeLangDropdown(returnFocus) {
-            if (!langDropdown.classList.contains('show')) return;
+        function closeSidebarLang() {
+            sidebarLangList.classList.remove('show');
+            sidebarLangBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        /* ------------------------------------------------------------
+           LANGUAGE DROPDOWN
+           ------------------------------------------------------------ */
+        function closeLangDropdown() {
             langDropdown.classList.remove('show');
             langBtn.setAttribute('aria-expanded', 'false');
-            if (returnFocus) langBtn.focus({ preventScroll: true });
         }
 
-        /* ---------- Events ---------- */
+        /* ------------------------------------------------------------
+           EVENT LISTENERS — CONTROLS
+           ------------------------------------------------------------ */
         startBtn.addEventListener('click', toggle);
-        lapBtn.addEventListener('click', recordLap);
-        resetBtn.addEventListener('click', reset);
-        fsBtn.addEventListener('click', toggleFullscreen);
+        lapBtn.addEventListener('click', addLap);
+        resetBtn.addEventListener('click', function () {
+            reset();
+        });
+        fsBtn.addEventListener('click', enterFullscreen);
         fsExitBtn.addEventListener('click', exitFullscreen);
 
-        document.addEventListener('fullscreenchange', updateFullscreenUi);
-        document.addEventListener('webkitfullscreenchange', updateFullscreenUi);
-
+        /* ------------------------------------------------------------
+           EVENT LISTENERS — SIDEBAR
+           ------------------------------------------------------------ */
         mobileMenuBtn.addEventListener('click', function () {
-            if (sidebar.classList.contains('open')) closeSidebar();
+            if (sidebarOpen) closeSidebar();
             else openSidebar();
         });
 
-        sidebarOverlay.addEventListener('click', function () { closeSidebar(); });
+        sidebarOverlay.addEventListener('click', closeSidebar);
 
-        sidebarLangBtn.addEventListener('click', function (event) {
-            event.stopPropagation();
-            const open = sidebarLangList.classList.toggle('show');
-            sidebarLangBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        sidebar.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+                closeSidebar();
+            });
         });
 
-        langBtn.addEventListener('click', function (event) {
-            event.stopPropagation();
+        sidebarLangBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const show = sidebarLangList.classList.toggle('show');
+            sidebarLangBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
+
+        /* ------------------------------------------------------------
+           EVENT LISTENERS — LANGUAGE DROPDOWN
+           ------------------------------------------------------------ */
+        langBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
             const open = langDropdown.classList.toggle('show');
             langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
 
-        document.addEventListener('click', function (event) {
-            const target = event.target;
-            if (target instanceof Element && target.closest('.lang-dropdown')) return;
-            closeLangDropdown();
+        document.addEventListener('click', function (e) {
+            if (!langDropdown.contains(e.target) && !langBtn.contains(e.target)) {
+                closeLangDropdown();
+            }
         });
 
-        document.addEventListener('keydown', function (event) {
-            if (event.defaultPrevented) return;
+        /* ------------------------------------------------------------
+           KEYBOARD SHORTCUTS
+           ------------------------------------------------------------ */
+        document.addEventListener('keydown', function (e) {
+            if (e.defaultPrevented) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-            if (event.key === 'Escape') {
-                if (sidebar.classList.contains('open')) {
-                    event.preventDefault();
+            const t = e.target;
+            const tag = (t && t.tagName) ? t.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) return;
+
+            const key = e.key;
+
+            if (key === 'Escape') {
+                if (sidebarOpen) {
+                    e.preventDefault();
                     closeSidebar();
                     return;
                 }
                 if (langDropdown.classList.contains('show')) {
-                    event.preventDefault();
-                    closeLangDropdown(true);
+                    e.preventDefault();
+                    closeLangDropdown();
                     return;
                 }
-            }
-
-            if (event.altKey || event.ctrlKey || event.metaKey) return;
-            if (sidebar.classList.contains('open')) return;
-
-            const target = event.target;
-            if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) {
+                /* If in fullscreen, the browser handles Esc natively */
                 return;
             }
 
-            if (event.code === 'Space' || event.key === ' ') {
-                if (target && target.closest && target.closest('button, a, summary')) {
-                    return;
-                }
-                event.preventDefault();
+            /* Sidebar / dropdown open: don't hijack other keys except Esc */
+            if (sidebarOpen) return;
+
+            if (key === ' ' || key === 'Spacebar' || e.code === 'Space') {
+                e.preventDefault();          /* stops page scroll + button click */
+                if (e.repeat) return;
                 toggle();
                 return;
             }
 
-            if (event.key === 'l' || event.key === 'L') {
-                event.preventDefault();
-                recordLap();
+            const lower = typeof key === 'string' ? key.toLowerCase() : '';
+
+            if (lower === 'l') {
+                if (!e.repeat) {
+                    e.preventDefault();
+                    addLap();
+                }
                 return;
             }
 
-            if (event.key === 'r' || event.key === 'R') {
-                event.preventDefault();
-                reset();
+            if (lower === 'r') {
+                if (!e.repeat) {
+                    e.preventDefault();
+                    reset();
+                }
+                return;
             }
         });
 
-        document.addEventListener('visibilitychange', function () {
-            if (!document.hidden && state.running) {
-                renderTime(performance.now() - state.startTs);
-            }
-        });
-
-        /* ---------- Init ---------- */
-        if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
-            fsBtn.style.display = 'none';
+        /* ------------------------------------------------------------
+           ENTRANCE ANIMATION CLEANUP
+           ------------------------------------------------------------ */
+        function scheduleEntranceDone() {
+            setTimeout(function () {
+                document.body.classList.add('entrance-done');
+            }, 1300);
         }
 
-        renderTime(0);
-        renderLaps();
-        updateFullscreenUi();
-        updateTitle(0);
+        if (document.readyState === 'complete') {
+            scheduleEntranceDone();
+        } else {
+            window.addEventListener('load', scheduleEntranceDone);
+        }
 
-        window.setTimeout(function () {
-            document.body.classList.add('entrance-done');
-        }, 1300);
+        /* ------------------------------------------------------------
+           INIT
+           ------------------------------------------------------------ */
+        renderTime(0);
+        renderLaps(-1);
+        updateTitle(0);
 
     })();
     </script>

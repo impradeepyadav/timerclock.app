@@ -781,10 +781,11 @@
             position: relative;
         }
 
+        /* Larger ring on mobile */
         .stopwatch-display {
             position: relative;
-            width: clamp(180px, min(36vh, 74vw), 350px);
-            height: clamp(180px, min(36vh, 74vw), 350px);
+            width: clamp(180px, min(42vh, 84vw), 400px);
+            height: clamp(180px, min(42vh, 84vw), 400px);
             max-width: 100%;
             display: flex;
             flex-direction: column;
@@ -836,20 +837,17 @@
             stroke: var(--ring-progress);
             stroke-width: 10;
             stroke-linecap: round;
-            /* Initial state: empty ring (fix #4) */
             stroke-dasharray: 816.814;
             stroke-dashoffset: 816.814;
             transition: none;
         }
-        /* Smooth transition only when not running (fix #12) */
         body:not([data-stopwatch-state="running"]) .ring-progress {
             transition: stroke-dashoffset 0.3s ease;
         }
 
         .time-text {
             font-family: var(--font-mono);
-            /* Fallback for browsers without container queries (fix #14) */
-            font-size: clamp(1.1rem, 14vw, 3.4rem);
+            font-size: clamp(1.1rem, 10vw, 3.4rem);
             font-size: clamp(1.1rem, 14cqi, 3.4rem);
             font-weight: 700;
             color: var(--text-main);
@@ -909,15 +907,18 @@
         }
         .main-content:fullscreen #fsBtn,
         .main-content:-webkit-full-screen #fsBtn { display: none !important; }
+
+        /* Much larger ring in fullscreen (mobile + desktop) */
         .main-content:fullscreen .stopwatch-display,
         .main-content:-webkit-full-screen .stopwatch-display {
-            width: clamp(200px, min(50vh, 58vw), 480px);
-            height: clamp(200px, min(50vh, 58vw), 480px);
+            width: clamp(220px, min(58vh, 84vw), 520px);
+            height: clamp(220px, min(58vh, 84vw), 520px);
             margin: 0.5vh 0;
         }
+
         .main-content:fullscreen .time-text,
         .main-content:-webkit-full-screen .time-text {
-            font-size: clamp(1.8rem, 14vw, 4.2rem);
+            font-size: clamp(1.8rem, 10vw, 4.2rem);
             font-size: clamp(1.8rem, 14cqi, 4.2rem);
         }
         .main-content:fullscreen .status-text,
@@ -925,7 +926,6 @@
             font-size: clamp(12px, min(2.2vh, 3.4vw), 20px);
             letter-spacing: 0.5vh;
         }
-        /* Force controls visible in fullscreen EXCEPT .hidden and #fsBtn (fix #28) */
         .main-content:fullscreen .controls > :not(.hidden),
         .main-content:-webkit-full-screen .controls > :not(.hidden) {
             display: flex !important;
@@ -1498,7 +1498,7 @@
             .top-shell { gap: 6px; padding-bottom: 12px; }
             .hero-title { font-size: 17px; margin-bottom: 2px; line-height: 1.25; }
             .hero-subtitle { font-size: 12px; line-height: 1.35; }
-            .main-content:not(:fullscreen):not(:-webkit-full-screen) .stopwatch-display {
+            .main-content:not(:fullscreen) .stopwatch-display {
                 width: clamp(150px, min(48vh, 56vw), 240px);
                 height: clamp(150px, min(48vh, 56vw), 240px);
                 margin: 0.5vh 0;
@@ -1514,7 +1514,7 @@
             .hero-title { font-size: 15px; margin-bottom: 2px; }
             .hero-subtitle { font-size: 11.5px; line-height: 1.3; }
             .main-content { gap: 6px; }
-            .main-content:not(:fullscreen):not(:-webkit-full-screen) .stopwatch-display {
+            .main-content:not(:fullscreen) .stopwatch-display {
                 width: clamp(120px, min(50vh, 40vw), 200px);
                 height: clamp(120px, min(50vh, 40vw), 200px);
                 margin: 0;
@@ -1527,7 +1527,7 @@
             .hero-section { margin: 0; }
             .hero-title { font-size: 14px; }
             .hero-subtitle { display: none; }
-            .main-content:not(:fullscreen):not(:-webkit-full-screen) .stopwatch-display {
+            .main-content:not(:fullscreen) .stopwatch-display {
                 width: clamp(100px, min(45vh, 35vw), 160px);
                 height: clamp(100px, min(45vh, 35vw), 160px);
             }
@@ -1538,7 +1538,7 @@
                 animation-duration: 0.001ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.001ms !important;
-                transition-delay: 0s !important; /* fix #13 */
+                transition-delay: 0s !important;
                 scroll-behavior: auto !important;
             }
             .orb, .timer-halo { display: none; }
@@ -1695,19 +1695,19 @@
 
                 <div class="controls-wrapper">
                     <div class="controls">
-                        <button type="button" class="btn btn-start" id="startBtn" aria-label="Start stopwatch">
+                        <button type="button" class="btn btn-start" id="startBtn" aria-label="Start stopwatch" aria-keyshortcuts="Space">
                             <svg class="icon" id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
                             <svg class="icon" id="pauseIcon" style="display:none;" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                             <span id="startBtnText">Start</span>
                         </button>
-                        <button type="button" class="btn btn-reset" id="lapBtn" aria-label="Record lap" disabled>
+                        <button type="button" class="btn btn-reset" id="lapBtn" aria-label="Record lap" aria-keyshortcuts="L" disabled>
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
                             <span>Lap</span>
                         </button>
-                        <button type="button" class="btn-icon" id="resetBtn" title="Reset stopwatch" aria-label="Reset stopwatch">
+                        <button type="button" class="btn-icon" id="resetBtn" title="Reset stopwatch" aria-label="Reset stopwatch" aria-keyshortcuts="R">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
                         </button>
-                        <button type="button" class="btn-icon" id="fsBtn" title="Fullscreen stopwatch" aria-label="Enter fullscreen stopwatch">
+                        <button type="button" class="btn-icon" id="fsBtn" title="Fullscreen stopwatch" aria-label="Enter fullscreen stopwatch" aria-keyshortcuts="F">
                             <svg class="icon" id="fsEnterIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
                         </button>
                     </div>
@@ -1833,12 +1833,11 @@
         </section>
 
         <footer class="site-footer">
-            <div class="footer-links">
-                <a href="/">Online Timer</a>
-                <a href="/stopwatch">Stopwatch</a>
-                <a href="/online-alarm-clock">Online Alarm Clock</a>
-                <a href="/world-clock">World Clock</a>
-            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="/contact">Contact Us</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Use</a>
+            </nav>
         </footer>
     </div>
 
@@ -1848,7 +1847,6 @@
         (function() {
             'use strict';
 
-            // ---------- DOM ----------
             const body = document.body;
             const timeDisplay = document.getElementById('mainTime');
             const statusText = document.getElementById('statusText');
@@ -1877,30 +1875,24 @@
             const sidebarLangList = document.getElementById('sidebarLangList');
             const brandLogo = document.getElementById('brandLogo');
 
-            // ---------- Lap section home tracking (fix #29) ----------
-            const lapSectionHome = {
-                placeholder: null
-            };
+            const lapSectionHome = { placeholder: null };
 
-            // ---------- Constants ----------
-            const RING_CIRCUMFERENCE = 2 * Math.PI * 130; // r=130
+            const RING_CIRCUMFERENCE = 2 * Math.PI * 130;
             const STORAGE_KEY = 'timerclock_stopwatch_state_v3';
             const TOAST_DURATION = 2400;
-            const MAX_BG_DELTA = 24 * 60 * 60 * 1000; // 24 hours cap
+            const MAX_BG_DELTA = 24 * 60 * 60 * 1000;
 
-            // ---------- State ----------
             let state = {
-                status: 'idle',          // idle | running | paused
-                elapsed: 0,              // ms: accumulated + current segment when running
-                startTime: null,         // performance.now() at start of current segment
-                laps: []                 // [{ number, lapTime, totalTime }]
+                status: 'idle',
+                elapsed: 0,
+                startTime: null,
+                laps: []
             };
 
             let animationFrameId = null;
             let toastTimeout = null;
             let lastRenderedCentis = -1;
 
-            // ---------- Utilities ----------
             function formatTime(ms) {
                 if (!Number.isFinite(ms) || ms < 0) ms = 0;
                 const totalCentis = Math.floor(ms / 10);
@@ -1935,13 +1927,6 @@
                 statusText.classList.add('status-pulse');
             }
 
-            /**
-             * Returns current elapsed ms.
-             * Semantics: state.elapsed = accumulated time (before current segment);
-             *            state.startTime = when current segment began (performance.now()).
-             * If running: elapsed + (now - startTime)
-             * If paused/idle: just elapsed
-             */
             function getElapsedNow() {
                 if (state.status === 'running' && state.startTime !== null) {
                     return state.elapsed + (performance.now() - state.startTime);
@@ -1949,7 +1934,6 @@
                 return state.elapsed;
             }
 
-            // ---------- Persistence (fix #2, #3, #24) ----------
             function saveState() {
                 try {
                     const toSave = {
@@ -1959,9 +1943,7 @@
                         savedAt: Date.now()
                     };
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
-                } catch (e) {
-                    // localStorage may be unavailable
-                }
+                } catch (e) {}
             }
 
             function loadState() {
@@ -2004,7 +1986,6 @@
                 }
             }
 
-            // ---------- Rendering ----------
             function updateTimeDisplay(ms) {
                 const centis = Math.floor(ms / 10);
                 if (centis === lastRenderedCentis) return;
@@ -2053,7 +2034,6 @@
                 }
             }
 
-            // ---------- Lap rendering (fix #6 ties) ----------
             function renderLaps() {
                 if (state.laps.length === 0) {
                     lapSection.hidden = true;
@@ -2124,7 +2104,6 @@
                 lapList.appendChild(frag);
             }
 
-            // ---------- Loop ----------
             function loop() {
                 if (state.status !== 'running') {
                     animationFrameId = null;
@@ -2150,7 +2129,6 @@
                 }
             }
 
-            // ---------- Actions ----------
             function startStopwatch() {
                 if (state.status === 'running') return;
                 if (state.status === 'paused') {
@@ -2173,6 +2151,7 @@
                 state.startTime = null;
                 state.status = 'paused';
                 stopLoop();
+                lastRenderedCentis = -1;
                 updateStatusUI();
                 updateTimeDisplay(state.elapsed);
                 updateRing(state.elapsed);
@@ -2260,7 +2239,6 @@
                 }
             }
 
-            // ---------- Fullscreen (fix #10, #29) ----------
             function getFullscreenElement() {
                 return document.fullscreenElement ||
                     document.webkitFullscreenElement ||
@@ -2335,7 +2313,6 @@
                 }, 50);
             }
 
-            // ---------- Sidebar ----------
             function openSidebar() {
                 mobileSidebar.classList.add('open');
                 mobileSidebar.removeAttribute('inert');
@@ -2362,7 +2339,6 @@
                 if (wasOpen) mobileMenuBtn.focus();
             }
 
-            // ---------- Language dropdown ----------
             function openLangDropdown() {
                 langDropdown.classList.add('show');
                 langBtn.setAttribute('aria-expanded', 'true');
@@ -2372,7 +2348,6 @@
                 langBtn.setAttribute('aria-expanded', 'false');
             }
 
-            // ---------- Language links (fix #7) ----------
             function updateLanguageLinks() {
                 const path = location.pathname || '/';
                 let suffix = '';
@@ -2409,7 +2384,6 @@
                 });
             }
 
-            // ---------- Keyboard (fix #5) ----------
             function handleKeydown(e) {
                 if (e.repeat) return;
                 const t = e.target;
@@ -2449,7 +2423,6 @@
                 }
             }
 
-            // ---------- Focus trap for sidebar ----------
             function handleSidebarTrap(e) {
                 if (e.key !== 'Tab') return;
                 if (!mobileSidebar.classList.contains('open')) return;
@@ -2468,7 +2441,6 @@
                 }
             }
 
-            // ---------- Event bindings ----------
             startBtn.addEventListener('click', toggleStartPause);
             lapBtn.addEventListener('click', recordLap);
             resetBtn.addEventListener('click', resetStopwatch);
@@ -2523,7 +2495,6 @@
                 });
             }
 
-            // ---------- Init ----------
             function init() {
                 updateLanguageLinks();
                 markActiveLanguage();

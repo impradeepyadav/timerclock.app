@@ -1625,7 +1625,178 @@
             .orb, .timer-halo { display: none; }
             .sidebar-item { opacity: 1 !important; transform: none !important; }
         }
-    </style>
+        /* Active Page Highlight */
+.main-nav .nav-item[aria-current="page"],
+.sidebar-nav .sidebar-item[aria-current="page"] {
+    color: var(--text-main);
+    font-weight: 600;
+    background: transparent;
+}
+
+.sidebar-nav .sidebar-item[aria-current="page"] svg {
+    color: var(--text-main);
+}
+    
+/* Minimal header and sidebar navigation */
+.main-nav .nav-item,
+.sidebar-nav .sidebar-item,
+.lang-btn,
+.dropdown-content a,
+.sidebar-lang-list a {
+    background: transparent;
+    transition: color 0.2s ease;
+}
+
+.main-nav .nav-item:hover,
+.sidebar-nav .sidebar-item:hover,
+.lang-btn:hover,
+.dropdown-content a:hover,
+.sidebar-lang-list a:hover {
+    background: transparent;
+    color: var(--text-main);
+    transform: none;
+}
+
+.sidebar.open .sidebar-item,
+.sidebar-lang-list a {
+    animation: none;
+}
+
+.sidebar-nav .sidebar-item:active,
+.lang-btn:active,
+.dropdown-content a:active,
+.sidebar-lang-list a:active {
+    transform: none;
+}
+
+.sidebar-nav .sidebar-item:hover svg,
+.lang-btn:hover svg,
+.lang-btn[aria-expanded="true"] svg {
+    color: var(--text-main);
+    fill: currentColor;
+}
+
+.main-nav .nav-item[aria-current="page"],
+.sidebar-nav .sidebar-item[aria-current="page"],
+.dropdown-content a.active,
+.sidebar-lang-list a.active {
+    color: var(--text-main);
+    font-weight: 600;
+    background: transparent;
+}
+
+.sidebar-nav .sidebar-item[aria-current="page"] svg {
+    color: var(--text-main);
+}
+
+
+/* Subtle full-page motion: keep navigation hover unchanged */
+@keyframes tc-section-rise {
+  from { opacity: .88; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@supports (animation-timeline: view()) {
+  .how-to-use, .faq-section, .site-footer {
+    animation: tc-section-rise 1s ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .how-to-use, .faq-section, .site-footer {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* Language menu motion */
+@keyframes tc-lang-menu-in {
+  from { opacity: 0; transform: translateY(-8px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes tc-lang-item-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Same entrance motion for desktop and mobile language menus. */
+.dropdown-content.show,
+.sidebar-lang-list.show {
+  animation: tc-lang-menu-in .22s ease-out both;
+  transform-origin: top left;
+}
+.dropdown-content.show a,
+.sidebar-lang-list.show a {
+  animation: tc-lang-item-in .22s ease-out both;
+}
+.dropdown-content.show a:nth-child(1), .sidebar-lang-list.show a:nth-child(1) { animation-delay: 20ms; }
+.dropdown-content.show a:nth-child(2), .sidebar-lang-list.show a:nth-child(2) { animation-delay: 35ms; }
+.dropdown-content.show a:nth-child(3), .sidebar-lang-list.show a:nth-child(3) { animation-delay: 50ms; }
+.dropdown-content.show a:nth-child(4), .sidebar-lang-list.show a:nth-child(4) { animation-delay: 65ms; }
+.dropdown-content.show a:nth-child(5), .sidebar-lang-list.show a:nth-child(5) { animation-delay: 80ms; }
+.dropdown-content.show a:nth-child(6), .sidebar-lang-list.show a:nth-child(6) { animation-delay: 95ms; }
+.dropdown-content.show a:nth-child(7), .sidebar-lang-list.show a:nth-child(7) { animation-delay: 110ms; }
+.dropdown-content.show a:nth-child(8), .sidebar-lang-list.show a:nth-child(8) { animation-delay: 125ms; }
+.dropdown-content.show a:nth-child(9), .sidebar-lang-list.show a:nth-child(9) { animation-delay: 140ms; }
+.dropdown-content.show a:nth-child(10), .sidebar-lang-list.show a:nth-child(10) { animation-delay: 155ms; }
+.lang-btn svg.chevron-icon,
+#sidebarLangBtn .chevron-icon {
+  transition: transform .22s ease;
+}
+.lang-btn[aria-expanded="true"] svg.chevron-icon,
+#sidebarLangBtn[aria-expanded="true"] .chevron-icon {
+  transform: rotate(180deg);
+}
+.dropdown-content a:focus-visible,
+.sidebar-lang-list a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-content.show,
+  .sidebar-lang-list.show,
+  .dropdown-content.show a,
+  .sidebar-lang-list.show a {
+    animation: none !important;
+  }
+  .lang-btn svg.chevron-icon,
+  #sidebarLangBtn .chevron-icon { transition: none; }
+}
+
+
+/* Desktop language dropdown: explicit opening animation */
+@keyframes desktopLanguageOpen {
+  0% { opacity: 0; transform: translateY(-14px) scale(.94); clip-path: inset(0 0 100% 0 round 16px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0 round 16px); }
+}
+@keyframes desktopLanguageOption {
+  from { opacity: 0; transform: translateY(-9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  #langDropdown.show {
+    display: block;
+    animation: desktopLanguageOpen 420ms cubic-bezier(.22,1,.36,1) both;
+    transform-origin: top right;
+    will-change: transform, opacity, clip-path;
+  }
+  #langDropdown.show > a {
+    animation: desktopLanguageOption 300ms ease-out both;
+  }
+  #langDropdown.show > a:nth-child(1) { animation-delay: 35ms; }
+  #langDropdown.show > a:nth-child(2) { animation-delay: 55ms; }
+  #langDropdown.show > a:nth-child(3) { animation-delay: 75ms; }
+  #langDropdown.show > a:nth-child(4) { animation-delay: 95ms; }
+  #langDropdown.show > a:nth-child(5) { animation-delay: 115ms; }
+  #langDropdown.show > a:nth-child(6) { animation-delay: 135ms; }
+  #langDropdown.show > a:nth-child(7) { animation-delay: 155ms; }
+  #langDropdown.show > a:nth-child(8) { animation-delay: 175ms; }
+  #langDropdown.show > a:nth-child(9) { animation-delay: 195ms; }
+  #langDropdown.show > a:nth-child(10) { animation-delay: 215ms; }
+}
+
+</style>
 </head>
 <body data-timer-state="idle">
 
@@ -2670,5 +2841,19 @@
 
     })();
     </script>
+    <script>
+document.querySelectorAll(
+    '.main-nav a.nav-item, .sidebar-nav a.sidebar-item'
+).forEach(link => {
+    const linkPath = new URL(link.href).pathname.replace(/\/$/, '') || '/';
+    const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+
+    if (linkPath === currentPath) {
+        link.setAttribute('aria-current', 'page');
+    } else {
+        link.removeAttribute('aria-current');
+    }
+});
+</script>
 </body>
 </html>

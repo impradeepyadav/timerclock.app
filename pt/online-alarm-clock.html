@@ -2561,6 +2561,16 @@ button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
 }
 
 
+/* Current language tick: identical in desktop and mobile menus. */
+:is(#langDropdown, #sidebarLangList) > a.active {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+:is(#langDropdown, #sidebarLangList) > a.active::after {
+  content:''; display:block; width:6px; height:11px; flex:0 0 6px;
+  margin-right:4px; border:solid currentColor; border-width:0 2px 2px 0;
+  transform:rotate(45deg) translateY(-2px);
+}
+
 </style>
 </head>
 <body>
@@ -2603,7 +2613,7 @@ button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
 <a aria-selected="false" data-lang="es" href="/es/online-alarm-clock" hreflang="es"><span class="tc-language-text">Español</span></a>
 <a aria-selected="false" data-lang="fr" href="/fr/online-alarm-clock" hreflang="fr"><span class="tc-language-text">Français</span></a>
 <a aria-selected="false" data-lang="de" href="/de/online-alarm-clock" hreflang="de"><span class="tc-language-text">Deutsch</span></a>
-<a aria-current="true" aria-selected="true" data-lang="pt" href="/pt/online-alarm-clock" hreflang="pt"><span class="tc-language-text">Português</span></a>
+<a aria-current="page" aria-selected="true" data-lang="pt" href="/pt/online-alarm-clock" hreflang="pt"><span class="tc-language-text">Português</span></a>
 <a aria-selected="false" data-lang="ru" href="/ru/online-alarm-clock" hreflang="ru"><span class="tc-language-text">Русский</span></a>
 <a aria-selected="false" data-lang="ja" href="/ja/online-alarm-clock" hreflang="ja"><span class="tc-language-text">日本語</span></a>
 <a aria-selected="false" data-lang="zh" href="/zh/online-alarm-clock" hreflang="zh-Hans"><span class="tc-language-text">中文</span></a>
@@ -2642,7 +2652,7 @@ button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
 </div>
 <div class="header-actions">
 <div class="lang-dropdown">
-<button aria-controls="langDropdown" aria-expanded="false" aria-label="Chouisir la langue" class="lang-btn" id="langBtn" type="button">
+<button aria-controls="langDropdown" aria-expanded="false" aria-label="Escolher idioma" class="lang-btn" id="langBtn" type="button">
 <svg aria-hidden="true" class="globe-icon" viewbox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"></path></svg>
 <span id="langBtnLabel">Idioma</span>
 <svg aria-hidden="true" class="chevron-icon" viewbox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"></path></svg>
@@ -2653,7 +2663,7 @@ button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
 <a aria-selected="false" data-lang="es" href="/es/online-alarm-clock" hreflang="es"><span class="tc-language-text">Español</span></a>
 <a aria-selected="false" data-lang="fr" href="/fr/online-alarm-clock" hreflang="fr"><span class="tc-language-text">Français</span></a>
 <a aria-selected="false" data-lang="de" href="/de/online-alarm-clock" hreflang="de"><span class="tc-language-text">Deutsch</span></a>
-<a aria-current="true" aria-selected="true" data-lang="pt" href="/pt/online-alarm-clock" hreflang="pt"><span class="tc-language-text">Português</span></a>
+<a aria-current="page" aria-selected="true" data-lang="pt" href="/pt/online-alarm-clock" hreflang="pt"><span class="tc-language-text">Português</span></a>
 <a aria-selected="false" data-lang="ru" href="/ru/online-alarm-clock" hreflang="ru"><span class="tc-language-text">Русский</span></a>
 <a aria-selected="false" data-lang="ja" href="/ja/online-alarm-clock" hreflang="ja"><span class="tc-language-text">日本語</span></a>
 <a aria-selected="false" data-lang="zh" href="/zh/online-alarm-clock" hreflang="zh-Hans"><span class="tc-language-text">中文</span></a>
@@ -3848,11 +3858,14 @@ button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
     });
 
     function initLangUI() {
-        const lang = 'fr';
+        const lang = 'pt';
         langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
         const links = document.querySelectorAll('#langDropdown a, #sidebarLangList a');
         for (const link of links) {
-            link.classList.toggle('active', link.dataset.lang === lang);
+            const selected = link.dataset.lang === lang;
+            link.classList.toggle('active', selected);
+            if (selected) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
         }
     }
 

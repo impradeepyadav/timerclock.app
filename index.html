@@ -222,7 +222,7 @@
             {
               "@type": "Question",
               "name": "Does it work on mobile?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Yes. The timer is fully responsive and works on phones, tablets, and desktops. It also supports fullscreen mode on mobile." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. The timer is designed to work on phones, tablets, and desktops. Fullscreen mode is available on supported browsers." }
             }
           ]
         }
@@ -1939,6 +1939,38 @@
   :is(#langDropdown, #sidebarLangList).show > a > .tc-language-text { animation:none; }
 }
 
+
+/* Header language tab mirrors the sidebar; desktop keeps its anchored popup. */
+#langBtn {
+  display:flex; align-items:center; gap:14px; width:100%;
+  padding:13px 16px; margin:0; border:0; border-radius:12px;
+  background:transparent; color:var(--text-muted); font-size:15px;
+  font-weight:500; text-align:left; cursor:pointer;
+}
+#langBtn .globe-icon { width:20px; height:20px; flex-shrink:0; color:var(--text-muted); fill:currentColor; }
+#langBtn #langBtnLabel { flex:1; }
+#langBtn .chevron-icon { margin-left:auto; width:14px; height:14px; color:var(--text-muted); fill:currentColor; }
+#langBtn:hover .globe-icon, #langBtn[aria-expanded="true"] .globe-icon { color:var(--text-main); }
+#langDropdown {
+  box-sizing:border-box; width:min(260px, calc(100vw - 24px)); min-width:0;
+  padding:0 0 0 8px; gap:2px; max-height:min(380px, calc(100vh - 100px));
+  max-height:min(380px, calc(100dvh - 100px));
+}
+#langDropdown.show { display:flex; flex-direction:column; }
+#langDropdown.show > a {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  font-size:14px; font-weight:500; margin:0;
+}
+#langDropdown.show > a.active { font-weight:600; }
+#langDropdown.show > a.active::after {
+  content:''; display:inline-block; width:6px; height:11px;
+  border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+  transform:rotate(45deg) translateY(-2px); flex-shrink:0;
+}
+@media(prefers-reduced-motion:reduce) {
+  #langBtn, #langDropdown.show > a { transition:none; }
+}
+
 </style>
 </head>
 <body data-timer-state="idle">
@@ -2041,7 +2073,7 @@
                     <div class="lang-dropdown">
                         <button type="button" class="lang-btn" id="langBtn" aria-label="Select language" aria-expanded="false" aria-controls="langDropdown">
                             <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
-                            <span id="langBtnLabel">English</span>
+                            <span id="langBtnLabel">Language</span>
                             <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
                         </button>
                         <div class="dropdown-content" id="langDropdown">
@@ -2236,7 +2268,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>Does it work on mobile?</summary>
-                    <div class="faq-body">Yes. The timer is fully responsive and works on phones, tablets, and desktops. It also supports fullscreen mode on mobile.</div>
+                    <div class="faq-body">Yes. The timer is designed to work on phones, tablets, and desktops. Fullscreen mode is available on supported browsers.</div>
                 </details>
             </div>
         </section>
@@ -2353,6 +2385,7 @@
         let audioCtx     = null;
         let askedNotify  = false;
         let toastTimer   = null;
+        let finishTimer = null;
         let modalResolve = null;
         let lastFocus    = null;
 
@@ -2424,6 +2457,8 @@
 
             if (status === 'running' || status === 'paused') {
                 document.title = formatMs(remainingMs) + ' – ' + BASE_TITLE;
+            } else if (status === 'finished') {
+                document.title = "Time's up! – " + BASE_TITLE;
             } else {
                 document.title = BASE_TITLE;
             }
@@ -2486,7 +2521,7 @@
 
         function tick() {
             if (status !== 'running') return;
-            remainingMs = endAt - Date.now();
+            remainingMs = endAt - performance.now();
             if (remainingMs <= 0) {
                 remainingMs = 0;
                 finish();
@@ -2510,7 +2545,7 @@
 
             totalMs     = sec * 1000;
             remainingMs = totalMs;
-            endAt       = Date.now() + totalMs;
+            endAt       = performance.now() + totalMs;
             status      = 'running';
 
             requestNotifyPermission();
@@ -2525,7 +2560,8 @@
 
         function pause() {
             if (status !== 'running') return;
-            remainingMs = Math.max(0, endAt - Date.now());
+            remainingMs = Math.max(0, endAt - performance.now());
+            if (remainingMs === 0) { finish(); return; }
             status = 'paused';
             stopTick();
             render();
@@ -2537,7 +2573,7 @@
         function resume() {
             if (status !== 'paused') return;
             if (remainingMs <= 0) { finish(); return; }
-            endAt  = Date.now() + remainingMs;
+            endAt  = performance.now() + remainingMs;
             status = 'running';
             startTick();
             render();
@@ -2549,6 +2585,8 @@
         function reset() {
             stopTick();
             status = 'idle';
+            clearTimeout(finishTimer);
+            document.body.classList.remove('just-finished');
             const sec = readInputSeconds();
             totalMs     = sec * 1000;
             remainingMs = totalMs;
@@ -2563,8 +2601,13 @@
             remainingMs = 0;
             stopTick();
 
-            document.body.classList.add('just-finished');
-            setTimeout(() => document.body.classList.remove('just-finished'), 1000);
+            clearTimeout(finishTimer);
+            document.body.classList.remove('just-finished');
+            if (!prefersReducedMotion()) {
+                void document.body.offsetWidth;
+                document.body.classList.add('just-finished');
+                finishTimer = setTimeout(() => document.body.classList.remove('just-finished'), 1000);
+            }
 
             render();
             updateStartButton();
@@ -2587,7 +2630,7 @@
                     if (!AC) return;
                     audioCtx = new AC();
                 }
-                if (audioCtx.state === 'suspended') audioCtx.resume();
+                if (audioCtx.state === 'suspended') { const pending = audioCtx.resume(); if (pending) pending.catch(() => {}); }
             } catch (e) { /* ignore */ }
         }
 
@@ -2621,7 +2664,7 @@
             if (!('Notification' in window)) return;
             if (Notification.permission === 'default') {
                 askedNotify = true;
-                try { Notification.requestPermission(); } catch (e) { /* ignore */ }
+                try { const pending = Notification.requestPermission(); if (pending) pending.catch(() => {}); } catch (e) { /* ignore */ }
             }
         }
 
@@ -2714,6 +2757,7 @@
                 p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
                 document.body.appendChild(p);
                 p.addEventListener('animationend', () => p.remove());
+                setTimeout(() => p.remove(), 3000);
             }
         }
 
@@ -2723,15 +2767,16 @@
         function enterFullscreen() {
             const el = mainContent;
             try {
-                if (el.requestFullscreen) el.requestFullscreen();
-                else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+                const result = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null;
+                if (result && typeof result.catch === 'function') result.catch(() => showToast('Fullscreen is not available.'));
+                else if (!result && !el.webkitRequestFullscreen) showToast('Fullscreen is not available.');
             } catch (e) { /* ignore */ }
         }
 
         function exitFullscreen() {
             try {
-                if (document.fullscreenElement) document.exitFullscreen();
-                else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+                const result = document.fullscreenElement ? document.exitFullscreen() : document.webkitFullscreenElement && document.webkitExitFullscreen ? document.webkitExitFullscreen() : null;
+                if (result && typeof result.catch === 'function') result.catch(() => {});
             } catch (e) { /* ignore */ }
         }
 
@@ -2741,10 +2786,12 @@
         });
         fsExitBtn.addEventListener('click', exitFullscreen);
 
-        document.addEventListener('fullscreenchange', () => {
+        const syncFullscreen = () => {
             const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
             fsBtn.setAttribute('aria-label', isFs ? 'Exit fullscreen' : 'Enter fullscreen clock');
-        });
+        };
+        document.addEventListener('fullscreenchange', syncFullscreen);
+        document.addEventListener('webkitfullscreenchange', syncFullscreen);
 
         /* ============================================================
            13. Ripple
@@ -2761,6 +2808,7 @@
                 r.style.top    = (e.clientY - rect.top  - size / 2) + 'px';
                 btn.appendChild(r);
                 r.addEventListener('animationend', () => r.remove());
+                setTimeout(() => r.remove(), 1200);
             });
         }
 
@@ -2782,6 +2830,9 @@
             }
         });
 
+        document.addEventListener('focusin', (e) => {
+            if (!langDropdown.contains(e.target) && !langBtn.contains(e.target)) closeLangDropdown();
+        });
         document.addEventListener('click', (e) => {
             if (!langDropdown.contains(e.target) && !langBtn.contains(e.target)) {
                 closeLangDropdown();
@@ -2799,7 +2850,7 @@
             mobileMenuBtn.setAttribute('aria-expanded', 'true');
             document.body.classList.add('no-scroll');
             const first = mobileSidebar.querySelector('.sidebar-item');
-            if (first) setTimeout(() => first.focus(), 120);
+            if (first) setTimeout(() => { if (mobileSidebar.classList.contains('open')) first.focus(); }, 120);
         }
 
         function closeSidebar() {
@@ -2832,7 +2883,9 @@
 
             inp.addEventListener('input', () => {
                 inp.value = inp.value.replace(/\D/g, '').slice(0, 2);
-                if (status === 'idle') {
+                if (status === 'idle' || status === 'finished') {
+                    status = 'idle';
+                    updateStartButton();
                     clearPresetSelection();
                     const sec = readInputSeconds();
                     totalMs     = sec * 1000;
@@ -2844,7 +2897,9 @@
             inp.addEventListener('blur', () => {
                 const sec = readInputSeconds();
                 writeInputs(sec);
-                if (status === 'idle') {
+                if (status === 'idle' || status === 'finished') {
+                    status = 'idle';
+                    updateStartButton();
                     totalMs     = sec * 1000;
                     remainingMs = totalMs;
                     render();
@@ -2909,7 +2964,8 @@
             const tag = t && t.tagName ? t.tagName.toLowerCase() : '';
 
             if (e.key === ' ' || e.code === 'Space') {
-                if (tag === 'input' || tag === 'textarea' || tag === 'button' ||
+                if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.repeat) return;
+                if (tag === 'input' || tag === 'textarea' || tag === 'button' || tag === 'select' ||
                     tag === 'a' || tag === 'summary' || (t && t.isContentEditable)) return;
                 if (!modalOverlay.classList.contains('hidden')) return;
                 e.preventDefault();
@@ -2920,7 +2976,7 @@
             if (e.key === 'Escape') {
                 if (!modalOverlay.classList.contains('hidden')) { closeModal(false); return; }
                 if (document.fullscreenElement || document.webkitFullscreenElement) { exitFullscreen(); return; }
-                if (langDropdown.classList.contains('show')) { closeLangDropdown(); return; }
+                if (langDropdown.classList.contains('show')) { closeLangDropdown(); langBtn.focus(); return; }
                 if (mobileSidebar.classList.contains('open')) { closeSidebar(); return; }
             }
         });
@@ -2930,9 +2986,11 @@
            ============================================================ */
         function applyLanguageHighlight() {
             const lang = detectLang();
-            if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
+            if (langBtnLabel) langBtnLabel.textContent = sidebarLangBtn.querySelector('.tc-sidebar-lang-label')?.textContent || 'Language';
             document.querySelectorAll('[data-lang]').forEach((a) => {
-                a.classList.toggle('active', a.dataset.lang === lang);
+                const active = a.dataset.lang === lang;
+                a.classList.toggle('active', active);
+                if (active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
             });
         }
 
@@ -2946,7 +3004,8 @@
 
             // Preset baseline
             const firstPreset = presetsSection.querySelector('.preset-btn');
-            if (firstPreset) selectPresetButton(firstPreset);
+            if (firstPreset && readInputSeconds() === Number(firstPreset.dataset.minutes) * 60) selectPresetButton(firstPreset);
+            else clearPresetSelection();
 
             // Ring baseline
             progressRing.style.strokeDasharray = RING_CIRCUMFERENCE;
@@ -2973,7 +3032,7 @@
             // Page visibility: re-sync display when returning to the tab
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden && status === 'running') {
-                    remainingMs = endAt - Date.now();
+                    remainingMs = endAt - performance.now();
                     if (remainingMs <= 0) { remainingMs = 0; finish(); }
                     else render();
                 }

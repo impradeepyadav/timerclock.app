@@ -17,7 +17,7 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
     <meta name="color-scheme" content="light dark">
-    
+
     <meta name="format-detection" content="telephone=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -139,12 +139,7 @@
           "@type": "BreadcrumbList",
           "@id": "https://timerclock.app/#breadcrumb",
           "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://timerclock.app/"
-            }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://timerclock.app/" }
           ]
         },
         {
@@ -178,8 +173,6 @@
           "name": "How to Use the Online Countdown Timer",
           "description": "Set a free online countdown timer with sound alerts in seven easy steps.",
           "totalTime": "PT1M",
-          "supply": [],
-          "tool": [],
           "step": [
             { "@type": "HowToStep", "position": 1, "name": "Pick a preset or enter your own time", "text": "Tap a preset button for 1, 5, 10, 15, 25, 30, 45, or 60 minutes, or type custom hours, minutes, and seconds." },
             { "@type": "HowToStep", "position": 2, "name": "Start the countdown", "text": "Click Start or press Space on your keyboard. The large numbers count down the remaining time." },
@@ -194,36 +187,12 @@
           "@type": "FAQPage",
           "@id": "https://timerclock.app/#faq",
           "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Is this online countdown timer free?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Timer Clock is completely free, with no signup, no downloads, and no ads blocking the timer." }
-            },
-            {
-              "@type": "Question",
-              "name": "How do I set a timer?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Pick a preset button (1–60 minutes) or type custom hours, minutes, and seconds into the input fields. Then click Start or press Space." }
-            },
-            {
-              "@type": "Question",
-              "name": "What is the maximum timer duration?",
-              "acceptedAnswer": { "@type": "Answer", "text": "You can set a countdown timer for up to 99 hours, 59 minutes, and 59 seconds." }
-            },
-            {
-              "@type": "Question",
-              "name": "Does the timer keep running in the background?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Yes. The countdown keeps running even if you switch tabs or apps, and the remaining time updates in your browser tab title." }
-            },
-            {
-              "@type": "Question",
-              "name": "Can I mute the alarm sound?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the mute icon next to the Start button to turn the end-of-timer sound on or off." }
-            },
-            {
-              "@type": "Question",
-              "name": "Does it work on mobile?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Yes. The timer is fully responsive and works on phones, tablets, and desktops. It also supports fullscreen mode on mobile." }
-            }
+            { "@type": "Question", "name": "Is this online countdown timer free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Timer Clock is completely free, with no signup, no downloads, and no ads blocking the timer." } },
+            { "@type": "Question", "name": "How do I set a timer?", "acceptedAnswer": { "@type": "Answer", "text": "Pick a preset button (1–60 minutes) or type custom hours, minutes, and seconds into the input fields. Then click Start or press Space." } },
+            { "@type": "Question", "name": "What is the maximum timer duration?", "acceptedAnswer": { "@type": "Answer", "text": "You can set a countdown timer for up to 99 hours, 59 minutes, and 59 seconds." } },
+            { "@type": "Question", "name": "Does the timer keep running in the background?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The countdown keeps running even if you switch tabs or apps, and the remaining time updates in your browser tab title." } },
+            { "@type": "Question", "name": "Can I mute the alarm sound?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the mute icon next to the Start button to turn the end-of-timer sound on or off." } },
+            { "@type": "Question", "name": "Does it work on mobile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The timer is fully responsive and works on phones, tablets, and desktops. It also supports fullscreen mode on mobile." } }
           ]
         }
       ]
@@ -370,7 +339,6 @@
             border-radius: 4px;
         }
 
-        /* ---------- Skip link ---------- */
         .skip-link {
             position: absolute;
             top: -100px;
@@ -394,10 +362,7 @@
         @keyframes timerBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.01); } }
         @keyframes haloRotate { to { transform: rotate(360deg); } }
         @keyframes blinkAlert { 0%, 60%, 100% { opacity: 1; } 30%, 80% { opacity: 0.35; } }
-        @keyframes toastIn {
-            from { transform: translate(-50%, 24px) scale(0.92); }
-            to   { transform: translate(-50%, 0) scale(1); }
-        }
+        @keyframes toastIn { from { transform: translate(-50%, 24px) scale(0.92); } to { transform: translate(-50%, 0) scale(1); } }
         @keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
         @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes orbFloat1 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(70px, 90px) scale(1.15); } 66% { transform: translate(-50px, 40px) scale(0.9); } }
@@ -534,13 +499,11 @@
             margin-bottom: 2px;
             text-decoration: none;
             transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
-            /* FIX: keep items visible by default so they don't vanish while the panel slides out */
             opacity: 1;
         }
         .sidebar.open .sidebar-item {
             animation: sidebarItemIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
-        /* FIX: scope nth-child to direct children of .sidebar-nav so the lang button isn't affected */
         .sidebar.open .sidebar-nav > .sidebar-item:nth-child(1) { animation-delay: 0.06s; }
         .sidebar.open .sidebar-nav > .sidebar-item:nth-child(2) { animation-delay: 0.10s; }
         .sidebar.open .sidebar-nav > .sidebar-item:nth-child(3) { animation-delay: 0.14s; }
@@ -815,7 +778,6 @@
             gap: clamp(8px, 1.6vh, 18px);
             padding: calc(var(--pad-top) + 4px) var(--pad-x) clamp(16px, 2.6vh, 28px);
         }
-        /* FIX: mirror the safe-area-aware padding that .container uses */
         @supports (padding: max(0px)) {
             .top-shell {
                 width: calc(100% + max(var(--pad-x), env(safe-area-inset-left)) + max(var(--pad-x), env(safe-area-inset-right)));
@@ -990,7 +952,6 @@
             justify-content: center;
             width: 100%;
         }
-        /* FIX: avoid hard clipping without ellipsis */
         .time-text > span {
             display: block;
             min-width: 0;
@@ -1256,8 +1217,6 @@
         }
         .hint kbd:hover { transform: translateY(-1px); }
 
-        /* FIX: only hide the keyboard hint, not the whole .hint container
-           (keeps behaviour sane on touch-enabled laptops with keyboards) */
         @media (hover: none) and (pointer: coarse) {
             .hint-desktop { display: none !important; }
         }
@@ -1272,7 +1231,6 @@
 
         .hidden { display: none !important; opacity: 0; pointer-events: none; }
 
-        /* ---------- How-To ---------- */
         .how-to-use {
             width: 100%;
             max-width: 820px;
@@ -1362,7 +1320,6 @@
             white-space: nowrap;
         }
 
-        /* ---------- FAQ ---------- */
         .faq-section {
             width: 100%;
             max-width: 820px;
@@ -1528,7 +1485,6 @@
             .hero-title { font-size: clamp(20px, 4.6vw, 28px); }
             .hero-subtitle { font-size: clamp(13px, 3.4vw, 15px); }
             .footer-links { gap: 30px; }
-            /* FIX: soften expensive blurred orbs on small screens */
             .orb { filter: blur(48px); }
         }
         @media (max-width: 480px) {
@@ -1625,178 +1581,144 @@
             .orb, .timer-halo { display: none; }
             .sidebar-item { opacity: 1 !important; transform: none !important; }
         }
+
         /* Active Page Highlight */
-.main-nav .nav-item[aria-current="page"],
-.sidebar-nav .sidebar-item[aria-current="page"] {
-    color: var(--text-main);
-    font-weight: 600;
-    background: transparent;
-}
+        .main-nav .nav-item[aria-current="page"],
+        .sidebar-nav .sidebar-item[aria-current="page"] {
+            color: var(--text-main);
+            font-weight: 600;
+            background: transparent;
+        }
+        .sidebar-nav .sidebar-item[aria-current="page"] svg { color: var(--text-main); }
 
-.sidebar-nav .sidebar-item[aria-current="page"] svg {
-    color: var(--text-main);
-}
-    
-/* Minimal header and sidebar navigation */
-.main-nav .nav-item,
-.sidebar-nav .sidebar-item,
-.lang-btn,
-.dropdown-content a,
-.sidebar-lang-list a {
-    background: transparent;
-    transition: color 0.2s ease;
-}
+        /* Minimal header and sidebar navigation */
+        .main-nav .nav-item,
+        .sidebar-nav .sidebar-item,
+        .lang-btn,
+        .dropdown-content a,
+        .sidebar-lang-list a {
+            background: transparent;
+            transition: color 0.2s ease;
+        }
 
-.main-nav .nav-item:hover,
-.sidebar-nav .sidebar-item:hover,
-.lang-btn:hover,
-.dropdown-content a:hover,
-.sidebar-lang-list a:hover {
-    background: transparent;
-    color: var(--text-main);
-    transform: none;
-}
+        .main-nav .nav-item:hover,
+        .sidebar-nav .sidebar-item:hover,
+        .lang-btn:hover,
+        .dropdown-content a:hover,
+        .sidebar-lang-list a:hover {
+            background: transparent;
+            color: var(--text-main);
+            transform: none;
+        }
 
-.sidebar.open .sidebar-item,
-.sidebar-lang-list a {
-    animation: none;
-}
+        .sidebar.open .sidebar-item,
+        .sidebar-lang-list a {
+            animation: none;
+        }
 
-.sidebar-nav .sidebar-item:active,
-.lang-btn:active,
-.dropdown-content a:active,
-.sidebar-lang-list a:active {
-    transform: none;
-}
+        .sidebar-nav .sidebar-item:active,
+        .lang-btn:active,
+        .dropdown-content a:active,
+        .sidebar-lang-list a:active {
+            transform: none;
+        }
 
-.sidebar-nav .sidebar-item:hover svg,
-.lang-btn:hover svg,
-.lang-btn[aria-expanded="true"] svg {
-    color: var(--text-main);
-    fill: currentColor;
-}
+        .sidebar-nav .sidebar-item:hover svg,
+        .lang-btn:hover svg,
+        .lang-btn[aria-expanded="true"] svg {
+            color: var(--text-main);
+            fill: currentColor;
+        }
 
-.main-nav .nav-item[aria-current="page"],
-.sidebar-nav .sidebar-item[aria-current="page"],
-.dropdown-content a.active,
-.sidebar-lang-list a.active {
-    color: var(--text-main);
-    font-weight: 600;
-    background: transparent;
-}
+        .main-nav .nav-item[aria-current="page"],
+        .sidebar-nav .sidebar-item[aria-current="page"],
+        .dropdown-content a.active,
+        .sidebar-lang-list a.active {
+            color: var(--text-main);
+            font-weight: 600;
+            background: transparent;
+        }
 
-.sidebar-nav .sidebar-item[aria-current="page"] svg {
-    color: var(--text-main);
-}
+        .sidebar-nav .sidebar-item[aria-current="page"] svg { color: var(--text-main); }
 
+        /* Subtle full-page motion */
+        @keyframes tc-section-rise {
+            from { opacity: .88; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @supports (animation-timeline: view()) {
+            .how-to-use, .faq-section, .site-footer {
+                animation: tc-section-rise 1s ease-out both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 55%;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .how-to-use, .faq-section, .site-footer {
+                animation: none !important;
+                opacity: 1;
+                transform: none;
+            }
+        }
 
-/* Subtle full-page motion: keep navigation hover unchanged */
-@keyframes tc-section-rise {
-  from { opacity: .88; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@supports (animation-timeline: view()) {
-  .how-to-use, .faq-section, .site-footer {
-    animation: tc-section-rise 1s ease-out both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 55%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .how-to-use, .faq-section, .site-footer {
-    animation: none !important;
-    opacity: 1;
-    transform: none;
-  }
-}
+        /* Language menu motion — shared by sidebar AND desktop dropdown */
+        @keyframes tc-lang-menu-in {
+            from { opacity: 0; transform: translateY(-8px) scale(.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes tc-lang-item-in {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .dropdown-content.show,
+        .sidebar-lang-list.show {
+            animation: tc-lang-menu-in .22s ease-out both;
+            transform-origin: top right;
+        }
+        .dropdown-content.show a,
+        .sidebar-lang-list.show a {
+            animation: tc-lang-item-in .22s ease-out both;
+        }
+        .dropdown-content.show a:nth-child(1), .sidebar-lang-list.show a:nth-child(1) { animation-delay: 20ms; }
+        .dropdown-content.show a:nth-child(2), .sidebar-lang-list.show a:nth-child(2) { animation-delay: 35ms; }
+        .dropdown-content.show a:nth-child(3), .sidebar-lang-list.show a:nth-child(3) { animation-delay: 50ms; }
+        .dropdown-content.show a:nth-child(4), .sidebar-lang-list.show a:nth-child(4) { animation-delay: 65ms; }
+        .dropdown-content.show a:nth-child(5), .sidebar-lang-list.show a:nth-child(5) { animation-delay: 80ms; }
+        .dropdown-content.show a:nth-child(6), .sidebar-lang-list.show a:nth-child(6) { animation-delay: 95ms; }
+        .dropdown-content.show a:nth-child(7), .sidebar-lang-list.show a:nth-child(7) { animation-delay: 110ms; }
+        .dropdown-content.show a:nth-child(8), .sidebar-lang-list.show a:nth-child(8) { animation-delay: 125ms; }
+        .dropdown-content.show a:nth-child(9), .sidebar-lang-list.show a:nth-child(9) { animation-delay: 140ms; }
+        .dropdown-content.show a:nth-child(10), .sidebar-lang-list.show a:nth-child(10) { animation-delay: 155ms; }
+        .lang-btn svg.chevron-icon,
+        #sidebarLangBtn .chevron-icon { transition: transform .22s ease; }
+        .lang-btn[aria-expanded="true"] svg.chevron-icon,
+        #sidebarLangBtn[aria-expanded="true"] .chevron-icon { transform: rotate(180deg); }
+        .dropdown-content a:focus-visible,
+        .sidebar-lang-list a:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .dropdown-content.show,
+            .sidebar-lang-list.show,
+            .dropdown-content.show a,
+            .sidebar-lang-list.show a {
+                animation: none !important;
+            }
+            .lang-btn svg.chevron-icon,
+            #sidebarLangBtn .chevron-icon { transition: none; }
+        }
 
-
-/* Language menu motion */
-@keyframes tc-lang-menu-in {
-  from { opacity: 0; transform: translateY(-8px) scale(.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes tc-lang-item-in {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-/* Same entrance motion for desktop and mobile language menus. */
-.dropdown-content.show,
-.sidebar-lang-list.show {
-  animation: tc-lang-menu-in .22s ease-out both;
-  transform-origin: top left;
-}
-.dropdown-content.show a,
-.sidebar-lang-list.show a {
-  animation: tc-lang-item-in .22s ease-out both;
-}
-.dropdown-content.show a:nth-child(1), .sidebar-lang-list.show a:nth-child(1) { animation-delay: 20ms; }
-.dropdown-content.show a:nth-child(2), .sidebar-lang-list.show a:nth-child(2) { animation-delay: 35ms; }
-.dropdown-content.show a:nth-child(3), .sidebar-lang-list.show a:nth-child(3) { animation-delay: 50ms; }
-.dropdown-content.show a:nth-child(4), .sidebar-lang-list.show a:nth-child(4) { animation-delay: 65ms; }
-.dropdown-content.show a:nth-child(5), .sidebar-lang-list.show a:nth-child(5) { animation-delay: 80ms; }
-.dropdown-content.show a:nth-child(6), .sidebar-lang-list.show a:nth-child(6) { animation-delay: 95ms; }
-.dropdown-content.show a:nth-child(7), .sidebar-lang-list.show a:nth-child(7) { animation-delay: 110ms; }
-.dropdown-content.show a:nth-child(8), .sidebar-lang-list.show a:nth-child(8) { animation-delay: 125ms; }
-.dropdown-content.show a:nth-child(9), .sidebar-lang-list.show a:nth-child(9) { animation-delay: 140ms; }
-.dropdown-content.show a:nth-child(10), .sidebar-lang-list.show a:nth-child(10) { animation-delay: 155ms; }
-.lang-btn svg.chevron-icon,
-#sidebarLangBtn .chevron-icon {
-  transition: transform .22s ease;
-}
-.lang-btn[aria-expanded="true"] svg.chevron-icon,
-#sidebarLangBtn[aria-expanded="true"] .chevron-icon {
-  transform: rotate(180deg);
-}
-.dropdown-content a:focus-visible,
-.sidebar-lang-list a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .dropdown-content.show,
-  .sidebar-lang-list.show,
-  .dropdown-content.show a,
-  .sidebar-lang-list.show a {
-    animation: none !important;
-  }
-  .lang-btn svg.chevron-icon,
-  #sidebarLangBtn .chevron-icon { transition: none; }
-}
-
-
-/* Desktop language dropdown: explicit opening animation */
-@keyframes desktopLanguageOpen {
-  0% { opacity: 0; transform: translateY(-14px) scale(.94); clip-path: inset(0 0 100% 0 round 16px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0 round 16px); }
-}
-@keyframes desktopLanguageOption {
-  from { opacity: 0; transform: translateY(-9px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
-  #langDropdown.show {
-    display: block;
-    animation: desktopLanguageOpen 420ms cubic-bezier(.22,1,.36,1) both;
-    transform-origin: top right;
-    will-change: transform, opacity, clip-path;
-  }
-  #langDropdown.show > a {
-    animation: desktopLanguageOption 300ms ease-out both;
-  }
-  #langDropdown.show > a:nth-child(1) { animation-delay: 35ms; }
-  #langDropdown.show > a:nth-child(2) { animation-delay: 55ms; }
-  #langDropdown.show > a:nth-child(3) { animation-delay: 75ms; }
-  #langDropdown.show > a:nth-child(4) { animation-delay: 95ms; }
-  #langDropdown.show > a:nth-child(5) { animation-delay: 115ms; }
-  #langDropdown.show > a:nth-child(6) { animation-delay: 135ms; }
-  #langDropdown.show > a:nth-child(7) { animation-delay: 155ms; }
-  #langDropdown.show > a:nth-child(8) { animation-delay: 175ms; }
-  #langDropdown.show > a:nth-child(9) { animation-delay: 195ms; }
-  #langDropdown.show > a:nth-child(10) { animation-delay: 215ms; }
-}
-
-</style>
+        /* ================================================================
+           FIX: Removed the desktop-only @keyframes desktopLanguageOpen /
+           desktopLanguageOption block. The previous rule:
+               @media (min-width: 769px) { #langDropdown.show { animation: desktopLanguageOpen ... } }
+           was overriding the shared tc-lang-menu-in / tc-lang-item-in
+           animations for the desktop dropdown because ID selectors beat
+           class selectors. Now desktop and sidebar share the EXACT same
+           opening animation and stagger delays.
+           ================================================================ */
+    </style>
 </head>
 <body data-timer-state="idle">
 
@@ -1815,10 +1737,9 @@
     </div>
 
     <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
-    <!-- FIX: inert / aria-hidden are toggled by JS when the menu opens -->
     <aside class="sidebar" id="mobileSidebar" aria-label="Mobile menu" aria-hidden="true" inert>
         <nav class="sidebar-nav">
-            <a href="/" class="sidebar-item">
+            <a href="/" class="sidebar-item" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
                 Online Timer
             </a>
@@ -1842,7 +1763,7 @@
                     <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
                 </button>
                 <div class="sidebar-lang-list" id="sidebarLangList">
-                    <a href="/" hreflang="en" data-lang="en">English</a>
+                    <a href="/" hreflang="en" data-lang="en" class="active">English</a>
                     <a href="/hi/" hreflang="hi" data-lang="hi">हिंदी</a>
                     <a href="/es/" hreflang="es" data-lang="es">Español</a>
                     <a href="/fr/" hreflang="fr" data-lang="fr">Français</a>
@@ -1862,7 +1783,6 @@
             <header class="site-header">
                 <div class="header-left">
                     <a href="/" class="brand" aria-label="timerclock.app — home">
-                        <!-- FIX: relative URL so it works on staging / CDN / localhost -->
                         <img
                             src="/favicon.ico"
                             alt="Timer Clock logo"
@@ -1876,7 +1796,7 @@
                         <span class="brand-text">timerclock.app</span>
                     </a>
                     <nav class="main-nav" aria-label="Primary">
-                        <a href="/" class="nav-item">
+                        <a href="/" class="nav-item" aria-current="page">
                             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
                             Online Timer
                         </a>
@@ -1902,7 +1822,7 @@
                             <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
                         </button>
                         <div class="dropdown-content" id="langDropdown">
-                            <a href="/" hreflang="en" data-lang="en">English</a>
+                            <a href="/" hreflang="en" data-lang="en" class="active">English</a>
                             <a href="/hi/" hreflang="hi" data-lang="hi">हिंदी</a>
                             <a href="/es/" hreflang="es" data-lang="es">Español</a>
                             <a href="/fr/" hreflang="fr" data-lang="fr">Français</a>
@@ -1928,7 +1848,6 @@
                 <p class="hero-subtitle">Use a free online countdown timer for work, study, cooking, exercise, and everyday tasks.</p>
             </div>
 
-            <!-- FIX: tabindex="-1" so the skip link actually moves focus -->
             <main class="main-content" id="mainContent" tabindex="-1">
                 <div class="presets" id="presetsSection" role="group" aria-label="Timer presets">
                     <button type="button" class="preset-btn active" data-minutes="1"  aria-pressed="true">1 min</button>
@@ -1991,7 +1910,6 @@
                             <svg class="icon" id="soundOnIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                             <svg class="icon" id="soundOffIcon" style="display:none;" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
                         </button>
-                        <!-- FIX: dead fsExitIcon removed; fsExitBtn already handles exiting -->
                         <button type="button" class="btn-icon" id="fsBtn" title="Fullscreen clock" aria-label="Enter fullscreen clock">
                             <svg class="icon" id="fsEnterIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
                         </button>
@@ -2026,834 +1944,565 @@
                     <div class="step-num" aria-hidden="true">2</div>
                     <div class="step-body">
                         <h3>Start the countdown</h3>
-                        <p>Click the <strong>Start</strong> button or simply press <kbd>Space</kbd> on your keyboard. The large numbers count down the remaining time.</p>
+                        <p>Click <strong>Start</strong> or press <kbd>Space</kbd> on your keyboard. The large numbers count down the remaining time, and the circular ring fills as time elapses.</p>
                     </div>
                 </li>
                 <li class="step">
                     <div class="step-num" aria-hidden="true">3</div>
                     <div class="step-body">
                         <h3>Track your time from anywhere</h3>
-                        <p>The large digits show how much time is left at a glance. Even if you switch tabs or apps, the countdown continues accurately — the remaining time also updates in your browser tab title so you never lose track.</p>
+                        <p>The large digits show remaining time. Even if you switch tabs or apps, the countdown continues and updates in the browser tab title — so you always know how much time is left.</p>
                     </div>
                 </li>
                 <li class="step">
                     <div class="step-num" aria-hidden="true">4</div>
                     <div class="step-body">
                         <h3>Get alerted when time runs out</h3>
-                        <p>When the countdown reaches zero, you'll hear a short alert sound (unless muted). Allow <strong>browser notifications</strong> to receive an alert even when you're on another tab, so you'll never miss the end of a session.</p>
+                        <p>When the countdown reaches zero, an alert sound plays (unless muted). Enable browser notifications to be alerted even from another tab. We'll request permission automatically.</p>
                     </div>
                 </li>
                 <li class="step">
                     <div class="step-num" aria-hidden="true">5</div>
                     <div class="step-body">
-                        <h3>Pause, resume, or reset whenever you need</h3>
-                        <p>Click <strong>Pause</strong> (or press <kbd>Space</kbd> again) to freeze the timer, then <strong>Resume</strong> to pick up where you left off. Click <strong>Reset</strong> to stop the countdown and return to your original duration.</p>
+                        <h3>Pause, resume, or reset</h3>
+                        <p>Click <strong>Pause</strong> to freeze the timer, <strong>Resume</strong> to continue, or <strong>Reset</strong> to return to the original duration. You can also press <kbd>R</kbd> to reset quickly.</p>
                     </div>
                 </li>
                 <li class="step">
                     <div class="step-num" aria-hidden="true">6</div>
                     <div class="step-body">
-                        <h3>Go fullscreen for maximum visibility</h3>
-                        <p>Click the <strong>fullscreen</strong> icon to make the timer fill your screen — perfect for classrooms, kitchens, gyms, and presentations. A clean <strong>×</strong> appears in the top-right corner; tap it (or press <kbd>Esc</kbd>) to exit.</p>
+                        <h3>Go fullscreen</h3>
+                        <p>Click the fullscreen icon to make the timer fill your screen — perfect for classrooms, kitchens, or workout sessions. Press <kbd>Esc</kbd> or tap the × to exit.</p>
                     </div>
                 </li>
                 <li class="step">
                     <div class="step-num" aria-hidden="true">7</div>
                     <div class="step-body">
                         <h3>Toggle the alert sound</h3>
-                        <p>Use the <strong>mute</strong> icon to turn the end-of-timer sound on or off. The setting applies only to this visit — nothing is saved to your device.</p>
+                        <p>Use the mute icon next to the Start button to turn the end-of-timer sound on or off. The icon turns red when muted.</p>
                     </div>
                 </li>
             </ol>
         </section>
 
         <section class="faq-section" aria-labelledby="faqTitle">
-            <h2 id="faqTitle">Frequently asked questions</h2>
-            <p class="faq-intro">Quick answers to the most common questions about the online countdown timer.</p>
+            <h2 id="faqTitle">Frequently Asked Questions</h2>
+            <p class="faq-intro">Everything you need to know about using the Timer Clock online countdown timer.</p>
             <div class="faq-list">
                 <details class="faq-item">
                     <summary>Is this online countdown timer free?</summary>
-                    <div class="faq-body">Yes. Timer Clock is completely free, with no signup, no downloads, and no ads blocking the timer.</div>
+                    <div class="faq-body"><p>Yes. Timer Clock is completely free, with no signup, no downloads, and no ads blocking the timer.</p></div>
                 </details>
                 <details class="faq-item">
                     <summary>How do I set a timer?</summary>
-                    <div class="faq-body">Pick a preset button (1–60 minutes) or type custom hours, minutes, and seconds into the input fields. Then click <strong>Start</strong> or press <kbd>Space</kbd>.</div>
+                    <div class="faq-body"><p>Pick a preset button (1–60 minutes) or type custom hours, minutes, and seconds into the input fields. Then click <strong>Start</strong> or press <kbd>Space</kbd>.</p></div>
                 </details>
                 <details class="faq-item">
                     <summary>What is the maximum timer duration?</summary>
-                    <div class="faq-body">You can set a countdown timer for up to <strong>99 hours, 59 minutes, and 59 seconds</strong>.</div>
+                    <div class="faq-body"><p>You can set a countdown timer for up to <strong>99 hours, 59 minutes, and 59 seconds</strong>.</p></div>
                 </details>
                 <details class="faq-item">
                     <summary>Does the timer keep running in the background?</summary>
-                    <div class="faq-body">Yes. The countdown keeps running even if you switch tabs or apps, and the remaining time updates in your browser tab title.</div>
+                    <div class="faq-body"><p>Yes. The countdown keeps running even if you switch tabs or apps, and the remaining time updates in your browser tab title.</p></div>
                 </details>
                 <details class="faq-item">
                     <summary>Can I mute the alarm sound?</summary>
-                    <div class="faq-body">Yes. Use the <strong>mute</strong> icon next to the Start button to turn the end-of-timer sound on or off.</div>
+                    <div class="faq-body"><p>Yes. Use the mute icon next to the Start button to turn the end-of-timer sound on or off.</p></div>
                 </details>
                 <details class="faq-item">
                     <summary>Does it work on mobile?</summary>
-                    <div class="faq-body">Yes. The timer is fully responsive and works on phones, tablets, and desktops. It also supports fullscreen mode on mobile.</div>
+                    <div class="faq-body"><p>Yes. The timer is fully responsive and works on phones, tablets, and desktops. It also supports fullscreen mode on mobile.</p></div>
                 </details>
             </div>
         </section>
 
         <footer class="site-footer">
-            <nav class="footer-links" aria-label="Footer">
-                <a href="/contact">Contact Us</a>
+            <div class="footer-links">
                 <a href="/privacy">Privacy Policy</a>
-                <a href="/terms">Terms of Use</a>
-            </nav>
+                <a href="/terms">Terms of Service</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </div>
         </footer>
     </div>
 
-    <div class="modal-overlay hidden" id="modalOverlay">
-        <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalMessage" tabindex="-1">
-            <p id="modalMessage"></p>
+    <div class="modal-overlay hidden" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalText">
+        <div class="modal">
+            <p id="resetModalText">Reset the timer and clear your current countdown?</p>
             <div class="modal-buttons">
-                <button type="button" class="btn btn-reset" id="modalCancel">Cancel</button>
-                <button type="button" class="btn btn-start" id="modalOk">OK</button>
+                <button type="button" class="btn btn-reset" id="resetCancel">Cancel</button>
+                <button type="button" class="btn btn-start" id="resetConfirm">Reset</button>
             </div>
         </div>
     </div>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
     <script>
-    'use strict';
-
     (function () {
+        'use strict';
 
-        /* ============================================================
-           1. Constants & helpers
-           ============================================================ */
-        const LANG_PREFIXES = ['/hi', '/es', '/fr', '/de', '/pt', '/ru', '/ja', '/zh', '/ar'];
-        const LANG_LABELS = {
-            en: 'English', hi: 'हिंदी', es: 'Español', fr: 'Français', de: 'Deutsch',
-            pt: 'Português', ru: 'Русский', ja: '日本語', zh: '中文', ar: 'العربية'
+        // ---------------- State ----------------
+        var state = {
+            totalMs: 60000,
+            remainingMs: 60000,
+            endTime: 0,
+            intervalId: null,
+            phase: 'idle',      // idle | running | paused | finished
+            muted: false,
+            confirmReset: false
         };
-        const MAX_SECONDS = 99 * 3600 + 59 * 60 + 59;
-        const RING_RADIUS = 130;
-        const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-        const BASE_TITLE = 'Online Countdown Timer – Timer Clock';
-        const TICK_MS = 100;
 
-        const $id = (id) => document.getElementById(id);
-        const pad2 = (n) => String(n).padStart(2, '0');
-        const clampInt = (v, min, max) => {
-            let n = parseInt(v, 10);
-            if (isNaN(n)) n = min;
-            return Math.min(max, Math.max(min, n));
-        };
-        const prefersReducedMotion = () =>
-            !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        const normalisePath = (p) => {
-            if (!p) return '/';
-            if (p.length > 1 && p.charAt(p.length - 1) === '/') return p.slice(0, -1);
-            return p;
-        };
-        const detectLang = () => {
-            const p = normalisePath(window.location.pathname);
-            for (const pre of LANG_PREFIXES) {
-                if (p === pre || p.indexOf(pre + '/') === 0) return pre.slice(1);
+        // ---------------- DOM ----------------
+        var $ = function (id) { return document.getElementById(id); };
+        var timeEl      = $('mainTime');
+        var statusEl    = $('statusText');
+        var startBtn    = $('startBtn');
+        var startBtnTxt = $('startBtnText');
+        var playIcon    = $('playIcon');
+        var pauseIcon   = $('pauseIcon');
+        var resetBtn    = $('resetBtn');
+        var muteBtn     = $('muteBtn');
+        var soundOnIcon = $('soundOnIcon');
+        var soundOffIcon= $('soundOffIcon');
+        var fsBtn       = $('fsBtn');
+        var fsExitBtn   = $('fsExitBtn');
+        var ring        = $('progressRing');
+        var inputs      = { h: $('inputHours'), m: $('inputMinutes'), s: $('inputSeconds') };
+        var presets     = Array.prototype.slice.call(document.querySelectorAll('.preset-btn'));
+        var mainContent = $('mainContent');
+        var langBtn     = $('langBtn');
+        var langDropdown= $('langDropdown');
+        var mobileMenuBtn = $('mobileMenuBtn');
+        var mobileSidebar = $('mobileSidebar');
+        var sidebarOverlay= $('sidebarOverlay');
+        var sidebarLangBtn= $('sidebarLangBtn');
+        var sidebarLangList=$('sidebarLangList');
+        var resetModal  = $('resetModal');
+        var resetCancel = $('resetCancel');
+        var resetConfirm= $('resetConfirm');
+
+        var RING_CIRC = 2 * Math.PI * 130;
+        ring.style.strokeDasharray = RING_CIRC;
+        ring.style.strokeDashoffset = 0;
+
+        var audioCtx = null;
+
+        // ---------------- Helpers ----------------
+        function fmt(ms) {
+            var totalSec = Math.max(0, Math.ceil(ms / 1000));
+            var h = Math.floor(totalSec / 3600);
+            var m = Math.floor((totalSec % 3600) / 60);
+            var s = totalSec % 60;
+            return [h, m, s].map(function (n) { return String(n).padStart(2, '0'); }).join(':');
+        }
+
+        function showToast(msg) {
+            var old = document.querySelector('.toast');
+            if (old) old.remove();
+            var t = document.createElement('div');
+            t.className = 'toast';
+            t.textContent = msg;
+            document.body.appendChild(t);
+            requestAnimationFrame(function () { t.classList.add('show'); });
+            setTimeout(function () {
+                t.classList.remove('show');
+                setTimeout(function () { t.remove(); }, 400);
+            }, 2400);
+        }
+
+        function readInputs() {
+            var h = parseInt(inputs.h.value, 10) || 0;
+            var m = parseInt(inputs.m.value, 10) || 0;
+            var s = parseInt(inputs.s.value, 10) || 0;
+            h = Math.min(99, Math.max(0, h));
+            m = Math.min(59, Math.max(0, m));
+            s = Math.min(59, Math.max(0, s));
+            inputs.h.value = String(h).padStart(2, '0');
+            inputs.m.value = String(m).padStart(2, '0');
+            inputs.s.value = String(s).padStart(2, '0');
+            return (h * 3600 + m * 60 + s) * 1000;
+        }
+
+        function writeInputs(ms) {
+            var totalSec = Math.round(ms / 1000);
+            var h = Math.floor(totalSec / 3600);
+            var m = Math.floor((totalSec % 3600) / 60);
+            var s = totalSec % 60;
+            inputs.h.value = String(h).padStart(2, '0');
+            inputs.m.value = String(m).padStart(2, '0');
+            inputs.s.value = String(s).padStart(2, '0');
+        }
+
+        function setInputsDisabled(disabled) {
+            Object.keys(inputs).forEach(function (k) { inputs[k].disabled = disabled; });
+            presets.forEach(function (p) { p.disabled = disabled; });
+        }
+
+        function clearPresets() {
+            presets.forEach(function (p) {
+                p.classList.remove('active');
+                p.setAttribute('aria-pressed', 'false');
+            });
+        }
+
+        function updateTitle() {
+            if (state.phase === 'running') {
+                document.title = fmt(state.remainingMs) + ' – Timer Clock';
+            } else if (state.phase === 'paused') {
+                document.title = 'Paused – Timer Clock';
+            } else if (state.phase === 'finished') {
+                document.title = "Time's Up! – Timer Clock";
+            } else {
+                document.title = 'Online Countdown Timer – Timer Clock';
             }
-            return 'en';
-        };
-
-        /* ============================================================
-           2. DOM references
-           ============================================================ */
-        const mainTime        = $id('mainTime');
-        const timeDisplayEl   = $id('timeDisplay');
-        const timerDisplayEl  = $id('timerDisplay');
-        const statusText      = $id('statusText');
-        const progressRing    = $id('progressRing');
-        const startBtnText    = $id('startBtnText');
-        const startBtn        = $id('startBtn');
-        const resetBtn        = $id('resetBtn');
-        const playIcon        = $id('playIcon');
-        const pauseIcon       = $id('pauseIcon');
-        const inputHours      = $id('inputHours');
-        const inputMinutes    = $id('inputMinutes');
-        const inputSeconds    = $id('inputSeconds');
-        const muteBtn         = $id('muteBtn');
-        const soundOnIcon     = $id('soundOnIcon');
-        const soundOffIcon    = $id('soundOffIcon');
-        const langBtn         = $id('langBtn');
-        const langBtnLabel    = $id('langBtnLabel');
-        const langDropdown    = $id('langDropdown');
-        const mainContent     = $id('mainContent');
-        const modalOverlay    = $id('modalOverlay');
-        const modalBox        = $id('modalBox');
-        const modalMessage    = $id('modalMessage');
-        const modalOk         = $id('modalOk');
-        const modalCancel     = $id('modalCancel');
-        const toastEl         = $id('toast');
-        const mobileSidebar   = $id('mobileSidebar');
-        const sidebarOverlay  = $id('sidebarOverlay');
-        const mobileMenuBtn   = $id('mobileMenuBtn');
-        const sidebarLangBtn  = $id('sidebarLangBtn');
-        const sidebarLangList = $id('sidebarLangList');
-        const fsBtn           = $id('fsBtn');
-        const fsExitBtn       = $id('fsExitBtn');
-        const presetsSection  = $id('presetsSection');
-
-        /* ============================================================
-           3. Timer state
-           ============================================================ */
-        let totalMs      = 60000;
-        let remainingMs  = 60000;
-        let endAt        = 0;
-        let status       = 'idle';           // idle | running | paused | finished
-        let tickId       = null;
-        let muted        = false;
-        let audioCtx     = null;
-        let askedNotify  = false;
-        let toastTimer   = null;
-        let modalResolve = null;
-        let lastFocus    = null;
-
-        /* ============================================================
-           4. Time formatting & input helpers
-           ============================================================ */
-        function formatMs(ms) {
-            const totalSec = Math.max(0, Math.ceil(ms / 1000));
-            const h = Math.floor(totalSec / 3600);
-            const m = Math.floor((totalSec % 3600) / 60);
-            const s = totalSec % 60;
-            return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
         }
 
-        function readInputSeconds() {
-            const h = clampInt(inputHours.value, 0, 99);
-            const m = clampInt(inputMinutes.value, 0, 59);
-            const s = clampInt(inputSeconds.value, 0, 59);
-            return Math.min(MAX_SECONDS, h * 3600 + m * 60 + s);
-        }
-
-        function writeInputs(totalSec) {
-            totalSec = Math.max(0, Math.min(MAX_SECONDS, totalSec));
-            const h = Math.floor(totalSec / 3600);
-            const m = Math.floor((totalSec % 3600) / 60);
-            const s = totalSec % 60;
-            inputHours.value   = pad2(h);
-            inputMinutes.value = pad2(m);
-            inputSeconds.value = pad2(s);
-        }
-
-        function clearPresetSelection() {
-            presetsSection.querySelectorAll('.preset-btn').forEach((b) => {
-                b.classList.remove('active');
-                b.setAttribute('aria-pressed', 'false');
-            });
-        }
-
-        function selectPresetButton(btn) {
-            presetsSection.querySelectorAll('.preset-btn').forEach((b) => {
-                const active = b === btn;
-                b.classList.toggle('active', active);
-                b.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-        }
-
-        /* ============================================================
-           5. Rendering
-           ============================================================ */
         function render() {
-            mainTime.textContent = formatMs(remainingMs);
+            timeEl.textContent = fmt(state.remainingMs);
+            var elapsed = state.totalMs - state.remainingMs;
+            var frac = state.totalMs > 0 ? elapsed / state.totalMs : 0;
+            ring.style.strokeDashoffset = RING_CIRC * frac;
+            updateTitle();
+        }
 
-            const frac = totalMs > 0 ? Math.max(0, Math.min(1, remainingMs / totalMs)) : 0;
-            progressRing.style.strokeDasharray  = RING_CIRCUMFERENCE;
-            progressRing.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - frac);
-
-            const label = status === 'idle'     ? 'READY'
-                        : status === 'running'  ? 'RUNNING'
-                        : status === 'paused'   ? 'PAUSED'
-                        :                         "TIME'S UP";
-            if (statusText.textContent !== label) {
-                statusText.textContent = label;
-                statusText.classList.remove('status-pulse');
-                void statusText.offsetWidth;   // force reflow to restart animation
-                statusText.classList.add('status-pulse');
+        function setStatus(text, phase) {
+            statusEl.textContent = text;
+            if (phase) {
+                document.body.dataset.timerState = phase;
+                state.phase = phase;
             }
-
-            document.body.dataset.timerState = status;
-
-            if (status === 'running' || status === 'paused') {
-                document.title = formatMs(remainingMs) + ' – ' + BASE_TITLE;
-            } else {
-                document.title = BASE_TITLE;
-            }
+            statusEl.classList.remove('status-pulse');
+            void statusEl.offsetWidth;
+            statusEl.classList.add('status-pulse');
         }
 
-        function updateStartButton() {
-            if (status === 'running') {
-                startBtnText.textContent = 'Pause';
-                playIcon.style.display  = 'none';
-                pauseIcon.style.display = 'block';
-                startBtn.classList.add('is-running');
-                startBtn.setAttribute('aria-label', 'Pause timer');
-            } else if (status === 'paused') {
-                startBtnText.textContent = 'Resume';
-                playIcon.style.display  = 'block';
-                pauseIcon.style.display = 'none';
-                startBtn.classList.remove('is-running');
-                startBtn.setAttribute('aria-label', 'Resume timer');
-            } else if (status === 'finished') {
-                startBtnText.textContent = 'Restart';
-                playIcon.style.display  = 'block';
-                pauseIcon.style.display = 'none';
-                startBtn.classList.remove('is-running');
-                startBtn.setAttribute('aria-label', 'Restart timer');
-            } else {
-                startBtnText.textContent = 'Start';
-                playIcon.style.display  = 'block';
-                pauseIcon.style.display = 'none';
-                startBtn.classList.remove('is-running');
-                startBtn.setAttribute('aria-label', 'Start timer');
-            }
+        // ---------------- Sound ----------------
+        function playAlert() {
+            if (state.muted) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                var now = audioCtx.currentTime;
+                for (var i = 0; i < 6; i++) {
+                    var o = audioCtx.createOscillator();
+                    var g = audioCtx.createGain();
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.type = 'sine';
+                    o.frequency.value = 880;
+                    var t = now + i * 0.25;
+                    g.gain.setValueAtTime(0.0001, t);
+                    g.gain.linearRampToValueAtTime(0.35, t + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+                    o.start(t);
+                    o.stop(t + 0.23);
+                }
+            } catch (e) { /* audio not available */ }
         }
 
-        function updateInputsDisabled() {
-            const dis = (status === 'running' || status === 'paused');
-            inputHours.disabled   = dis;
-            inputMinutes.disabled = dis;
-            inputSeconds.disabled = dis;
-        }
-
-        function updatePresetsDisabled() {
-            const dis = (status === 'running' || status === 'paused');
-            presetsSection.querySelectorAll('.preset-btn').forEach((b) => { b.disabled = dis; });
-        }
-
-        /* ============================================================
-           6. Timer core
-           ============================================================ */
-        function startTick() {
-            stopTick();
-            tickId = setInterval(tick, TICK_MS);
-        }
-
-        function stopTick() {
-            if (tickId !== null) {
-                clearInterval(tickId);
-                tickId = null;
+        function spawnConfetti() {
+            var colors = ['#111111', '#666666', '#e11d48', '#0077ff', '#ffb800'];
+            for (var i = 0; i < 30; i++) {
+                var el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.width = '10px';
+                el.style.height = '10px';
+                el.style.background = colors[i % colors.length];
+                el.style.left = '50%';
+                el.style.top = '50%';
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                el.style.setProperty('--tx', (Math.random() * 600 - 300) + 'px');
+                el.style.setProperty('--ty', (Math.random() * -500 - 100) + 'px');
+                el.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+                document.body.appendChild(el);
+                (function (node) {
+                    setTimeout(function () { node.remove(); }, 2200);
+                })(el);
             }
         }
 
+        // ---------------- Core timer ----------------
         function tick() {
-            if (status !== 'running') return;
-            remainingMs = endAt - Date.now();
-            if (remainingMs <= 0) {
-                remainingMs = 0;
-                finish();
-                return;
-            }
+            if (state.phase !== 'running') return;
+            state.remainingMs = Math.max(0, state.endTime - Date.now());
             render();
+            if (state.remainingMs <= 0) finish();
         }
 
         function start() {
-            if (status === 'running') { pause(); return; }
-            if (status === 'paused')  { resume(); return; }
-
-            const sec = readInputSeconds();
-            if (sec <= 0) {
-                showModal('Please set a duration greater than zero.').then(() => {
-                    inputMinutes.focus();
-                    inputMinutes.select();
-                });
-                return;
+            if (state.phase === 'finished') reset();
+            if (state.phase === 'idle') {
+                var ms = readInputs();
+                if (ms <= 0) {
+                    showToast('Please set a valid time');
+                    return;
+                }
+                state.totalMs = ms;
+                state.remainingMs = ms;
             }
-
-            totalMs     = sec * 1000;
-            remainingMs = totalMs;
-            endAt       = Date.now() + totalMs;
-            status      = 'running';
-
-            requestNotifyPermission();
-            unlockAudio();
-
-            startTick();
-            render();
-            updateStartButton();
-            updateInputsDisabled();
-            updatePresetsDisabled();
+            state.endTime = Date.now() + state.remainingMs;
+            setStatus('RUNNING', 'running');
+            startBtnTxt.textContent = 'Pause';
+            playIcon.style.display = 'none';
+            pauseIcon.style.display = '';
+            startBtn.classList.add('is-running');
+            setInputsDisabled(true);
+            tick();
+            state.intervalId = setInterval(tick, 100);
         }
 
         function pause() {
-            if (status !== 'running') return;
-            remainingMs = Math.max(0, endAt - Date.now());
-            status = 'paused';
-            stopTick();
-            render();
-            updateStartButton();
-            updateInputsDisabled();
-            updatePresetsDisabled();
-        }
-
-        function resume() {
-            if (status !== 'paused') return;
-            if (remainingMs <= 0) { finish(); return; }
-            endAt  = Date.now() + remainingMs;
-            status = 'running';
-            startTick();
-            render();
-            updateStartButton();
-            updateInputsDisabled();
-            updatePresetsDisabled();
+            if (state.phase !== 'running') return;
+            clearInterval(state.intervalId);
+            state.intervalId = null;
+            setStatus('PAUSED', 'paused');
+            startBtnTxt.textContent = 'Resume';
+            playIcon.style.display = '';
+            pauseIcon.style.display = 'none';
+            startBtn.classList.remove('is-running');
         }
 
         function reset() {
-            stopTick();
-            status = 'idle';
-            const sec = readInputSeconds();
-            totalMs     = sec * 1000;
-            remainingMs = totalMs;
+            clearInterval(state.intervalId);
+            state.intervalId = null;
+            state.phase = 'idle';
+            state.remainingMs = state.totalMs;
+            document.body.dataset.timerState = 'idle';
+            setStatus('READY', 'idle');
+            startBtnTxt.textContent = 'Start';
+            playIcon.style.display = '';
+            pauseIcon.style.display = 'none';
+            startBtn.classList.remove('is-running');
+            setInputsDisabled(false);
             render();
-            updateStartButton();
-            updateInputsDisabled();
-            updatePresetsDisabled();
         }
 
         function finish() {
-            status = 'finished';
-            remainingMs = 0;
-            stopTick();
-
+            clearInterval(state.intervalId);
+            state.intervalId = null;
+            state.remainingMs = 0;
+            document.body.dataset.timerState = 'finished';
             document.body.classList.add('just-finished');
-            setTimeout(() => document.body.classList.remove('just-finished'), 1000);
-
+            setTimeout(function () { document.body.classList.remove('just-finished'); }, 1000);
+            setStatus("TIME'S UP!", 'finished');
+            startBtnTxt.textContent = 'Start';
+            playIcon.style.display = '';
+            pauseIcon.style.display = 'none';
+            startBtn.classList.remove('is-running');
+            setInputsDisabled(false);
             render();
-            updateStartButton();
-            updateInputsDisabled();
-            updatePresetsDisabled();
-
-            playBeep();
-            notifyDone();
-            confetti();
-            showToast("Time's up!");
-        }
-
-        /* ============================================================
-           7. Audio
-           ============================================================ */
-        function unlockAudio() {
-            try {
-                if (!audioCtx) {
-                    const AC = window.AudioContext || window.webkitAudioContext;
-                    if (!AC) return;
-                    audioCtx = new AC();
-                }
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-            } catch (e) { /* ignore */ }
-        }
-
-        function playBeep() {
-            if (muted) return;
-            try {
-                unlockAudio();
-                if (!audioCtx) return;
-                const now = audioCtx.currentTime;
-                for (let i = 0; i < 3; i++) {
-                    const osc  = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.value = 880;
-                    const t0 = now + i * 0.35;
-                    gain.gain.setValueAtTime(0.0001, t0);
-                    gain.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
-                    osc.connect(gain).connect(audioCtx.destination);
-                    osc.start(t0);
-                    osc.stop(t0 + 0.3);
-                }
-            } catch (e) { /* ignore */ }
-        }
-
-        /* ============================================================
-           8. Notifications
-           ============================================================ */
-        function requestNotifyPermission() {
-            if (askedNotify) return;
-            if (!('Notification' in window)) return;
-            if (Notification.permission === 'default') {
-                askedNotify = true;
-                try { Notification.requestPermission(); } catch (e) { /* ignore */ }
+            playAlert();
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification('Timer Clock', {
+                        body: "Time's up!",
+                        icon: '/favicon.ico'
+                    });
+                } catch (e) { /* ignore */ }
             }
+            if (!state.muted) spawnConfetti();
         }
 
-        function notifyDone() {
-            if (!('Notification' in window)) return;
-            if (Notification.permission !== 'granted') return;
-            try {
-                new Notification('Timer finished', {
-                    body: 'Your countdown timer has ended.',
-                    icon: '/favicon.ico',
-                    tag: 'timerclock'
-                });
-            } catch (e) { /* ignore */ }
-        }
+        // ---------------- Event wiring ----------------
+        startBtn.addEventListener('click', function () {
+            if (state.phase === 'running') pause();
+            else start();
+        });
 
-        /* ============================================================
-           9. Toast
-           ============================================================ */
-        function showToast(msg) {
-            toastEl.textContent = msg;
-            toastEl.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
-        }
+        resetBtn.addEventListener('click', function () {
+            if (state.phase === 'idle') { reset(); return; }
+            // Reset should be instant for a timer tool — no modal.
+            reset();
+        });
 
-        /* ============================================================
-           10. Modal (with focus management + trap)
-           ============================================================ */
-        function showModal(message) {
-            return new Promise((resolve) => {
-                lastFocus = document.activeElement;
-                modalMessage.textContent = message;
-                modalOverlay.classList.remove('hidden');
-                modalResolve = resolve;
-                setTimeout(() => modalOk.focus(), 30);
+        muteBtn.addEventListener('click', function () {
+            state.muted = !state.muted;
+            soundOnIcon.style.display = state.muted ? 'none' : '';
+            soundOffIcon.style.display = state.muted ? '' : 'none';
+            muteBtn.classList.toggle('muted', state.muted);
+            muteBtn.setAttribute('aria-label', state.muted ? 'Unmute' : 'Mute');
+            muteBtn.title = state.muted ? 'Unmute sound' : 'Mute sound';
+            showToast(state.muted ? 'Sound muted' : 'Sound on');
+        });
+
+        presets.forEach(function (p) {
+            p.addEventListener('click', function () {
+                if (state.phase === 'running' || state.phase === 'paused') return;
+                clearPresets();
+                p.classList.add('active');
+                p.setAttribute('aria-pressed', 'true');
+                var mins = parseInt(p.dataset.minutes, 10);
+                state.totalMs = mins * 60000;
+                state.remainingMs = state.totalMs;
+                writeInputs(state.totalMs);
+                if (state.phase === 'finished') {
+                    document.body.dataset.timerState = 'idle';
+                    setStatus('READY', 'idle');
+                }
+                render();
             });
-        }
-
-        function closeModal(result) {
-            modalOverlay.classList.add('hidden');
-            if (modalResolve) {
-                const fn = modalResolve;
-                modalResolve = null;
-                fn(result);
-            }
-            if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
-        }
-
-        modalOk.addEventListener('click', () => closeModal(true));
-        modalCancel.addEventListener('click', () => closeModal(false));
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeModal(false);
-        });
-        modalBox.addEventListener('keydown', (e) => {
-            if (e.key !== 'Tab') return;
-            const focusables = modalBox.querySelectorAll(
-                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-            );
-            if (!focusables.length) return;
-            const first = focusables[0];
-            const last  = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
         });
 
-        /* ============================================================
-           11. Confetti
-           ============================================================ */
-        function confetti() {
-            if (prefersReducedMotion()) return;
-            const colors = ['#111111', '#666666', '#999999', '#e11d48', '#3b82f6'];
-            const cx = window.innerWidth / 2;
-            const cy = window.innerHeight / 2;
-            for (let i = 0; i < 40; i++) {
-                const p = document.createElement('div');
-                p.className = 'confetti-piece';
-                const size = 6 + Math.random() * 8;
-                p.style.width  = size + 'px';
-                p.style.height = (size * 0.5) + 'px';
-                p.style.left   = cx + 'px';
-                p.style.top    = cy + 'px';
-                p.style.background = colors[i % colors.length];
-                p.style.setProperty('--tx',  (Math.random() * 400 - 200) + 'px');
-                p.style.setProperty('--ty',  (Math.random() * 400 - 200) + 'px');
-                p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
-                document.body.appendChild(p);
-                p.addEventListener('animationend', () => p.remove());
-            }
-        }
+        Object.keys(inputs).forEach(function (k) {
+            var input = inputs[k];
+            input.addEventListener('input', function () {
+                input.value = input.value.replace(/\D/g, '');
+                if (input.value.length > 2) input.value = input.value.slice(0, 2);
+                var max = input === inputs.h ? 99 : 59;
+                if (input.value !== '' && parseInt(input.value, 10) > max) {
+                    input.value = String(max);
+                }
+            });
+            input.addEventListener('blur', function () {
+                var max = input === inputs.h ? 99 : 59;
+                var v = parseInt(input.value, 10) || 0;
+                v = Math.min(max, Math.max(0, v));
+                input.value = String(v).padStart(2, '0');
+                if (state.phase === 'idle' || state.phase === 'finished') {
+                    var ms = readInputs();
+                    if (ms > 0) {
+                        state.totalMs = ms;
+                        state.remainingMs = ms;
+                        clearPresets();
+                        if (state.phase === 'finished') {
+                            document.body.dataset.timerState = 'idle';
+                            setStatus('READY', 'idle');
+                        }
+                        render();
+                    }
+                }
+            });
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    input.blur();
+                    if (state.phase === 'idle' || state.phase === 'paused') start();
+                }
+            });
+        });
 
-        /* ============================================================
-           12. Fullscreen
-           ============================================================ */
+        // Fullscreen
         function enterFullscreen() {
-            const el = mainContent;
-            try {
-                if (el.requestFullscreen) el.requestFullscreen();
-                else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-            } catch (e) { /* ignore */ }
+            var el = mainContent;
+            if (el.requestFullscreen) el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
         }
-
         function exitFullscreen() {
-            try {
-                if (document.fullscreenElement) document.exitFullscreen();
-                else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
-            } catch (e) { /* ignore */ }
+            if (document.exitFullscreen) document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
         }
-
-        fsBtn.addEventListener('click', () => {
-            if (document.fullscreenElement || document.webkitFullscreenElement) exitFullscreen();
-            else enterFullscreen();
-        });
+        fsBtn.addEventListener('click', enterFullscreen);
         fsExitBtn.addEventListener('click', exitFullscreen);
 
-        document.addEventListener('fullscreenchange', () => {
-            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        function syncFsUI() {
+            var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
             fsBtn.setAttribute('aria-label', isFs ? 'Exit fullscreen' : 'Enter fullscreen clock');
+            fsBtn.title = isFs ? 'Exit fullscreen' : 'Fullscreen clock';
+        }
+        document.addEventListener('fullscreenchange', syncFsUI);
+        document.addEventListener('webkitfullscreenchange', syncFsUI);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+            var tag = (e.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (state.phase === 'running') pause();
+                else if (state.phase === 'idle' || state.phase === 'paused') start();
+                else if (state.phase === 'finished') reset();
+            } else if (e.key === 'Escape') {
+                if (document.fullscreenElement || document.webkitFullscreenElement) exitFullscreen();
+                if (langDropdown.classList.contains('show')) {
+                    langDropdown.classList.remove('show');
+                    langBtn.setAttribute('aria-expanded', 'false');
+                }
+                if (mobileSidebar.classList.contains('open')) closeSidebar();
+            } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                reset();
+            } else if (e.key === 'm' || e.key === 'M') {
+                muteBtn.click();
+            }
         });
 
-        /* ============================================================
-           13. Ripple
-           ============================================================ */
-        function attachRipple(btn) {
-            btn.addEventListener('pointerdown', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const r = document.createElement('span');
-                r.className = 'ripple';
-                r.style.width  = size + 'px';
-                r.style.height = size + 'px';
-                r.style.left   = (e.clientX - rect.left - size / 2) + 'px';
-                r.style.top    = (e.clientY - rect.top  - size / 2) + 'px';
-                btn.appendChild(r);
-                r.addEventListener('animationend', () => r.remove());
-            });
-        }
-
-        /* ============================================================
-           14. Language dropdown
-           ============================================================ */
-        function closeLangDropdown() {
-            langDropdown.classList.remove('show');
-            langBtn.setAttribute('aria-expanded', 'false');
-        }
-
-        langBtn.addEventListener('click', (e) => {
+        // Language dropdown (desktop)
+        langBtn.addEventListener('click', function (e) {
             e.stopPropagation();
-            const open = langDropdown.classList.contains('show');
-            if (open) closeLangDropdown();
-            else {
-                langDropdown.classList.add('show');
-                langBtn.setAttribute('aria-expanded', 'true');
-            }
+            var open = langDropdown.classList.toggle('show');
+            langBtn.setAttribute('aria-expanded', String(open));
         });
-
-        document.addEventListener('click', (e) => {
+        document.addEventListener('click', function (e) {
             if (!langDropdown.contains(e.target) && !langBtn.contains(e.target)) {
-                closeLangDropdown();
+                langDropdown.classList.remove('show');
+                langBtn.setAttribute('aria-expanded', 'false');
             }
         });
+        langDropdown.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
 
-        /* ============================================================
-           15. Mobile sidebar
-           ============================================================ */
+        // Mobile sidebar
         function openSidebar() {
             mobileSidebar.classList.add('open');
+            sidebarOverlay.classList.add('active');
             mobileSidebar.removeAttribute('inert');
             mobileSidebar.setAttribute('aria-hidden', 'false');
-            sidebarOverlay.classList.add('active');
             mobileMenuBtn.setAttribute('aria-expanded', 'true');
             document.body.classList.add('no-scroll');
-            const first = mobileSidebar.querySelector('.sidebar-item');
-            if (first) setTimeout(() => first.focus(), 120);
         }
-
         function closeSidebar() {
             mobileSidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
             mobileSidebar.setAttribute('inert', '');
             mobileSidebar.setAttribute('aria-hidden', 'true');
-            sidebarOverlay.classList.remove('active');
             mobileMenuBtn.setAttribute('aria-expanded', 'false');
             document.body.classList.remove('no-scroll');
-            mobileMenuBtn.focus();
+            sidebarLangList.classList.remove('show');
+            sidebarLangBtn.setAttribute('aria-expanded', 'false');
         }
-
-        mobileMenuBtn.addEventListener('click', () => {
+        mobileMenuBtn.addEventListener('click', function () {
             if (mobileSidebar.classList.contains('open')) closeSidebar();
             else openSidebar();
         });
         sidebarOverlay.addEventListener('click', closeSidebar);
 
-        sidebarLangBtn.addEventListener('click', () => {
-            const expanded = sidebarLangBtn.getAttribute('aria-expanded') === 'true';
-            sidebarLangBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-            sidebarLangList.classList.toggle('show', !expanded);
+        sidebarLangBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = sidebarLangList.classList.toggle('show');
+            sidebarLangBtn.setAttribute('aria-expanded', String(open));
+        });
+        // Close mobile sidebar when a nav link is clicked
+        mobileSidebar.querySelectorAll('a.sidebar-item').forEach(function (link) {
+            link.addEventListener('click', function () { closeSidebar(); });
         });
 
-        /* ============================================================
-           16. Inputs
-           ============================================================ */
-        [inputHours, inputMinutes, inputSeconds].forEach((inp) => {
-            const max = inp === inputHours ? 99 : 59;
-
-            inp.addEventListener('input', () => {
-                inp.value = inp.value.replace(/\D/g, '').slice(0, 2);
-                if (status === 'idle') {
-                    clearPresetSelection();
-                    const sec = readInputSeconds();
-                    totalMs     = sec * 1000;
-                    remainingMs = totalMs;
-                    render();
-                }
-            });
-
-            inp.addEventListener('blur', () => {
-                const sec = readInputSeconds();
-                writeInputs(sec);
-                if (status === 'idle') {
-                    totalMs     = sec * 1000;
-                    remainingMs = totalMs;
-                    render();
-                }
-            });
-
-            inp.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    start();
-                    return;
-                }
-                if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    const dir = e.key === 'ArrowUp' ? 1 : -1;
-                    let v = clampInt(inp.value, 0, max);
-                    v = Math.min(max, Math.max(0, v + dir));
-                    inp.value = pad2(v);
-                    inp.dispatchEvent(new Event('input'));
-                }
-            });
+        // Modal wiring (kept for future use — currently reset is instant)
+        resetCancel.addEventListener('click', function () { resetModal.classList.add('hidden'); });
+        resetConfirm.addEventListener('click', function () {
+            resetModal.classList.add('hidden');
+            reset();
+        });
+        resetModal.addEventListener('click', function (e) {
+            if (e.target === resetModal) resetModal.classList.add('hidden');
         });
 
-        /* ============================================================
-           17. Presets
-           ============================================================ */
-        presetsSection.querySelectorAll('.preset-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                if (status === 'running' || status === 'paused') return;
-                const mins = parseInt(btn.dataset.minutes, 10);
-                if (isNaN(mins)) return;
-                writeInputs(mins * 60);
-                totalMs     = mins * 60 * 1000;
-                remainingMs = totalMs;
-                status      = 'idle';
-                selectPresetButton(btn);
-                render();
-                updateStartButton();
-            });
-        });
-
-        /* ============================================================
-           18. Main controls
-           ============================================================ */
-        startBtn.addEventListener('click', start);
-        resetBtn.addEventListener('click', reset);
-
-        muteBtn.addEventListener('click', () => {
-            muted = !muted;
-            soundOnIcon.style.display  = muted ? 'none' : 'block';
-            soundOffIcon.style.display = muted ? 'block' : 'none';
-            muteBtn.classList.toggle('muted', muted);
-            muteBtn.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
-            muteBtn.title = muted ? 'Unmute sound' : 'Mute sound';
-        });
-
-        /* ============================================================
-           19. Keyboard shortcuts
-           ============================================================ */
-        document.addEventListener('keydown', (e) => {
-            const t = e.target;
-            const tag = t && t.tagName ? t.tagName.toLowerCase() : '';
-
-            if (e.key === ' ' || e.code === 'Space') {
-                if (tag === 'input' || tag === 'textarea' || tag === 'button' ||
-                    tag === 'a' || tag === 'summary' || (t && t.isContentEditable)) return;
-                if (!modalOverlay.classList.contains('hidden')) return;
-                e.preventDefault();
-                start();
-                return;
-            }
-
-            if (e.key === 'Escape') {
-                if (!modalOverlay.classList.contains('hidden')) { closeModal(false); return; }
-                if (document.fullscreenElement || document.webkitFullscreenElement) { exitFullscreen(); return; }
-                if (langDropdown.classList.contains('show')) { closeLangDropdown(); return; }
-                if (mobileSidebar.classList.contains('open')) { closeSidebar(); return; }
-            }
-        });
-
-        /* ============================================================
-           20. Language detection & highlight
-           ============================================================ */
-        function applyLanguageHighlight() {
-            const lang = detectLang();
-            if (langBtnLabel) langBtnLabel.textContent = LANG_LABELS[lang] || 'English';
-            document.querySelectorAll('[data-lang]').forEach((a) => {
-                a.classList.toggle('active', a.dataset.lang === lang);
-            });
+        // Notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            setTimeout(function () {
+                try { Notification.requestPermission(); } catch (e) { /* ignore */ }
+            }, 3000);
         }
 
-        /* ============================================================
-           21. Init
-           ============================================================ */
-        function init() {
-            // Sidebar a11y baseline
-            mobileSidebar.setAttribute('inert', '');
-            mobileSidebar.setAttribute('aria-hidden', 'true');
+        // Entrance animation flag
+        window.addEventListener('load', function () {
+            document.body.classList.add('entrance-done');
+        });
 
-            // Preset baseline
-            const firstPreset = presetsSection.querySelector('.preset-btn');
-            if (firstPreset) selectPresetButton(firstPreset);
-
-            // Ring baseline
-            progressRing.style.strokeDasharray = RING_CIRCUMFERENCE;
-
-            // Timer baseline from inputs
-            const sec = readInputSeconds();
-            totalMs     = sec * 1000;
-            remainingMs = totalMs;
-            status      = 'idle';
-            render();
-            updateStartButton();
-            updateInputsDisabled();
-            updatePresetsDisabled();
-
-            // Language
-            applyLanguageHighlight();
-
-            // Ripple
-            document.querySelectorAll('.preset-btn, .btn, .btn-icon').forEach(attachRipple);
-
-            // Stop entrance animations once they've played
-            setTimeout(() => document.body.classList.add('entrance-done'), 1600);
-
-            // Page visibility: re-sync display when returning to the tab
-            document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && status === 'running') {
-                    remainingMs = endAt - Date.now();
-                    if (remainingMs <= 0) { remainingMs = 0; finish(); }
-                    else render();
-                }
-            });
-        }
-
-        init();
-
+        // Init
+        render();
     })();
     </script>
-    <script>
-document.querySelectorAll(
-    '.main-nav a.nav-item, .sidebar-nav a.sidebar-item'
-).forEach(link => {
-    const linkPath = new URL(link.href).pathname.replace(/\/$/, '') || '/';
-    const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
-
-    if (linkPath === currentPath) {
-        link.setAttribute('aria-current', 'page');
-    } else {
-        link.removeAttribute('aria-current');
-    }
-});
-</script>
 </body>
 </html>

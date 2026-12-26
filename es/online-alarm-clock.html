@@ -2708,14 +2708,14 @@ button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
 </div>
 <div class="time-field" id="meridiemField">
 <label for="alarmMeridiem">AM / PM</label>
-<select aria-label="AM या PM" id="alarmMeridiem">
+<select aria-label="AM o PM" id="alarmMeridiem">
 <option value="AM">AM</option>
 <option value="PM">PM</option>
 </select>
 </div>
 <div class="label-field">
 <label for="alarmLabel">Nombre (opcional)</label>
-<input autocomplete="off" id="alarmLabel" maxlength="40" placeholder="Despertar, reunión, té…" type="text"/>
+<input aria-label="Nombre de la alarma" autocomplete="off" id="alarmLabel" maxlength="40" placeholder="Despertar, reunión, té…" type="text"/>
 </div>
 </div>
 <div class="alarm-form-actions">
@@ -3528,7 +3528,7 @@ button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
 
         alarmLabel.value = '';
 
-        let msg = 'Alarm set for ' + formatAlarmTime(alarm);
+        let msg = 'Alarma configurada para ' + formatAlarmTime(alarm);
         if (currentFormat === 12) msg += ' ' + meridiemOf(alarm.h);
         showToast(msg);
     });

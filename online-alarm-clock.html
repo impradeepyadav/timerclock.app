@@ -423,14 +423,14 @@
             opacity: 0;
         }
         .sidebar.open .sidebar-item {
-            animation: sidebarItemIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: sidebarItemIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
-        .sidebar.open .sidebar-item:nth-child(1) { animation-delay: 0.06s; }
-        .sidebar.open .sidebar-item:nth-child(2) { animation-delay: 0.10s; }
-        .sidebar.open .sidebar-item:nth-child(3) { animation-delay: 0.14s; }
-        .sidebar.open .sidebar-item:nth-child(4) { animation-delay: 0.18s; }
+        .sidebar.open .sidebar-nav > .sidebar-item:nth-child(1) { animation-delay: 0.06s; }
+        .sidebar.open .sidebar-nav > .sidebar-item:nth-child(2) { animation-delay: 0.10s; }
+        .sidebar.open .sidebar-nav > .sidebar-item:nth-child(3) { animation-delay: 0.14s; }
+        .sidebar.open .sidebar-nav > .sidebar-item:nth-child(4) { animation-delay: 0.18s; }
         .sidebar.open .sidebar-lang-container .sidebar-item { animation-delay: 0.22s; }
-        .sidebar.open .sidebar-item:nth-child(n+5) { animation-delay: 0.26s; }
+        .sidebar.open .sidebar-nav > .sidebar-item:nth-child(n+5) { animation-delay: 0.26s; }
 
         .sidebar-item:hover {
             background: var(--sidebar-hover);
@@ -537,7 +537,7 @@
 
         .header-left { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); flex: 0 0 auto; min-width: 0; }
 
-        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; color: var(--text-main); }
 
         .brand-logo {
             width: 32px; height: 32px;
@@ -1651,7 +1651,840 @@
             .sidebar-item { opacity: 1 !important; transform: none !important; }
             .ring-icon { animation: none; }
         }
-    </style>
+    
+/* Shared minimalist navigation and language motion */
+.main-nav .nav-item, .sidebar-nav .sidebar-item,
+#langBtn, #langDropdown a, #sidebarLangList a {
+ background: transparent;
+ transition: color .2s ease;
+}
+.main-nav .nav-item:hover, .sidebar-nav .sidebar-item:hover,
+#langBtn:hover, #langDropdown a:hover, #sidebarLangList a:hover {
+ background: transparent; color: var(--text-main); transform: none;
+}
+.main-nav .nav-item[aria-current="page"],
+.sidebar-nav .sidebar-item[aria-current="page"],
+#langDropdown a.active, #sidebarLangList a.active {
+ background: transparent; color: var(--text-main); font-weight: 600;
+}
+.sidebar-nav .sidebar-item[aria-current="page"] svg,
+.sidebar-nav .sidebar-item:hover svg { color: var(--text-main); }
+#langBtn[aria-expanded="true"] .chevron-icon,
+#sidebarLangBtn[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+@keyframes tcDesktopLangOpen {
+ from { opacity:0; transform:translateY(-14px) scale(.94); }
+ to { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes tcDesktopLangItem {
+ from { opacity:0; transform:translateY(-9px); }
+ to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+ #langDropdown.show {
+  display:block; transform-origin:top right;
+  animation:tcDesktopLangOpen 420ms cubic-bezier(.22,1,.36,1) both;
+ }
+ #langDropdown.show > a { animation:tcDesktopLangItem 300ms ease-out both; }
+ #langDropdown.show > a:nth-child(1) {animation-delay:35ms}
+ #langDropdown.show > a:nth-child(2) {animation-delay:55ms}
+ #langDropdown.show > a:nth-child(3) {animation-delay:75ms}
+ #langDropdown.show > a:nth-child(4) {animation-delay:95ms}
+ #langDropdown.show > a:nth-child(5) {animation-delay:115ms}
+ #langDropdown.show > a:nth-child(6) {animation-delay:135ms}
+ #langDropdown.show > a:nth-child(7) {animation-delay:155ms}
+ #langDropdown.show > a:nth-child(8) {animation-delay:175ms}
+ #langDropdown.show > a:nth-child(9) {animation-delay:195ms}
+ #langDropdown.show > a:nth-child(10) {animation-delay:215ms}
+}
+@media (prefers-reduced-motion:reduce) {
+ #langDropdown.show, #langDropdown.show > a, #sidebarLangList.show a {
+  animation:none; opacity:1; transform:none;
+ }
+ #langBtn .chevron-icon, #sidebarLangBtn .chevron {transition:none}
+}
+
+
+/* Minimal header and sidebar navigation */
+.main-nav .nav-item,
+.sidebar-nav .sidebar-item,
+.lang-btn,
+.dropdown-content a,
+.sidebar-lang-list a {
+    background: transparent;
+    transition: color 0.2s ease;
+}
+
+.main-nav .nav-item:hover,
+.sidebar-nav .sidebar-item:hover,
+.lang-btn:hover,
+.dropdown-content a:hover,
+.sidebar-lang-list a:hover {
+    background: transparent;
+    color: var(--text-main);
+    transform: none;
+}
+
+.sidebar.open .sidebar-item,
+.sidebar-lang-list a {
+    animation: none;
+}
+
+.sidebar-nav .sidebar-item:active,
+.lang-btn:active,
+.dropdown-content a:active,
+.sidebar-lang-list a:active {
+    transform: none;
+}
+
+.sidebar-nav .sidebar-item:hover svg,
+.lang-btn:hover svg,
+.lang-btn[aria-expanded="true"] svg {
+    color: var(--text-main);
+    fill: currentColor;
+}
+
+.main-nav .nav-item[aria-current="page"],
+.sidebar-nav .sidebar-item[aria-current="page"],
+.dropdown-content a.active,
+.sidebar-lang-list a.active {
+    color: var(--text-main);
+    font-weight: 600;
+    background: transparent;
+}
+
+.sidebar-nav .sidebar-item[aria-current="page"] svg {
+    color: var(--text-main);
+}
+
+
+/* Sidebar Language tab: original horizontal stagger, shared by desktop popup. */
+#langDropdown.show > a,
+#sidebarLangList.show > a {
+    animation: sidebarItemIn 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+#langDropdown.show > a:nth-child(1), #sidebarLangList.show > a:nth-child(1) { animation-delay: 20ms; }
+#langDropdown.show > a:nth-child(2), #sidebarLangList.show > a:nth-child(2) { animation-delay: 40ms; }
+#langDropdown.show > a:nth-child(3), #sidebarLangList.show > a:nth-child(3) { animation-delay: 60ms; }
+#langDropdown.show > a:nth-child(4), #sidebarLangList.show > a:nth-child(4) { animation-delay: 80ms; }
+#langDropdown.show > a:nth-child(5), #sidebarLangList.show > a:nth-child(5) { animation-delay: 100ms; }
+#langDropdown.show > a:nth-child(6), #sidebarLangList.show > a:nth-child(6) { animation-delay: 120ms; }
+#langDropdown.show > a:nth-child(7), #sidebarLangList.show > a:nth-child(7) { animation-delay: 140ms; }
+#langDropdown.show > a:nth-child(8), #sidebarLangList.show > a:nth-child(8) { animation-delay: 160ms; }
+#langDropdown.show > a:nth-child(9), #sidebarLangList.show > a:nth-child(9) { animation-delay: 180ms; }
+#langDropdown.show > a:nth-child(10), #sidebarLangList.show > a:nth-child(10) { animation-delay: 200ms; }
+#langBtn[aria-expanded="true"] .chevron-icon,
+#sidebarLangBtn[aria-expanded="true"] .chevron-icon {
+    transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+    #langDropdown.show > a, #sidebarLangList.show > a { animation: none; }
+}
+
+/* Shared language entry motion */
+@keyframes tc-language-item {
+  from { opacity:0; transform:translate3d(-14px,8px,0) scale(.96); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+#langDropdown.show > a, #sidebarLangList.show > a {
+  animation:tc-language-item 350ms cubic-bezier(.16,1,.3,1) both;
+  will-change:transform,opacity;
+}
+@media (prefers-reduced-motion:reduce) {
+  #langDropdown.show > a, #sidebarLangList.show > a { animation:none; }
+}
+/* Identical language hover and keyboard focus in both menus */
+#langDropdown.show > a, #sidebarLangList.show > a {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: background-color 220ms ease, color 220ms ease, padding-left 220ms ease;
+}
+#langDropdown.show > a.active, #sidebarLangList.show > a.active {
+  background: var(--sidebar-active);
+  color: var(--text-main);
+  font-weight: 600;
+}
+@media (hover:hover) {
+  #langDropdown.show > a:hover, #sidebarLangList.show > a:hover {
+    background: var(--sidebar-hover);
+    color: var(--text-main);
+    padding-left: 18px;
+  }
+}
+#langDropdown.show > a:focus-visible, #sidebarLangList.show > a:focus-visible {
+  background: var(--sidebar-hover);
+  color: var(--text-main);
+  padding-left: 18px;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+#langDropdown.show > a:active, #sidebarLangList.show > a:active {
+  background: var(--sidebar-active);
+  color: var(--text-main);
+}
+@media (prefers-reduced-motion:reduce) {
+  #langDropdown.show > a, #sidebarLangList.show > a { transition:none; }
+}
+
+
+/* Language hover: motion only, no highlight or color change */
+#langDropdown.show > a, #sidebarLangList.show > a {
+  padding: 10px 14px;
+  transition: transform 220ms cubic-bezier(.16,1,.3,1);
+}
+#langDropdown.show > a.active, #sidebarLangList.show > a.active {
+  background: transparent;
+}
+@media (hover:hover) {
+  #langDropdown.show > a:hover, #sidebarLangList.show > a:hover {
+    background: transparent;
+    color: var(--text-muted);
+    padding-left: 14px;
+    transform: translateX(4px);
+  }
+}
+#langDropdown.show > a:focus-visible, #sidebarLangList.show > a:focus-visible {
+  background: transparent;
+  color: var(--text-muted);
+  padding-left: 14px;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+#langDropdown.show > a:active, #sidebarLangList.show > a:active {
+  background: transparent;
+  transform: none;
+}
+@media (prefers-reduced-motion:reduce) {
+  #langDropdown.show > a:hover, #sidebarLangList.show > a:hover { transform:none; }
+}
+
+#langDropdown.show > a.active, #sidebarLangList.show > a.active,
+#langDropdown.show > a.active:hover, #sidebarLangList.show > a.active:hover {
+ color:var(--text-main);
+}
+
+
+/* Language tab click animation, separate from link hover motion */
+@keyframes tc-lang-tab-tap {
+  0% { transform:scale(1); }
+  40% { transform:scale(.96); }
+  100% { transform:scale(1); }
+}
+@keyframes tc-lang-label-in {
+  from { opacity:.65; transform:translateY(4px); }
+  to { opacity:1; transform:translateY(0); }
+}
+#langBtn, #sidebarLangBtn { transform-origin:center; }
+#langBtn.tc-lang-tap, #sidebarLangBtn.tc-lang-tap {
+  animation:tc-lang-tab-tap 300ms cubic-bezier(.16,1,.3,1);
+}
+#langBtn.tc-lang-tap #langBtnLabel,
+#sidebarLangBtn.tc-lang-tap .tc-sidebar-lang-label {
+  animation:tc-lang-label-in 300ms cubic-bezier(.16,1,.3,1);
+}
+@media(prefers-reduced-motion:reduce) {
+  #langBtn.tc-lang-tap, #sidebarLangBtn.tc-lang-tap,
+  #langBtn.tc-lang-tap #langBtnLabel, #sidebarLangBtn.tc-lang-tap .tc-sidebar-lang-label {animation:none;}
+}
+
+
+/* Language tab pointer and click feedback on desktop, tablet and mobile */
+#langBtn, #sidebarLangBtn {
+  transition: transform 220ms cubic-bezier(.16,1,.3,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  #langBtn:hover, #sidebarLangBtn:hover {
+    animation:tc-lang-tab-hover 360ms cubic-bezier(.16,1,.3,1) both;
+  }
+}
+@keyframes tc-lang-tab-hover {
+  0% { transform:translateX(0) scale(1); }
+  50% { transform:translateX(4px) scale(1.025); }
+  100% { transform:translateX(3px) scale(1); }
+}
+#langBtn.tc-lang-tap, #sidebarLangBtn.tc-lang-tap {
+  animation:tc-lang-tab-tap 300ms cubic-bezier(.16,1,.3,1) both;
+}
+@media(prefers-reduced-motion:reduce) {
+  #langBtn:hover, #sidebarLangBtn:hover,
+  #langBtn.tc-lang-tap, #sidebarLangBtn.tc-lang-tap {animation:none;transform:none;transition:none;}
+}
+
+
+/* Same motion-only hover and press feedback for every language link */
+@media (hover:hover) and (pointer:fine) {
+ #langDropdown.show > a:hover, #sidebarLangList.show > a:hover {
+  transform:translateX(4px) scale(1.025);
+  transform-origin:left center;
+ }
+}
+#langDropdown.show > a.tc-lang-tap, #sidebarLangList.show > a.tc-lang-tap {
+ animation:tc-lang-tab-tap 300ms cubic-bezier(.16,1,.3,1) both;
+}
+@media(prefers-reduced-motion:reduce) {
+ #langDropdown.show > a:hover, #sidebarLangList.show > a:hover,
+ #langDropdown.show > a.tc-lang-tap, #sidebarLangList.show > a.tc-lang-tap {
+  animation:none;transform:none;
+ }
+}
+
+
+/* Unified language motion: animate labels on open, links on interaction. */
+:is(#langDropdown, #sidebarLangList).show > a {
+  animation: none;
+  transform: none;
+  transition: transform 220ms cubic-bezier(.16,1,.3,1);
+  transform-origin: left center;
+  background: transparent;
+}
+:is(#langDropdown, #sidebarLangList).show > a > .tc-language-text {
+  display: inline-block;
+  animation: tc-language-item 350ms cubic-bezier(.16,1,.3,1) both;
+}
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(1) > .tc-language-text { animation-delay: 20ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(2) > .tc-language-text { animation-delay: 40ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(3) > .tc-language-text { animation-delay: 60ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(4) > .tc-language-text { animation-delay: 80ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(5) > .tc-language-text { animation-delay: 100ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(6) > .tc-language-text { animation-delay: 120ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(7) > .tc-language-text { animation-delay: 140ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(8) > .tc-language-text { animation-delay: 160ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(9) > .tc-language-text { animation-delay: 180ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(10) > .tc-language-text { animation-delay: 200ms; }
+
+@media (hover:hover) and (pointer:fine) {
+  :is(#langDropdown, #sidebarLangList).show > a:hover {
+    transform: translateX(4px) scale(1.025);
+    background: transparent;
+  }
+}
+:is(#langDropdown, #sidebarLangList).show > a:active {
+  transform: translateX(2px) scale(.96);
+  background: transparent;
+}
+:is(#langDropdown, #sidebarLangList).show > a.active { color:var(--text-main); }
+@media (prefers-reduced-motion:reduce) {
+  :is(#langDropdown, #sidebarLangList).show > a,
+  :is(#langDropdown, #sidebarLangList).show > a:hover,
+  :is(#langDropdown, #sidebarLangList).show > a:active { transform:none; transition:none; }
+  :is(#langDropdown, #sidebarLangList).show > a > .tc-language-text { animation:none; }
+}
+
+
+
+/* Index navigation styles, scoped to header and sidebar */
+body.no-scroll { overflow: hidden; }
+input, textarea, h1, h2, h3, p, a, .how-to-use, .time-text, .status-text,
+        .brand-text, .hero-title, .hero-subtitle, .footer-links a, .step-body p,
+        .faq-body {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
+        .mobile-menu-btn, .fs-exit-btn { touch-action: manipulation; }
+@keyframes dropdownPop {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.94); }
+            60% { opacity: 1; transform: translateY(2px) scale(1.01); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+@keyframes sidebarItemIn {
+            from { opacity: 0; transform: translateX(-12px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+.sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--sidebar-overlay-bg);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+.sidebar-overlay.active { opacity: 1; visibility: visible; }
+.sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: min(290px, 86vw);
+            height: 100vh;
+            height: 100dvh;
+            background: var(--sidebar-bg);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            z-index: 2000;
+            transform: translateX(-104%);
+            visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: calc(30px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            box-shadow: var(--sidebar-shadow);
+            border-right: 1px solid var(--sidebar-border);
+            transition: transform 0.45s cubic-bezier(0.34, 1.28, 0.64, 1), visibility 0s linear 0.45s;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-hover) transparent;
+        }
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+.sidebar.open {
+            transform: translateX(0);
+            visibility: visible;
+            transition: transform 0.45s cubic-bezier(0.34, 1.28, 0.64, 1), visibility 0s linear 0s;
+        }
+.sidebar-nav { display: flex; flex-direction: column; }
+.sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 13px 16px;
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: left;
+            margin-bottom: 2px;
+            text-decoration: none;
+            transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+            
+            opacity: 1;
+        }
+.sidebar.open .sidebar-item {
+            animation: sidebarItemIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+.sidebar.open .sidebar-nav > .sidebar-item:nth-child(1) { animation-delay: 0.06s; }
+.sidebar.open .sidebar-nav > .sidebar-item:nth-child(2) { animation-delay: 0.10s; }
+.sidebar.open .sidebar-nav > .sidebar-item:nth-child(3) { animation-delay: 0.14s; }
+.sidebar.open .sidebar-nav > .sidebar-item:nth-child(4) { animation-delay: 0.18s; }
+.sidebar.open .sidebar-lang-container .sidebar-item { animation-delay: 0.22s; }
+.sidebar-item:hover {
+            background: var(--sidebar-hover);
+            color: var(--text-main);
+            transform: translateX(3px);
+        }
+.sidebar-item:active { transform: translateX(1px) scale(0.99); }
+.sidebar-item svg { width: 20px; height: 20px; fill: currentColor; color: var(--text-muted); flex-shrink: 0; transition: color 0.22s; }
+.sidebar-item:hover svg { color: var(--text-main); }
+.sidebar-item .chevron { margin-left: auto; width: 14px !important; height: 14px !important; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+#sidebarLangBtn[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.sidebar-divider {
+            height: 1px;
+            background: var(--sidebar-border);
+            margin: 12px 16px;
+            border-radius: 1px;
+        }
+.sidebar-lang-container { display: flex; flex-direction: column; }
+.sidebar-lang-list {
+            display: none;
+            flex-direction: column;
+            padding-left: 8px;
+            gap: 2px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+.sidebar-lang-list.show { display: flex; }
+.sidebar-lang-list a {
+            padding: 10px 14px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: background-color 0.22s, color 0.22s, padding-left 0.22s;
+            animation: sidebarItemIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+.sidebar-lang-list a:nth-child(1) { animation-delay: 0.02s; }
+.sidebar-lang-list a:nth-child(2) { animation-delay: 0.04s; }
+.sidebar-lang-list a:nth-child(3) { animation-delay: 0.06s; }
+.sidebar-lang-list a:nth-child(4) { animation-delay: 0.08s; }
+.sidebar-lang-list a:nth-child(5) { animation-delay: 0.10s; }
+.sidebar-lang-list a:nth-child(6) { animation-delay: 0.12s; }
+.sidebar-lang-list a:nth-child(7) { animation-delay: 0.14s; }
+.sidebar-lang-list a:nth-child(8) { animation-delay: 0.16s; }
+.sidebar-lang-list a:nth-child(9) { animation-delay: 0.18s; }
+.sidebar-lang-list a:nth-child(10) { animation-delay: 0.20s; }
+.sidebar-lang-list a:hover {
+            background: var(--sidebar-hover);
+            color: var(--text-main);
+            padding-left: 18px;
+        }
+.sidebar-lang-list a.active {
+            background: var(--sidebar-active);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+.sidebar-lang-list a.active::after {
+            content: "";
+            display: inline-block;
+            width: 6px; height: 11px;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+            flex-shrink: 0;
+        }
+.mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--text-main);
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+.mobile-menu-btn:hover { background: var(--active-bg); }
+.mobile-menu-btn:active { transform: scale(0.94); }
+.mobile-menu-btn svg { width: 28px; height: 28px; display: block; }
+.mobile-menu-btn svg path { stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.header-left { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); flex: 0 0 auto; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; color: var(--text-main); }
+.brand-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            object-fit: contain;
+            flex-shrink: 0;
+            display: block;
+            background: transparent;
+        }
+.brand-text {
+            font-family: var(--font-display);
+            font-size: clamp(18px, 3vw, 22px);
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            color: var(--text-main);
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+.main-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            color: var(--text-muted);
+            font-size: clamp(13px, 1.4vw, 15px);
+            font-weight: 500;
+            border-radius: 8px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: color 0.25s, background-color 0.25s;
+        }
+.nav-item:hover { color: var(--text-main); background: var(--active-bg); }
+.nav-item svg { width: 20px; height: 20px; fill: currentColor; }
+.header-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; }
+.lang-dropdown { position: relative; }
+.lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
+            background: transparent;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+.lang-btn:hover { background: var(--active-bg); }
+.lang-btn:active { transform: scale(0.97); }
+.lang-btn svg.globe-icon { width: 16px; height: 16px; fill: var(--text-muted); }
+.lang-btn svg.chevron-icon { width: 14px; height: 14px; fill: var(--text-muted); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.lang-btn[aria-expanded="true"] svg.chevron-icon { transform: rotate(180deg); }
+.dropdown-content {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            min-width: 200px;
+            max-width: calc(100vw - 24px);
+            max-height: 380px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            background: var(--dd-bg);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            border-radius: 16px;
+            border: 1px solid var(--dd-border);
+            box-shadow: var(--dd-shadow);
+            z-index: 100;
+            padding: 6px;
+            display: none;
+            transform-origin: top right;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-hover) transparent;
+        }
+.dropdown-content::-webkit-scrollbar { width: 5px; }
+.dropdown-content::-webkit-scrollbar-track { background: transparent; }
+.dropdown-content::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
+.dropdown-content.show {
+            display: block;
+            animation: dropdownPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+.dropdown-content a {
+            color: var(--text-main);
+            padding: 10px 14px;
+            text-decoration: none;
+            display: block;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.3;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+.dropdown-content a:hover {
+            background: var(--dd-hover);
+            transform: translateX(2px);
+        }
+.dropdown-content a.active {
+            background: var(--dd-active);
+            font-weight: 600;
+        }
+@media (max-width: 768px) {.main-nav { display: none; }
+.header-actions { display: none; }
+.mobile-menu-btn { display: flex; }}
+@media (max-width: 480px) {.brand-text { font-size: 18px; }}
+@media (max-width: 360px) {.brand-text { font-size: 16px; }}
+@media (prefers-reduced-motion: reduce) {.sidebar-item { opacity: 1 !important; transform: none !important; }}
+.main-nav .nav-item[aria-current="page"],
+.sidebar-nav .sidebar-item[aria-current="page"] {
+    color: var(--text-main);
+    font-weight: 600;
+    background: transparent;
+}
+.sidebar-nav .sidebar-item[aria-current="page"] svg {
+    color: var(--text-main);
+}
+.main-nav .nav-item,
+.sidebar-nav .sidebar-item,
+.lang-btn,
+.dropdown-content a,
+.sidebar-lang-list a {
+    background: transparent;
+    transition: color 0.2s ease;
+}
+.main-nav .nav-item:hover,
+.sidebar-nav .sidebar-item:hover,
+.lang-btn:hover,
+.dropdown-content a:hover,
+.sidebar-lang-list a:hover {
+    background: transparent;
+    color: var(--text-main);
+    transform: none;
+}
+.sidebar.open .sidebar-item,
+.sidebar-lang-list a {
+    animation: none;
+}
+.sidebar-nav .sidebar-item:active,
+.lang-btn:active,
+.dropdown-content a:active,
+.sidebar-lang-list a:active {
+    transform: none;
+}
+.sidebar-nav .sidebar-item:hover svg,
+.lang-btn:hover svg,
+.lang-btn[aria-expanded="true"] svg {
+    color: var(--text-main);
+    fill: currentColor;
+}
+.main-nav .nav-item[aria-current="page"],
+.sidebar-nav .sidebar-item[aria-current="page"],
+.dropdown-content a.active,
+.sidebar-lang-list a.active {
+    color: var(--text-main);
+    font-weight: 600;
+    background: transparent;
+}
+.sidebar-nav .sidebar-item[aria-current="page"] svg {
+    color: var(--text-main);
+}
+#langDropdown.show > a,
+#sidebarLangList.show > a {
+    animation: sidebarItemIn 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+#langDropdown.show > a:nth-child(1), #sidebarLangList.show > a:nth-child(1) { animation-delay: 20ms; }
+#langDropdown.show > a:nth-child(2), #sidebarLangList.show > a:nth-child(2) { animation-delay: 40ms; }
+#langDropdown.show > a:nth-child(3), #sidebarLangList.show > a:nth-child(3) { animation-delay: 60ms; }
+#langDropdown.show > a:nth-child(4), #sidebarLangList.show > a:nth-child(4) { animation-delay: 80ms; }
+#langDropdown.show > a:nth-child(5), #sidebarLangList.show > a:nth-child(5) { animation-delay: 100ms; }
+#langDropdown.show > a:nth-child(6), #sidebarLangList.show > a:nth-child(6) { animation-delay: 120ms; }
+#langDropdown.show > a:nth-child(7), #sidebarLangList.show > a:nth-child(7) { animation-delay: 140ms; }
+#langDropdown.show > a:nth-child(8), #sidebarLangList.show > a:nth-child(8) { animation-delay: 160ms; }
+#langDropdown.show > a:nth-child(9), #sidebarLangList.show > a:nth-child(9) { animation-delay: 180ms; }
+#langDropdown.show > a:nth-child(10), #sidebarLangList.show > a:nth-child(10) { animation-delay: 200ms; }
+#langBtn[aria-expanded="true"] .chevron-icon,
+#sidebarLangBtn[aria-expanded="true"] .chevron-icon {
+    transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {#langDropdown.show > a, #sidebarLangList.show > a { animation: none; }}
+@keyframes tc-language-item {
+  from { opacity:0; transform:translate3d(-14px,8px,0) scale(.96); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+#langDropdown.show > a, #sidebarLangList.show > a {
+  animation:tc-language-item 350ms cubic-bezier(.16,1,.3,1) both;
+  will-change:transform,opacity;
+}
+@media (prefers-reduced-motion:reduce) {#langDropdown.show > a, #sidebarLangList.show > a { animation:none; }}
+#langDropdown.show > a, #sidebarLangList.show > a {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: background-color 220ms ease, color 220ms ease, padding-left 220ms ease;
+}
+#langDropdown.show > a.active, #sidebarLangList.show > a.active {
+  background: var(--sidebar-active);
+  color: var(--text-main);
+  font-weight: 600;
+}
+@media (hover:hover) {#langDropdown.show > a:hover, #sidebarLangList.show > a:hover {
+    background: var(--sidebar-hover);
+    color: var(--text-main);
+    padding-left: 18px;
+  }}
+#langDropdown.show > a:focus-visible, #sidebarLangList.show > a:focus-visible {
+  background: var(--sidebar-hover);
+  color: var(--text-main);
+  padding-left: 18px;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+#langDropdown.show > a:active, #sidebarLangList.show > a:active {
+  background: var(--sidebar-active);
+  color: var(--text-main);
+}
+@media (prefers-reduced-motion:reduce) {#langDropdown.show > a, #sidebarLangList.show > a { transition:none; }}
+#langDropdown.show > a, #sidebarLangList.show > a {
+  padding: 10px 14px;
+  transition: transform 220ms cubic-bezier(.16,1,.3,1);
+}
+#langDropdown.show > a.active, #sidebarLangList.show > a.active {
+  background: transparent;
+}
+@media (hover:hover) {#langDropdown.show > a:hover, #sidebarLangList.show > a:hover {
+    background: transparent;
+    color: var(--text-muted);
+    padding-left: 14px;
+    transform: translateX(4px);
+  }}
+#langDropdown.show > a:focus-visible, #sidebarLangList.show > a:focus-visible {
+  background: transparent;
+  color: var(--text-muted);
+  padding-left: 14px;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+#langDropdown.show > a:active, #sidebarLangList.show > a:active {
+  background: transparent;
+  transform: none;
+}
+@media (prefers-reduced-motion:reduce) {#langDropdown.show > a:hover, #sidebarLangList.show > a:hover { transform:none; }}
+#langDropdown.show > a.active, #sidebarLangList.show > a.active,
+#langDropdown.show > a.active:hover, #sidebarLangList.show > a.active:hover {
+ color:var(--text-main);
+}
+@keyframes tc-lang-tab-tap {
+  0% { transform:scale(1); }
+  40% { transform:scale(.96); }
+  100% { transform:scale(1); }
+}
+@keyframes tc-lang-label-in {
+  from { opacity:.65; transform:translateY(4px); }
+  to { opacity:1; transform:translateY(0); }
+}
+#langBtn, #sidebarLangBtn { transform-origin:center; }
+#langBtn.tc-lang-tap, #sidebarLangBtn.tc-lang-tap {
+  animation:tc-lang-tab-tap 300ms cubic-bezier(.16,1,.3,1);
+}
+#langBtn.tc-lang-tap #langBtnLabel,
+#sidebarLangBtn.tc-lang-tap .tc-sidebar-lang-label {
+  animation:tc-lang-label-in 300ms cubic-bezier(.16,1,.3,1);
+}
+@media(prefers-reduced-motion:reduce) {#langBtn.tc-lang-tap, #sidebarLangBtn.tc-lang-tap,
+  #langBtn.tc-lang-tap #langBtnLabel, #sidebarLangBtn.tc-lang-tap .tc-sidebar-lang-label {animation:none;}}
+#langBtn, #sidebarLangBtn {
+  transition: transform 220ms cubic-bezier(.16,1,.3,1);
+}
+@media (hover:hover) and (pointer:fine) {#langBtn:hover, #sidebarLangBtn:hover {
+    animation:tc-lang-tab-hover 360ms cubic-bezier(.16,1,.3,1) both;
+  }}
+@keyframes tc-lang-tab-hover {
+  0% { transform:translateX(0) scale(1); }
+  50% { transform:translateX(4px) scale(1.025); }
+  100% { transform:translateX(3px) scale(1); }
+}
+#langBtn.tc-lang-tap, #sidebarLangBtn.tc-lang-tap {
+  animation:tc-lang-tab-tap 300ms cubic-bezier(.16,1,.3,1) both;
+}
+@media(prefers-reduced-motion:reduce) {#langBtn:hover, #sidebarLangBtn:hover,
+  #langBtn.tc-lang-tap, #sidebarLangBtn.tc-lang-tap {animation:none;transform:none;transition:none;}}
+@media (hover:hover) and (pointer:fine) {#langDropdown.show > a:hover, #sidebarLangList.show > a:hover {
+  transform:translateX(4px) scale(1.025);
+  transform-origin:left center;
+ }}
+#langDropdown.show > a.tc-lang-tap, #sidebarLangList.show > a.tc-lang-tap {
+ animation:tc-lang-tab-tap 300ms cubic-bezier(.16,1,.3,1) both;
+}
+@media(prefers-reduced-motion:reduce) {#langDropdown.show > a:hover, #sidebarLangList.show > a:hover,
+ #langDropdown.show > a.tc-lang-tap, #sidebarLangList.show > a.tc-lang-tap {
+  animation:none;transform:none;
+ }}
+:is(#langDropdown, #sidebarLangList).show > a {
+  animation: none;
+  transform: none;
+  transition: transform 220ms cubic-bezier(.16,1,.3,1);
+  transform-origin: left center;
+  background: transparent;
+}
+:is(#langDropdown, #sidebarLangList).show > a > .tc-language-text {
+  display: inline-block;
+  animation: tc-language-item 350ms cubic-bezier(.16,1,.3,1) both;
+}
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(1) > .tc-language-text { animation-delay: 20ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(2) > .tc-language-text { animation-delay: 40ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(3) > .tc-language-text { animation-delay: 60ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(4) > .tc-language-text { animation-delay: 80ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(5) > .tc-language-text { animation-delay: 100ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(6) > .tc-language-text { animation-delay: 120ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(7) > .tc-language-text { animation-delay: 140ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(8) > .tc-language-text { animation-delay: 160ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(9) > .tc-language-text { animation-delay: 180ms; }
+:is(#langDropdown, #sidebarLangList).show > a:nth-child(10) > .tc-language-text { animation-delay: 200ms; }
+@media (hover:hover) and (pointer:fine) {:is(#langDropdown, #sidebarLangList).show > a:hover {
+    transform: translateX(4px) scale(1.025);
+    background: transparent;
+  }}
+:is(#langDropdown, #sidebarLangList).show > a:active {
+  transform: translateX(2px) scale(.96);
+  background: transparent;
+}
+:is(#langDropdown, #sidebarLangList).show > a.active { color:var(--text-main); }
+@media (prefers-reduced-motion:reduce) {:is(#langDropdown, #sidebarLangList).show > a,
+  :is(#langDropdown, #sidebarLangList).show > a:hover,
+  :is(#langDropdown, #sidebarLangList).show > a:active { transform:none; transition:none; }
+:is(#langDropdown, #sidebarLangList).show > a > .tc-language-text { animation:none; }}
+</style>
 </head>
 <body>
 
@@ -1665,7 +2498,7 @@
     <!-- Mobile sidebar -->
     <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
     <aside class="sidebar" id="mobileSidebar" aria-label="Mobile menu" aria-hidden="true" inert>
-        <nav class="sidebar-nav" aria-label="Mobile menu">
+        <nav class="sidebar-nav">
             <a href="/" class="sidebar-item">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
                 Online Timer
@@ -1674,7 +2507,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
                 Stopwatch
             </a>
-            <a href="/online-alarm-clock" class="sidebar-item">
+            <a href="/online-alarm-clock" class="sidebar-item" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
                 Online Alarm Clock
             </a>
@@ -1686,20 +2519,20 @@
             <div class="sidebar-lang-container">
                 <button type="button" class="sidebar-item" id="sidebarLangBtn" aria-expanded="false" aria-controls="sidebarLangList">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.08 16zm2.95-8H5.08a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
-                    Language
+                    <span class="tc-sidebar-lang-label">Language</span>
                     <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
                 </button>
                 <div class="sidebar-lang-list" id="sidebarLangList">
-                    <a href="/" hreflang="en" data-lang="en">English</a>
-                    <a href="/hi" hreflang="hi" data-lang="hi">हिंदी</a>
-                    <a href="/es" hreflang="es" data-lang="es">Español</a>
-                    <a href="/fr" hreflang="fr" data-lang="fr">Français</a>
-                    <a href="/de" hreflang="de" data-lang="de">Deutsch</a>
-                    <a href="/pt" hreflang="pt" data-lang="pt">Português</a>
-                    <a href="/ru" hreflang="ru" data-lang="ru">Русский</a>
-                    <a href="/ja" hreflang="ja" data-lang="ja">日本語</a>
-                    <a href="/zh" hreflang="zh" data-lang="zh">中文</a>
-                    <a href="/ar" hreflang="ar" data-lang="ar">العربية</a>
+                    <a href="/" hreflang="en" data-lang="en"><span class="tc-language-text">English</span></a>
+                    <a href="/hi/" hreflang="hi" data-lang="hi"><span class="tc-language-text">हिंदी</span></a>
+                    <a href="/es/" hreflang="es" data-lang="es"><span class="tc-language-text">Español</span></a>
+                    <a href="/fr/" hreflang="fr" data-lang="fr"><span class="tc-language-text">Français</span></a>
+                    <a href="/de/" hreflang="de" data-lang="de"><span class="tc-language-text">Deutsch</span></a>
+                    <a href="/pt/" hreflang="pt" data-lang="pt"><span class="tc-language-text">Português</span></a>
+                    <a href="/ru/" hreflang="ru" data-lang="ru"><span class="tc-language-text">Русский</span></a>
+                    <a href="/ja/" hreflang="ja" data-lang="ja"><span class="tc-language-text">日本語</span></a>
+                    <a href="/zh/" hreflang="zh-Hans" data-lang="zh"><span class="tc-language-text">中文</span></a>
+                    <a href="/ar/" hreflang="ar" data-lang="ar"><span class="tc-language-text">العربية</span></a>
                 </div>
             </div>
         </nav>
@@ -1710,7 +2543,17 @@
             <header class="site-header">
                 <div class="header-left">
                     <a href="/" class="brand" aria-label="timerclock.app — home">
-                        <img src="https://timerclock.app/favicon.ico" alt="Timer Clock logo" class="brand-logo" width="32" height="32">
+                        <!-- FIX: relative URL so it works on staging / CDN / localhost -->
+                        <img
+                            src="/favicon.ico"
+                            alt="Timer Clock logo"
+                            class="brand-logo"
+                            width="32"
+                            height="32"
+                            loading="eager"
+                            decoding="async"
+                            onerror="this.style.visibility='hidden'"
+                        >
                         <span class="brand-text">timerclock.app</span>
                     </a>
                     <nav class="main-nav" aria-label="Primary">
@@ -1740,16 +2583,16 @@
                             <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
                         </button>
                         <div class="dropdown-content" id="langDropdown">
-                            <a href="/" hreflang="en" data-lang="en">English</a>
-                            <a href="/hi" hreflang="hi" data-lang="hi">हिंदी</a>
-                            <a href="/es" hreflang="es" data-lang="es">Español</a>
-                            <a href="/fr" hreflang="fr" data-lang="fr">Français</a>
-                            <a href="/de" hreflang="de" data-lang="de">Deutsch</a>
-                            <a href="/pt" hreflang="pt" data-lang="pt">Português</a>
-                            <a href="/ru" hreflang="ru" data-lang="ru">Русский</a>
-                            <a href="/ja" hreflang="ja" data-lang="ja">日本語</a>
-                            <a href="/zh" hreflang="zh" data-lang="zh">中文</a>
-                            <a href="/ar" hreflang="ar" data-lang="ar">العربية</a>
+                            <a href="/" hreflang="en" data-lang="en"><span class="tc-language-text">English</span></a>
+                            <a href="/hi/" hreflang="hi" data-lang="hi"><span class="tc-language-text">हिंदी</span></a>
+                            <a href="/es/" hreflang="es" data-lang="es"><span class="tc-language-text">Español</span></a>
+                            <a href="/fr/" hreflang="fr" data-lang="fr"><span class="tc-language-text">Français</span></a>
+                            <a href="/de/" hreflang="de" data-lang="de"><span class="tc-language-text">Deutsch</span></a>
+                            <a href="/pt/" hreflang="pt" data-lang="pt"><span class="tc-language-text">Português</span></a>
+                            <a href="/ru/" hreflang="ru" data-lang="ru"><span class="tc-language-text">Русский</span></a>
+                            <a href="/ja/" hreflang="ja" data-lang="ja"><span class="tc-language-text">日本語</span></a>
+                            <a href="/zh/" hreflang="zh-Hans" data-lang="zh"><span class="tc-language-text">中文</span></a>
+                            <a href="/ar/" hreflang="ar" data-lang="ar"><span class="tc-language-text">العربية</span></a>
                         </div>
                     </div>
                 </div>
@@ -2828,14 +3671,18 @@
     }
 
     function closeSidebar() {
+        const wasOpen = mobileSidebar.classList.contains('open');
         mobileSidebar.classList.remove('open');
         mobileSidebar.setAttribute('inert', '');
         mobileSidebar.setAttribute('aria-hidden', 'true');
         sidebarOverlay.classList.remove('active');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        sidebarLangBtn.setAttribute('aria-expanded', 'false');
+        sidebarLangList.classList.remove('show');
         if (ringOverlay.classList.contains('hidden') && modalOverlay.classList.contains('hidden')) {
             document.body.classList.remove('no-scroll');
         }
+        if (wasOpen && mobileMenuBtn.getClientRects().length) mobileMenuBtn.focus();
     }
 
     mobileMenuBtn.addEventListener('click', () => {
@@ -2873,6 +3720,40 @@
         if (!langDropdown.classList.contains('show')) return;
         if (langDropdown.contains(e.target) || langBtn.contains(e.target)) return;
         closeLangDropdown();
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        if (langDropdown.classList.contains('show')) {
+            closeLangDropdown();
+            langBtn.focus();
+        } else if (sidebarLangBtn.getAttribute('aria-expanded') === 'true') {
+            sidebarLangBtn.setAttribute('aria-expanded', 'false');
+            sidebarLangList.classList.remove('show');
+            sidebarLangBtn.focus();
+        }
+    });
+
+
+    // Same language interaction feedback as the index page.
+    document.querySelectorAll('#langBtn, #sidebarLangBtn, #langDropdown a, #sidebarLangList a').forEach((el) => {
+        el.addEventListener('click', () => {
+            el.classList.remove('tc-lang-tap');
+            void el.offsetWidth;
+            el.classList.add('tc-lang-tap');
+        });
+        el.addEventListener('animationend', () => el.classList.remove('tc-lang-tap'));
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab' || !mobileSidebar.classList.contains('open')) return;
+        const items = [...mobileSidebar.querySelectorAll('a, button')].filter(el => el.getClientRects().length);
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault(); first.focus();
+        }
     });
 
     function initLangUI() {

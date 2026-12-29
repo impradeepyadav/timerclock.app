@@ -14,7 +14,7 @@
 <meta content="index, follow" name="bingbot"/>
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
 <meta content="#0a0a0a" media="(prefers-color-scheme: dark)" name="theme-color"/>
-<meta content="light dark" name="color-scheme"/>
+<meta name="color-scheme" content="light dark"/>
 <meta content="telephone=no" name="format-detection"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
@@ -3748,7 +3748,51 @@ button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
   0% { transform:translateX(0) scale(1); }
   50% { transform:translateX(4px) scale(1.025); }
   100% { transform:translateX(3px) scale(1); }
-}</style><style id="world-clock-language-theme-fix">
+}
+/* Match index page: follow the operating system / browser color preference automatically. */
+@media (prefers-color-scheme: dark) {
+    :root {
+color-scheme: dark;
+                --bg: #0a0a0a;
+                --bg-soft: #131313;
+                --text-main: #ffffff;
+                --text-muted: #a3a3a3;
+                --text-light: #666666;
+                --border-color: #262626;
+                --border-hover: #454545;
+                --btn-bg: #ffffff;
+                --btn-text: #111111;
+                --btn-hover: #e5e5e5;
+                --active-bg: #1f1f1f;
+                --active-border: #ffffff;
+                --ring-bg: #1f1f1f;
+                --ring-progress: #ffffff;
+                --input-bg: #111111;
+                --input-border: #262626;
+                --card-bg: #111111;
+                --danger: #fb7185;
+                --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+                --shadow-md: 0 4px 16px rgba(0,0,0,0.55);
+                --shadow-lg: 0 16px 48px rgba(0,0,0,0.7);
+                --glow-accent: rgba(255,255,255,0.10);
+                --orb-color: 255,255,255;
+
+                --dd-bg: rgba(20, 20, 20, 0.55);
+                --dd-border: rgba(255, 255, 255, 0.08);
+                --dd-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+                --dd-hover: rgba(255, 255, 255, 0.08);
+                --dd-active: rgba(255, 255, 255, 0.14);
+
+                --sidebar-bg: rgba(20, 20, 20, 0.55);
+                --sidebar-border: rgba(255, 255, 255, 0.08);
+                --sidebar-shadow: 8px 0 48px rgba(0, 0, 0, 0.65), 2px 0 12px rgba(0, 0, 0, 0.4);
+                --sidebar-hover: rgba(255, 255, 255, 0.08);
+                --sidebar-active: rgba(255, 255, 255, 0.14);
+                --sidebar-overlay-bg: rgba(0, 0, 0, 0.55);
+    }
+}
+
+</style><style id="world-clock-language-theme-fix">
 
 /* Active language state: identical in desktop header and mobile sidebar. */
 #langDropdown a.active,

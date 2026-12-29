@@ -1,10 +1,4 @@
-<!doctype html>
 <!DOCTYPE html>
-
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
 <html lang="en-US"><head><script>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -3754,7 +3748,39 @@ button, a, .preset-btn, .btn, .btn-icon, .sidebar-item, .lang-btn,
   0% { transform:translateX(0) scale(1); }
   50% { transform:translateX(4px) scale(1.025); }
   100% { transform:translateX(3px) scale(1); }
-}</style></head><body><noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-K4L3JFT4" style="display:none;visibility:hidden" width="0"></iframe></noscript><div aria-hidden="true" class="sidebar-overlay" id="sidebarOverlay"></div>
+}</style><style id="world-clock-language-theme-fix">
+
+/* Active language state: identical in desktop header and mobile sidebar. */
+#langDropdown a.active,
+#sidebarLangList a.active {
+  color: var(--text-main) !important;
+  background: var(--dd-active);
+  font-weight: 600;
+}
+#langDropdown a.active::after,
+#sidebarLangList a.active::after {
+  content: "";
+  display: inline-block;
+  flex: 0 0 7px;
+  width: 7px;
+  height: 12px;
+  margin-left: 12px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+#sidebarLangList a.active {
+  background: var(--sidebar-active);
+}
+@media (prefers-color-scheme: dark) {
+  #langDropdown a.active,
+  #sidebarLangList a.active {
+    color: var(--text-main) !important;
+  }
+}
+
+</style>
+</head><body><noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-K4L3JFT4" style="display:none;visibility:hidden" width="0"></iframe></noscript><div aria-hidden="true" class="sidebar-overlay" id="sidebarOverlay"></div>
 <!-- FIX: inert / aria-hidden are toggled by JS when the menu opens -->
 <aside aria-hidden="true" aria-label="Mobile menu" class="sidebar" id="mobileSidebar" inert="">
 <nav class="sidebar-nav">
@@ -4016,7 +4042,7 @@ function render(){
   const card=document.createElement('article');card.className='clock-card';card.dataset.key=cityKey(c);card.draggable=!favoritesOnly;
   card.innerHTML=`<div class="wc-card-top"><div><h3>${escape(c.name)}</h3><p>${escape(c.country)}</p></div><span class="wc-day"></span></div>${settings.style==='analog'?analog():''}<time class="wc-time"></time><p class="wc-extra wc-date"></p><p class="wc-extra wc-offset"></p><p class="wc-extra wc-diff"></p><div class="wc-card-actions"><button type="button" data-action="favorite" aria-label="${favorites.has(cityKey(c))?'Remove from favorites':'Add to favorites'}" aria-pressed="${favorites.has(cityKey(c))}">${favorites.has(cityKey(c))?'★':'☆'}</button><button type="button" data-action="copy" title="Copy city time">Copy</button><button type="button" data-move="-1" aria-label="Move ${escape(c.name)} earlier">↑</button><button type="button" data-move="1" aria-label="Move ${escape(c.name)} later">↓</button><button type="button" data-action="remove" aria-label="Remove ${escape(c.name)}">Remove</button></div>`;
   const i=cities.findIndex(x=>same(x,c));card.querySelector('[data-move="-1"]').disabled=i===0;card.querySelector('[data-move="1"]').disabled=i===cities.length-1;
-  card.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.move){move(c,+b.dataset.move);return}switch(b.dataset.action){case 'favorite':if(favorites.has(cityKey(c)))favorites.delete(cityKey(c));else favorites.add(cityKey(c));save();render();announce(c.name+' favorites updated.');break;case 'remove':remove(c);break;case 'copy':{const value=c.name+', '+c.country+' — '+fmt(c.zone,'time').format(new Date());try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);else{const ta=document.createElement('textarea');ta.value=value;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();if(!document.execCommand('copy'))throw Error();ta.remove()}announce('Copied '+c.name+' time.')}catch{announce('Clipboard unavailable.')}break}}});
+  card.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.move){move(c,+b.dataset.move);return}switch(b.dataset.action){case 'favorite':if(favorites.has(cityKey(c)))favorites.delete(cityKey(c));else favorites.add(cityKey(c));save();render();announce(c.name+' favorites updated.');break;case 'remove':remove(c);break;case 'copy':{const value=c.name+', '+c.country+' — '+fmt(c.zone,'time').format(new Date());try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);else{const ta=document.createElement('textarea');ta.value=value;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);try{ta.select();if(!document.execCommand('copy'))throw Error()}finally{ta.remove()}}announce('Copied '+c.name+' time.')}catch{announce('Clipboard unavailable.')}break}}});
   card.addEventListener('dragstart',e=>{dragged=cityKey(c);e.dataTransfer.setData('text/plain',dragged)});
   card.addEventListener('dragover',e=>{if(!favoritesOnly)e.preventDefault()});
   card.addEventListener('drop',e=>{e.preventDefault();if(favoritesOnly)return;const from=cities.findIndex(x=>cityKey(x)===(dragged||e.dataTransfer.getData('text/plain'))),to=cities.findIndex(x=>same(x,c));if(from>=0&&to>=0&&from!==to){const [x]=cities.splice(from,1);cities.splice(to,0,x);save();render();announce(x.name+' reordered.')}dragged=null});
@@ -4093,4 +4119,41 @@ render();schedule();
     }
   });
 })();
-</script></body></html>
+</script>
+<script id="world-clock-language-active-fix">
+(function () {
+  'use strict';
+  function detectLanguage() {
+    var path = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+    var prefixes = ['/hi', '/es', '/fr', '/de', '/pt', '/ru', '/ja', '/zh', '/ar'];
+    for (var i = 0; i < prefixes.length; i++) {
+      if (path === prefixes[i] || path.indexOf(prefixes[i] + '/') === 0) {
+        return prefixes[i].slice(1);
+      }
+    }
+    return 'en';
+  }
+  function syncLanguage() {
+    var current = detectLanguage();
+    document.querySelectorAll('#langDropdown a[data-lang], #sidebarLangList a[data-lang]').forEach(function (link) {
+      var active = link.getAttribute('data-lang') === current;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    var label = document.getElementById('langBtnLabel');
+    if (label) label.textContent = ({
+      en: 'English', hi: 'हिंदी', es: 'Español', fr: 'Français',
+      de: 'Deutsch', pt: 'Português', ru: 'Русский',
+      ja: '日本語', zh: '中文', ar: 'العربية'
+    })[current] || 'English';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncLanguage, { once: true });
+  } else {
+    syncLanguage();
+  }
+})();
+</script>
+
+</body></html>

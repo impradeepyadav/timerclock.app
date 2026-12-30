@@ -4025,7 +4025,7 @@ const read=()=>{try{return JSON.parse(localStorage.getItem(key))}catch{return nu
 const saved=read();
 let cities=Array.isArray(saved?.cities)?saved.cities.filter(c=>c&&typeof c.name==='string'&&typeof c.country==='string'&&valid(c.zone)).slice(0,50):defaults.filter(c=>valid(c.zone));
 cities=cities.filter((c,i)=>cities.findIndex(x=>same(x,c))===i);
-let favorites=new Set(Array.isArray(saved?.favorites)?saved.favorites.filter(x=>typeof x==='string'):[]);
+let favorites=new Set((Array.isArray(saved?.favorites)?saved.favorites.filter(x=>typeof x==='string'):[]).filter(k=>cities.some(c=>cityKey(c)===k)));
 let settings={format:['12','24'].includes(saved?.settings?.format)?saved.settings.format:'24',style:['digital','analog'].includes(saved?.settings?.style)?saved.settings.style:'digital',density:['compact','detailed'].includes(saved?.settings?.density)?saved.settings.density:'detailed'};
 let favoritesOnly=false, results=[],active=-1, timer=0, frame=0, dragged=null;
 const localZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
@@ -4065,14 +4065,14 @@ function showResults(){
  results.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.id='city-option-'+i;b.textContent=c.name+', '+c.country+' — '+c.zone;b.addEventListener('click',()=>add(c));list.append(b)});
  list.hidden=false;$('cityInput').setAttribute('aria-expanded','true');
 }
-function selectResult(i){active=i;[...$('searchResults').children].forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));if(i>=0)$('cityInput').setAttribute('aria-activedescendant','city-option-'+i);else $('cityInput').removeAttribute('aria-activedescendant')}
+function selectResult(i){active=i;[...$('searchResults').children].forEach((b,j)=>{b.setAttribute('aria-selected',String(j===i));if(j===i)b.scrollIntoView?.({block:'nearest'});});if(i>=0)$('cityInput').setAttribute('aria-activedescendant','city-option-'+i);else $('cityInput').removeAttribute('aria-activedescendant')}
 function add(c){
  if(!c||!valid(c.zone))return;
  if(cities.some(x=>same(x,c))){$('searchStatus').textContent=c.name+' is already in your list.';return}
  if(cities.length>=50){$('searchStatus').textContent='You can add up to 50 cities.';return}
  cities.push(c);save();$('cityInput').value='';syncClearSearch();$('searchStatus').textContent=c.name+' added.';closeResults();render();$('cityInput').focus();
 }
-function remove(c){cities=cities.filter(x=>!same(x,c));save();render();announce(c.name+' removed.')}
+function remove(c){cities=cities.filter(x=>!same(x,c));favorites.delete(cityKey(c));save();render();announce(c.name+' removed.')}
 function move(c,d){const i=cities.findIndex(x=>same(x,c)),j=i+d;if(i<0||j<0||j>=cities.length)return;[cities[i],cities[j]]=[cities[j],cities[i]];save();render();const b=$('clockGrid').querySelector(`[data-key="${CSS.escape(cityKey(c))}"] [data-move="${d}"]`);b?.focus();announce(c.name+' moved.')}
 function analog(){return `<svg class="wc-analog" viewBox="0 0 120 120" role="img" aria-label="Analog clock"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2"/>${Array.from({length:12},(_,i)=>`<line x1="60" y1="10" x2="60" y2="17" stroke="currentColor" transform="rotate(${i*30} 60 60)"/>`).join('')}<line class="hour" x1="60" y1="60" x2="60" y2="33" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><line class="minute" x1="60" y1="60" x2="60" y2="22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line class="second" x1="60" y1="65" x2="60" y2="18" stroke-width="1.5" stroke-linecap="round"/><circle cx="60" cy="60" r="3" fill="currentColor"/></svg>`}
 function render(){
@@ -4089,7 +4089,8 @@ function render(){
   card.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.move){move(c,+b.dataset.move);return}switch(b.dataset.action){case 'favorite':if(favorites.has(cityKey(c)))favorites.delete(cityKey(c));else favorites.add(cityKey(c));save();render();announce(c.name+' favorites updated.');break;case 'remove':remove(c);break;case 'copy':{const value=c.name+', '+c.country+' — '+fmt(c.zone,'time').format(new Date());try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);else{const ta=document.createElement('textarea');ta.value=value;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);try{ta.select();if(!document.execCommand('copy'))throw Error()}finally{ta.remove()}}announce('Copied '+c.name+' time.')}catch{announce('Clipboard unavailable.')}break}}});
   card.addEventListener('dragstart',e=>{dragged=cityKey(c);e.dataTransfer.setData('text/plain',dragged)});
   card.addEventListener('dragover',e=>{if(!favoritesOnly)e.preventDefault()});
-  card.addEventListener('drop',e=>{e.preventDefault();if(favoritesOnly)return;const from=cities.findIndex(x=>cityKey(x)===(dragged||e.dataTransfer.getData('text/plain'))),to=cities.findIndex(x=>same(x,c));if(from>=0&&to>=0&&from!==to){const [x]=cities.splice(from,1);cities.splice(to,0,x);save();render();announce(x.name+' reordered.')}dragged=null});
+  card.addEventListener('drop',e=>{e.preventDefault();if(favoritesOnly){dragged=null;return}const from=cities.findIndex(x=>cityKey(x)===(dragged||e.dataTransfer.getData('text/plain'))),to=cities.findIndex(x=>same(x,c));if(from>=0&&to>=0&&from!==to){const [x]=cities.splice(from,1);cities.splice(to,1,x);save();render();announce(x.name+' reordered.')}dragged=null});
+  card.addEventListener('dragend',()=>{dragged=null});
   grid.append(card);
  });
  update();
@@ -4128,7 +4129,7 @@ $('searchForm').addEventListener('submit',e=>{e.preventDefault();if(!results.len
 document.addEventListener('click',e=>{if(!e.target.closest('#searchForm'))closeResults()});
 document.querySelectorAll('[data-setting]').forEach(b=>b.addEventListener('click',()=>{settings[b.dataset.setting]=b.dataset.value;formatters.clear();save();render();schedule()}));
 $('favoriteFilter').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;render()});
-$('resetBtn').addEventListener('click',()=>{cities=defaults.filter(c=>valid(c.zone));favoritesOnly=false;save();render();announce('Default cities restored.')});
+$('resetBtn').addEventListener('click',()=>{cities=defaults.filter(c=>valid(c.zone));const defaultKeys=new Set(cities.map(cityKey));favorites=new Set([...favorites].filter(k=>defaultKeys.has(k)));favoritesOnly=false;save();render();announce('Default cities restored.')});
 defaults.slice(0,6).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.name;b.addEventListener('click',()=>add(c));$('popular').append(b)});
 const fs=$('fullscreenBtn'),dash=$('clockDashboard');
 function fsChange(){const on=document.fullscreenElement===dash;fs.textContent=on?'Exit fullscreen':'Fullscreen';fs.setAttribute('aria-label',on?'Exit fullscreen':'Enter fullscreen')}
